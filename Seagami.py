@@ -30,7 +30,7 @@ async def on_ready():
 
 @seagami.event
 async def on_member_join(member):
-    message_ = "<@{}>님, 새가미와 아이들에 오신 걸 환영합니다:heart_decoration:.format(str(member.id))
+    message_ = "<@{}>님, 새가미와 아이들에 오신 걸 환영합니다:heart_decoration:".format(str(member.id))
     embed = discord.Embed(description = message_, color = 0xff9a9e)
     embed.set_footer(text = "잠시 후 자동으로 역할이 부여됩니다.")
     await seagami.get_channel(int(879993490996600852)).send(embed = embed)
