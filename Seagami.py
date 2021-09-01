@@ -34,12 +34,14 @@ async def on_member_join(member):
     await seagami.get_channel(int(879993490996600852)).send(embed = embed)
     await asyncio.sleep(10)
     await member.add_roles(seagami.get_guild(int(870543165004849152)).get_role(int(870552731419566111)))
-    return None
 
 
 @seagami.command()
 async def 입장(ctx):
+    if ctx.author.bot:
+        return None
     if (ctx.channel.id == int(878003511961464883)):
+        await asyncio.sleep(1)
         await seagami.get_channel(int(878003511961464883)).purge(limit=1)
         await SeagamiCommandsListening.commands_Listening.입장_(ctx)
     else:
@@ -49,7 +51,10 @@ async def 입장(ctx):
 
 @seagami.command()
 async def 퇴장(ctx):
+    if ctx.author.bot:
+        return None
     if (ctx.channel.id == int(878003511961464883)):
+        await asyncio.sleep(1)
         await seagami.get_channel(int(878003511961464883)).purge(limit=1)
         await SeagamiCommandsListening.commands_Listening.퇴장_(ctx)
     else:
@@ -59,7 +64,10 @@ async def 퇴장(ctx):
 
 @seagami.command()
 async def 재생(ctx, url):
+    if ctx.author.bot:
+        return None
     if (ctx.channel.id == int(878003511961464883)):
+        await asyncio.sleep(1)
         await seagami.get_channel(int(878003511961464883)).purge(limit=1)
         await SeagamiCommandsListening.commands_Listening.재생_(ctx, url)
     else:
@@ -69,7 +77,10 @@ async def 재생(ctx, url):
 
 @seagami.command()
 async def 일시정지(ctx):
+    if ctx.author.bot:
+        return None
     if (ctx.channel.id == int(878003511961464883)):
+        await asyncio.sleep(1)
         await seagami.get_channel(int(878003511961464883)).purge(limit=1)
         await SeagamiCommandsListening.commands_Listening.일시정지_(ctx)
     else:
@@ -79,7 +90,10 @@ async def 일시정지(ctx):
 
 @seagami.command()
 async def 다시듣기(ctx):
+    if ctx.author.bot:
+        return None
     if (ctx.channel.id == int(878003511961464883)):
+        await asyncio.sleep(1)
         await seagami.get_channel(int(878003511961464883)).purge(limit=1)
         await SeagamiCommandsListening.commands_Listening.다시듣기_(ctx)
     else:
@@ -89,7 +103,10 @@ async def 다시듣기(ctx):
 
 @seagami.command()
 async def 그만듣기(ctx):
+    if ctx.author.bot:
+        return None
     if (ctx.channel.id == int(878003511961464883)):
+        await asyncio.sleep(1)
         await seagami.get_channel(int(878003511961464883)).purge(limit=1)
         await SeagamiCommandsListening.commands_Listening.그만듣기_(ctx)
     else:
@@ -99,7 +116,10 @@ async def 그만듣기(ctx):
 
 @seagami.command()
 async def 반복재생(ctx, url):
+    if ctx.author.bot:
+        return None
     if (ctx.channel.id == int(878003511961464883)):
+        await asyncio.sleep(1)
         await seagami.get_channel(int(878003511961464883)).purge(limit=1)
         await SeagamiCommandsListening.commands_Listening.반복재생_(ctx, url)
     else:
