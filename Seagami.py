@@ -30,7 +30,7 @@ async def on_ready():
 
 @seagami.event
 async def on_member_join(member):
-    message_ = "<@{}>님, 새가미와 아이들에 오신 걸 환영합니다!!.format(str(member.id))
+    message_ = "<@{}>님, 새가미와 아이들에 오신 걸 환영합니다:heart_decoration:.format(str(member.id))
     embed = discord.Embed(description = message_, color = 0xff9a9e)
     embed.set_footer(text = "잠시 후 자동으로 역할이 부여됩니다.")
     await seagami.get_channel(int(879993490996600852)).send(embed = embed)
@@ -47,7 +47,7 @@ async def 입장(ctx):
         await seagami.get_channel(int(878003511961464883)).purge(limit=1)
         await SeagamiCommandsListening.commands_Listening.입장_(ctx)
     else:
-        embed = discord.Embed(description = "해당 명령어는 명령어 채널을 이용해주시기 바랍니다.", color = 0xff9a9e)
+        embed = discord.Embed(description = ":heart_decoration:해당 명령어는 명령어 채널을 이용해주시기 바랍니다.", color = 0xff9a9e)
         await ctx.channel.send(embed = embed)
 
 
@@ -60,7 +60,7 @@ async def 퇴장(ctx):
         await seagami.get_channel(int(878003511961464883)).purge(limit=1)
         await SeagamiCommandsListening.commands_Listening.퇴장_(ctx)
     else:
-        embed = discord.Embed(description = "해당 명령어는 명령어 채널을 이용해주시기 바랍니다.", color = 0xff9a9e)
+        embed = discord.Embed(description = ":heart_decoration:해당 명령어는 명령어 채널을 이용해주시기 바랍니다.", color = 0xff9a9e)
         await ctx.channel.send(embed = embed)
 
 
@@ -73,7 +73,7 @@ async def 재생(ctx, url):
         await seagami.get_channel(int(878003511961464883)).purge(limit=1)
         await SeagamiCommandsListening.commands_Listening.재생_(ctx, url)
     else:
-        embed = discord.Embed(description = "해당 명령어는 명령어 채널을 이용해주시기 바랍니다.", color = 0xff9a9e)
+        embed = discord.Embed(description = ":heart_decoration:해당 명령어는 명령어 채널을 이용해주시기 바랍니다.", color = 0xff9a9e)
         await ctx.channel.send(embed = embed)
 
 
@@ -86,7 +86,7 @@ async def 일시정지(ctx):
         await seagami.get_channel(int(878003511961464883)).purge(limit=1)
         await SeagamiCommandsListening.commands_Listening.일시정지_(ctx)
     else:
-        embed = discord.Embed(description = "해당 명령어는 명령어 채널을 이용해주시기 바랍니다.", color = 0xff9a9e)
+        embed = discord.Embed(description = ":heart_decoration:해당 명령어는 명령어 채널을 이용해주시기 바랍니다.", color = 0xff9a9e)
         await ctx.channel.send(embed = embed)
 
 
@@ -99,7 +99,7 @@ async def 다시듣기(ctx):
         await seagami.get_channel(int(878003511961464883)).purge(limit=1)
         await SeagamiCommandsListening.commands_Listening.다시듣기_(ctx)
     else:
-        embed = discord.Embed(description = "해당 명령어는 명령어 채널을 이용해주시기 바랍니다.", color = 0xff9a9e)
+        embed = discord.Embed(description = ":heart_decoration:해당 명령어는 명령어 채널을 이용해주시기 바랍니다.", color = 0xff9a9e)
         await ctx.channel.send(embed = embed)
 
 
@@ -112,7 +112,7 @@ async def 그만듣기(ctx):
         await seagami.get_channel(int(878003511961464883)).purge(limit=1)
         await SeagamiCommandsListening.commands_Listening.그만듣기_(ctx)
     else:
-        embed = discord.Embed(description = "해당 명령어는 명령어 채널을 이용해주시기 바랍니다.", color = 0xff9a9e)
+        embed = discord.Embed(description = ":heart_decoration:해당 명령어는 명령어 채널을 이용해주시기 바랍니다.", color = 0xff9a9e)
         await ctx.channel.send(embed = embed)
 
 
@@ -125,7 +125,7 @@ async def 반복재생(ctx, url):
         await seagami.get_channel(int(878003511961464883)).purge(limit=1)
         await SeagamiCommandsListening.commands_Listening.반복재생_(ctx, url)
     else:
-        embed = discord.Embed(description = "해당 명령어는 명령어 채널을 이용해주시기 바랍니다.", color = 0xff9a9e)
+        embed = discord.Embed(description = ":heart_decoration:해당 명령어는 명령어 채널을 이용해주시기 바랍니다.", color = 0xff9a9e)
         await ctx.channel.send(embed = embed)
 
 
