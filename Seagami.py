@@ -24,7 +24,7 @@ async def on_ready():
             embed = discord.Embed(color = 0xff9a9e) 
             embed.add_field(name = f"> {SeagamiNotice.a['title']}", value = f":heart_decoration: [바로가기]({SeagamiNotice.a['Link']})", inline = False)
             embed.set_footer(text = "로스트아크 점검 시, 봇의 기능이 제한됩니다.")
-            await seagami.get_channel(int(877973959465914378)).send(embed = embed)
+            await seagami.get_channel(int(878004091505221643)).send(embed = embed)
         await asyncio.sleep(335)
 
 
