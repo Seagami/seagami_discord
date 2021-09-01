@@ -41,7 +41,10 @@ class commands_Listening:
                 L = youtube_dl.extract_info(url, download=False)
             URL = L['formats'][0]['url']
             TITLE = L[str('title')]
-            await ctx.send(embed = discord.Embed(title= "재생", description = "현재 " + TITLE + "을(를) 재생하고 있습니다.", color = 0xff9a9e))
+            embed = discord.Embed(color = 0xff9a9e) 
+            embed.add_field(name = "> 신청하신 노래를 1회 재생 합니다.", value = ":heart_decoration:일시정지:heart_decoration:다시듣기:heart_decoration:그만듣기를 사용하실 수 있습니다.", inline = False)
+            embed.set_footer(text = TITLE)
+            await ctx.send(embed = embed)
             VoiceChannel.play(discord.FFmpegPCMAudio(URL, **B))
 
 
@@ -50,9 +53,9 @@ class commands_Listening:
             return None
         if VoiceChannel.is_playing():
             VoiceChannel.pause()
-            await ctx.send(embed = discord.Embed(title= "일시 정지", description = "재생중인 노래를 일시정지 했습니다.", color = 0xff9a9e))
+            await ctx.send(embed = discord.Embed(description = ":heart_decoration:재생중인 노래를 일시정지 했습니다.", color = 0xff9a9e))
         else:
-            await ctx.send(embed = discord.Embed(title= "오류", description = "지금은 노래가 재생되지 않고 있습니다.", color = 0xff9a9e))
+            await ctx.send(embed = discord.Embed(description = ":heart_decoration:지금은 노래가 재생되지 않고 있습니다.", color = 0xff9a9e))
 
 
     async def 다시듣기_(ctx):
@@ -61,9 +64,9 @@ class commands_Listening:
         try:
             VoiceChannel.resume()
         except:
-            await ctx.send(embed = discord.Embed(title= "오류", description = "지금은 노래가 재생되지 않고 있습니다.", color = 0xff9a9e))
+            await ctx.send(embed = discord.Embed(description = ":heart_decoration:지금은 노래가 재생되지 않고 있습니다.", color = 0xff9a9e))
         else:
-            await ctx.send(embed = discord.Embed(title= "다시 듣기", description = "일시정지된 노래를 다시 재생했습니다.", color = 0xff9a9e))
+            await ctx.send(embed = discord.Embed(description = ":heart_decoration:일시정지된 노래를 다시 재생했습니다.", color = 0xff9a9e))
 
 
     async def 그만듣기_(ctx):
@@ -73,9 +76,9 @@ class commands_Listening:
         if VoiceChannel.is_playing():
             VoiceChannel.stop()
             number = 0
-            await ctx.send(embed = discord.Embed(title= "그만 듣기", description = "재생중인 노래를 종료했습니다.", color = 0xff9a9e))
+            await ctx.send(embed = discord.Embed(description = ":heart_decoration:재생중인 노래를 종료했습니다.", color = 0xff9a9e))
         else:
-            await ctx.send(embed = discord.Embed(title= "오류", description = "지금은 노래가 재생되지 않고 있습니다.", color = 0xff9a9e))
+            await ctx.send(embed = discord.Embed(description = ":heart_decoration:지금은 노래가 재생되지 않고 있습니다.", color = 0xff9a9e))
 
 
     async def 반복재생_(ctx, url):
@@ -95,7 +98,10 @@ class commands_Listening:
                 L = youtube_dl.extract_info(url, download=False)
                 TITLE = L[str('title')]
             number = 1
-            await ctx.send(embed = discord.Embed(title= "반복 재생", description = "현재 " + TITLE + "을(를) 반복재생하고 있습니다.", color = 0xff9a9e))
+            embed = discord.Embed(color = 0xff9a9e) 
+            embed.add_field(name = "> 신청하신 노래를 반복 재생 합니다.", value = ":heart_decoration:일시정지:heart_decoration:다시듣기:heart_decoration:그만듣기를 사용하실 수 있습니다.", inline = False)
+            embed.set_footer(text = TITLE)
+            await ctx.send(embed = embed)
             Listening_function.again(ctx, url)
 
 
