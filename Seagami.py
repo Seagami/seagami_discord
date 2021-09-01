@@ -24,7 +24,7 @@ async def on_ready():
             embed = discord.Embed(title = "LOST ARK 공지사항", description = "로스트아크 점검 시, 봇 기능이 제한됩니다.", color = 0x7289DA) 
             embed.add_field(name = f"{SeagamiNotice.a['title']}", value = f":ballot_box_with_check: [바로가기]({SeagamiNotice.a['Link']})", inline = False)
             await seagami.get_channel(int(878004091505221643)).send(embed = embed)
-        await asyncio.sleep(3635)
+        await asyncio.sleep(1835)
 
 
 @seagami.event
