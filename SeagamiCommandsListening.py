@@ -1,4 +1,3 @@
-import asyncio
 import discord
 from discord.channel import VoiceChannel
 from youtube_dl import YoutubeDL
