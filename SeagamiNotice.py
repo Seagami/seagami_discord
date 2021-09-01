@@ -26,7 +26,7 @@ def thread_():
             print('공지사항을 성공적으로 읽었습니다.')
         else:
             print('로스트아크가 점검 중 입니다.')
-        sleep(1300)
+        sleep(1800)
 
 
 thread = threading.Thread(target = thread_)
