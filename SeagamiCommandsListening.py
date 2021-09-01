@@ -42,7 +42,7 @@ class commands_Listening:
             URL = L['formats'][0]['url']
             TITLE = L[str('title')]
             embed = discord.Embed(color = 0xff9a9e) 
-            embed.add_field(name = "> 신청하신 노래를 1회 재생 합니다.", value = ":heart_decoration:일시정지:heart_decoration:다시듣기:heart_decoration:그만듣기를 사용하실 수 있습니다.", inline = False)
+            embed.add_field(name = "> 신청하신 노래를 1회 재생 합니다.", value = ":heart_decoration:일시정지 :heart_decoration:다시듣기 :heart_decoration:그만듣기를 사용하실 수 있습니다.", inline = False)
             embed.set_footer(text = TITLE)
             await ctx.send(embed = embed)
             VoiceChannel.play(discord.FFmpegPCMAudio(URL, **B))
@@ -99,7 +99,7 @@ class commands_Listening:
                 TITLE = L[str('title')]
             number = 1
             embed = discord.Embed(color = 0xff9a9e) 
-            embed.add_field(name = "> 신청하신 노래를 반복 재생 합니다.", value = ":heart_decoration:일시정지:heart_decoration:다시듣기:heart_decoration:그만듣기를 사용하실 수 있습니다.", inline = False)
+            embed.add_field(name = "> 신청하신 노래를 반복 재생 합니다.", value = ":heart_decoration:일시정지 :heart_decoration:다시듣기 :heart_decoration:그만듣기를 사용하실 수 있습니다.", inline = False)
             embed.set_footer(text = TITLE)
             await ctx.send(embed = embed)
             Listening_function.again(ctx, url)
