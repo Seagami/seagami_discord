@@ -13,25 +13,24 @@ seagami = commands.Bot(command_prefix='.', intents = intents)
 @seagami.event
 async def on_ready():
     await seagami.change_presence(status=discord.Status.online)
-    print(seagami.user.name)
+    print('[알림]디스코드 봇 서비스가 시작되었습니다...', seagami.user.name)
     while True:
-        print ("이전 공지 : ", SeagamiNotice.b['title'])
-        print ("새로운 공지 : ", SeagamiNotice.a['title'])
         if SeagamiNotice.a['title'] == SeagamiNotice.b['title']:
-            print("새 공지사항이 없습니다.")
+            print('새 공지사항이 없습니다.')
         else:
             print('알림 채널에 새 공지사항을 등록합니다.')
-            embed = discord.Embed(color = 0xff9a9e) 
-            embed.add_field(name = f"> {SeagamiNotice.a['title']}", value = f":heart_decoration: [바로가기]({SeagamiNotice.a['Link']})", inline = False)
-            embed.set_footer(text = "로스트아크 점검 시, 봇의 기능이 제한됩니다.")
+            embed = discord.Embed(color = 0xff9a9e)
+            embed.add_field(name = "> ```🌷로스트아크 공지사항```", value = "> ``🌷로스트아크 점검 시, 봇의 기능이 제한됩니다.``", inline = False)
+            embed.add_field(name = f"```🔯 {SeagamiNotice.a['title']}```", value = '``📕``'f"[바로가기]({SeagamiNotice.a['Link']})", inline = False)
             await seagami.get_channel(int(878004091505221643)).send(embed = embed)
         await asyncio.sleep(335)
 
 
 @seagami.event
 async def on_member_join(member):
-    message_ = "> :heart_decoration: <@{}>님, 새가미와 아이들에 오신 걸 환영합니다.".format(str(member.id))
-    embed = discord.Embed(description = message_, color = 0xff9a9e)
+    message_ = "<@{}>님, 새가미와 아이들에 오신 걸 환영합니다.".format(str(member.id))
+    embed = discord.Embed(color = 0xff9a9e)
+    embed.add_field(name = "```🌷환영해요.```", value = f"``{message_}``", inline = False)
     embed.set_footer(text = "잠시 후 자동으로 역할이 부여됩니다.")
     await seagami.get_channel(int(879993490996600852)).send(embed = embed)
     await asyncio.sleep(10)
@@ -40,92 +39,144 @@ async def on_member_join(member):
 
 @seagami.command()
 async def 입장(ctx):
-    if ctx.author.bot:
-        return None
     if (ctx.channel.id == int(878003511961464883)):
-        await asyncio.sleep(1)
-        await seagami.get_channel(int(878003511961464883)).purge(limit=1)
-        await SeagamiCommandsListening.commands_Listening.in_(ctx)
+        if ctx.author.bot:
+            return None
+        else:
+            await SeagamiCommandsListening.commands_Listening.in_(ctx)
+            await asyncio.sleep(1)
+            await ctx.message.delete()
     else:
-        embed = discord.Embed(description = "> :heart_decoration: 해당 명령어는 명령어 채널을 이용해주시기 바랍니다.", color = 0xff9a9e)
+        embed = discord.Embed(color = 0xff9a9e)
+        embed.add_field(name = "```🌷경고```", value = "``해당 명령어는 노래 채널을 이용해 주시기 바랍니다.``", inline = False)
         await ctx.channel.send(embed = embed)
 
 
 @seagami.command()
 async def 퇴장(ctx):
-    if ctx.author.bot:
-        return None
     if (ctx.channel.id == int(878003511961464883)):
-        await asyncio.sleep(1)
-        await seagami.get_channel(int(878003511961464883)).purge(limit=1)
-        await SeagamiCommandsListening.commands_Listening.out_(ctx)
+        if ctx.author.bot:
+            return None
+        else:
+            await SeagamiCommandsListening.commands_Listening.out_(ctx)
+            await asyncio.sleep(1)
+            await ctx.message.delete()
     else:
-        embed = discord.Embed(description = "> :heart_decoration: 해당 명령어는 명령어 채널을 이용해주시기 바랍니다.", color = 0xff9a9e)
+        embed = discord.Embed(color = 0xff9a9e)
+        embed.add_field(name = "```🌷경고```", value = "``해당 명령어는 노래 채널을 이용해 주시기 바랍니다.``", inline = False)
         await ctx.channel.send(embed = embed)
 
 
 @seagami.command()
 async def 재생(ctx, url):
-    if ctx.author.bot:
-        return None
     if (ctx.channel.id == int(878003511961464883)):
-        await asyncio.sleep(1)
-        await seagami.get_channel(int(878003511961464883)).purge(limit=1)
-        await SeagamiCommandsListening.commands_Listening.play_(ctx, url)
+        if ctx.author.bot:
+            return None
+        else:
+            await SeagamiCommandsListening.commands_Listening.play_(ctx, url)
+            await asyncio.sleep(1)
+            await ctx.message.delete()
     else:
-        embed = discord.Embed(description = "> :heart_decoration: 해당 명령어는 명령어 채널을 이용해주시기 바랍니다.", color = 0xff9a9e)
+        embed = discord.Embed(color = 0xff9a9e)
+        embed.add_field(name = "```🌷경고```", value = "``해당 명령어는 노래 채널을 이용해 주시기 바랍니다.``", inline = False)
         await ctx.channel.send(embed = embed)
 
 
 @seagami.command()
 async def 일시정지(ctx):
-    if ctx.author.bot:
-        return None
     if (ctx.channel.id == int(878003511961464883)):
-        await asyncio.sleep(1)
-        await seagami.get_channel(int(878003511961464883)).purge(limit=1)
-        await SeagamiCommandsListening.commands_Listening.pause_(ctx)
+        if ctx.author.bot:
+            return None
+        else:
+            await SeagamiCommandsListening.commands_Listening.pause_(ctx)
+            await asyncio.sleep(1)
+            await ctx.message.delete()
     else:
-        embed = discord.Embed(description = "> :heart_decoration: 해당 명령어는 명령어 채널을 이용해주시기 바랍니다.", color = 0xff9a9e)
+        embed = discord.Embed(color = 0xff9a9e)
+        embed.add_field(name = "```🌷경고```", value = "``해당 명령어는 노래 채널을 이용해 주시기 바랍니다.``", inline = False)
         await ctx.channel.send(embed = embed)
 
 
 @seagami.command()
 async def 다시듣기(ctx):
-    if ctx.author.bot:
-        return None
     if (ctx.channel.id == int(878003511961464883)):
-        await asyncio.sleep(1)
-        await seagami.get_channel(int(878003511961464883)).purge(limit=1)
+        if ctx.author.bot:
+            return None
         await SeagamiCommandsListening.commands_Listening.resume_(ctx)
+        await asyncio.sleep(1)
+        await ctx.message.delete()
     else:
-        embed = discord.Embed(description = "> :heart_decoration: 해당 명령어는 명령어 채널을 이용해주시기 바랍니다.", color = 0xff9a9e)
+        embed = discord.Embed(color = 0xff9a9e)
+        embed.add_field(name = "```🌷경고```", value = "``해당 명령어는 노래 채널을 이용해 주시기 바랍니다.``", inline = False)
         await ctx.channel.send(embed = embed)
 
 
 @seagami.command()
 async def 그만듣기(ctx):
-    if ctx.author.bot:
-        return None
     if (ctx.channel.id == int(878003511961464883)):
-        await asyncio.sleep(1)
-        await seagami.get_channel(int(878003511961464883)).purge(limit=1)
-        await SeagamiCommandsListening.commands_Listening.stop_(ctx)
+        if ctx.author.bot:
+            return None
+        else:
+            await SeagamiCommandsListening.commands_Listening.stop_(ctx)
+            await asyncio.sleep(1)
+            await ctx.message.delete()
     else:
-        embed = discord.Embed(description = "> :heart_decoration: 해당 명령어는 명령어 채널을 이용해주시기 바랍니다.", color = 0xff9a9e)
+        embed = discord.Embed(color = 0xff9a9e)
+        embed.add_field(name = "```🌷경고```", value = "``해당 명령어는 노래 채널을 이용해 주시기 바랍니다.``", inline = False)
         await ctx.channel.send(embed = embed)
 
 
 @seagami.command()
 async def 반복재생(ctx, url):
-    if ctx.author.bot:
-        return None
     if (ctx.channel.id == int(878003511961464883)):
-        await asyncio.sleep(1)
-        await seagami.get_channel(int(878003511961464883)).purge(limit=1)
-        await SeagamiCommandsListening.commands_Listening.replay_(ctx, url)
+        if ctx.author.bot:
+            return None
+        else:
+            await SeagamiCommandsListening.commands_Listening.replay_(ctx, url)
+            await asyncio.sleep(1)
+            await ctx.message.delete()
     else:
-        embed = discord.Embed(description = "> :heart_decoration: 해당 명령어는 명령어 채널을 이용해주시기 바랍니다.", color = 0xff9a9e)
+        embed = discord.Embed(color = 0xff9a9e)
+        embed.add_field(name = "```🌷경고```", value = "``해당 명령어는 노래 채널을 이용해 주시기 바랍니다.``", inline = False)
+        await ctx.channel.send(embed = embed)
+
+
+@seagami.command()
+async def 검색(ctx, name):
+    if (ctx.channel.id == int(882916863779168267)):
+        if ctx.author.bot:
+            return None
+        else:
+            await SeagamiCharacter.search_info.info_(ctx, name)
+            await asyncio.sleep(1)
+            await ctx.message.delete()
+            if SeagamiCharacter.code['code'] != '100':
+                embed = discord.Embed(color = 0xff9a9e)
+                embed.add_field(name = f"> ```🌷{SeagamiCharacter.name_['name']}```", value = f"> ``🌷{SeagamiCharacter.class_info['class']}``", inline = False)
+                embed.add_field(name = "```📕캐릭터 레벨```", value = f"``Lv. {SeagamiCharacter.Level_['Level'][8:]}``", inline = True)
+                embed.add_field(name = "```📕원정대 레벨```", value = f"``Lv. {SeagamiCharacter.expedition_Level['expedition'][9:]}``", inline = True)
+                embed.add_field(name = "```📕아이템 레벨```", value = f"``Lv. {SeagamiCharacter.item_Level['item_Level'][12:]}``", inline = True)
+                embed.add_field(name = "> ```🔯특성```", value = "> ``🔯펫 효과가 적용 된 특성입니다.``", inline = False)
+                embed.add_field(name = "```🔯치명```", value = f"``{SeagamiCharacter.ability_battle['ability_battle1']}``", inline = True)
+                embed.add_field(name = "```🔯특화```", value = f"``{SeagamiCharacter.ability_battle['ability_battle3']}``", inline = True)
+                embed.add_field(name = "```🔯제압```", value = f"``{SeagamiCharacter.ability_battle['ability_battle5']}``", inline = True)
+                embed.add_field(name = "```🔯신속```", value = f"``{SeagamiCharacter.ability_battle['ability_battle7']}``", inline = True)
+                embed.add_field(name = "```🔯인내```", value = f"``{SeagamiCharacter.ability_battle['ability_battle9']}``", inline = True)
+                embed.add_field(name = "```🔯숙련```", value = f"``{SeagamiCharacter.ability_battle['ability_battle11']}``", inline = True)
+                embed.add_field(name = "> ```👑각인```", value = "> ``👑현재 사용중인 각인입니다.``", inline = False)
+                try:
+                    for count in range(8):
+                        embed.add_field(name = "```👑각인```", value = f"``{SeagamiCharacter.ability_engrave[f'ability_engrave{count}']}``", inline = True)
+                except:
+                    await seagami.get_channel(int(882916863779168267)).send(embed = embed)
+            else:
+                embed = discord.Embed(color = 0xff9a9e)
+                embed.add_field(name = "```🌷로스트아크 점검```", value = "``현재 로스트아크 점검 중 입니다.``", inline = False)
+                await seagami.get_channel(int(882916863779168267)).send(embed = embed)
+                SeagamiCharacter.code['code'] = '200'          
+    else:
+        embed = discord.Embed(color = 0xff9a9e)
+        embed.add_field(name = "```🌷경고```", value = "``해당 명령어는 검색 채널을 이용해 주시기 바랍니다.``", inline = False)
         await ctx.channel.send(embed = embed)
 
 
