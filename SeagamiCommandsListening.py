@@ -8,7 +8,7 @@ number = 1
 
 
 class commands_Listening:
-    async def 입장_(ctx):
+    async def in_(ctx):
         if ctx.author.bot:
             return None
         try:
@@ -21,7 +21,7 @@ class commands_Listening:
                 return None
     
 
-    async def 퇴장_(ctx):
+    async def out_(ctx):
         if ctx.author.bot:
             return None
         try:
@@ -30,7 +30,7 @@ class commands_Listening:
             return None
 
 
-    async def 재생_(ctx, url):
+    async def play_(ctx, url):
         if ctx.author.bot:
             return None
         A = {'format': 'bestaudio','noplaylist':'True'}
@@ -47,40 +47,40 @@ class commands_Listening:
             VoiceChannel.play(discord.FFmpegPCMAudio(URL, **B))
 
 
-    async def 일시정지_(ctx):
+    async def pause_(ctx):
         if ctx.author.bot:
             return None
         if VoiceChannel.is_playing():
             VoiceChannel.pause()
-            await ctx.send(embed = discord.Embed(description = "> :heart_decoration: 재생중인 노래를 일시정지 했습니다.", color = 0xff9a9e))
+            await ctx.send(embed = discord.Embed(description = ":heart_decoration: 재생중인 노래를 일시정지 했습니다.", color = 0xff9a9e))
         else:
-            await ctx.send(embed = discord.Embed(description = "> :heart_decoration: 지금은 노래가 재생되지 않고 있습니다.", color = 0xff9a9e))
+            await ctx.send(embed = discord.Embed(description = ":heart_decoration: 지금은 노래가 재생되지 않고 있습니다.", color = 0xff9a9e))
 
 
-    async def 다시듣기_(ctx):
+    async def resume_(ctx):
         if ctx.author.bot:
             return None
         try:
             VoiceChannel.resume()
         except:
-            await ctx.send(embed = discord.Embed(description = "> :heart_decoration: 지금은 노래가 재생되지 않고 있습니다.", color = 0xff9a9e))
+            await ctx.send(embed = discord.Embed(description = ":heart_decoration: 지금은 노래가 재생되지 않고 있습니다.", color = 0xff9a9e))
         else:
-            await ctx.send(embed = discord.Embed(description = "> :heart_decoration: 일시정지된 노래를 다시 재생했습니다.", color = 0xff9a9e))
+            await ctx.send(embed = discord.Embed(description = ":heart_decoration: 일시정지된 노래를 다시 재생했습니다.", color = 0xff9a9e))
 
 
-    async def 그만듣기_(ctx):
+    async def stop_(ctx):
         global number
         if ctx.author.bot:
             return None
         if VoiceChannel.is_playing():
             VoiceChannel.stop()
             number = 0
-            await ctx.send(embed = discord.Embed(description = "> :heart_decoration: 재생중인 노래를 종료했습니다.", color = 0xff9a9e))
+            await ctx.send(embed = discord.Embed(description = ":heart_decoration: 재생중인 노래를 종료했습니다.", color = 0xff9a9e))
         else:
-            await ctx.send(embed = discord.Embed(description = "> :heart_decoration: 지금은 노래가 재생되지 않고 있습니다.", color = 0xff9a9e))
+            await ctx.send(embed = discord.Embed(description = ":heart_decoration: 지금은 노래가 재생되지 않고 있습니다.", color = 0xff9a9e))
 
 
-    async def 반복재생_(ctx, url):
+    async def replay_(ctx, url):
         global number
         A = {'format': 'bestaudio', 'noplaylist':'True'}
         if ctx.author.bot:
