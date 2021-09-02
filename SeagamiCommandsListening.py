@@ -52,9 +52,9 @@ class commands_Listening:
             return None
         if VoiceChannel.is_playing():
             VoiceChannel.pause()
-            await ctx.send(embed = discord.Embed(description = ":heart_decoration: 재생중인 노래를 일시정지 했습니다.", color = 0xff9a9e))
+            await ctx.send(embed = discord.Embed(description = "> :heart_decoration: 재생중인 노래를 일시정지 했습니다.", color = 0xff9a9e))
         else:
-            await ctx.send(embed = discord.Embed(description = ":heart_decoration: 지금은 노래가 재생되지 않고 있습니다.", color = 0xff9a9e))
+            await ctx.send(embed = discord.Embed(description = "> :heart_decoration: 지금은 노래가 재생되지 않고 있습니다.", color = 0xff9a9e))
 
 
     async def 다시듣기_(ctx):
@@ -63,9 +63,9 @@ class commands_Listening:
         try:
             VoiceChannel.resume()
         except:
-            await ctx.send(embed = discord.Embed(description = ":heart_decoration: 지금은 노래가 재생되지 않고 있습니다.", color = 0xff9a9e))
+            await ctx.send(embed = discord.Embed(description = "> :heart_decoration: 지금은 노래가 재생되지 않고 있습니다.", color = 0xff9a9e))
         else:
-            await ctx.send(embed = discord.Embed(description = ":heart_decoration: 일시정지된 노래를 다시 재생했습니다.", color = 0xff9a9e))
+            await ctx.send(embed = discord.Embed(description = "> :heart_decoration: 일시정지된 노래를 다시 재생했습니다.", color = 0xff9a9e))
 
 
     async def 그만듣기_(ctx):
@@ -75,9 +75,9 @@ class commands_Listening:
         if VoiceChannel.is_playing():
             VoiceChannel.stop()
             number = 0
-            await ctx.send(embed = discord.Embed(description = ":heart_decoration: 재생중인 노래를 종료했습니다.", color = 0xff9a9e))
+            await ctx.send(embed = discord.Embed(description = "> :heart_decoration: 재생중인 노래를 종료했습니다.", color = 0xff9a9e))
         else:
-            await ctx.send(embed = discord.Embed(description = ":heart_decoration: 지금은 노래가 재생되지 않고 있습니다.", color = 0xff9a9e))
+            await ctx.send(embed = discord.Embed(description = "> :heart_decoration: 지금은 노래가 재생되지 않고 있습니다.", color = 0xff9a9e))
 
 
     async def 반복재생_(ctx, url):
