@@ -16,7 +16,7 @@ def thread_():
         b['title'] = a['title']
         resource = requests.get('https://lostark.game.onstove.com/News/Notice/List')
         try:
-            resource.status_code == 200:
+            resource.status_code == 200
             source = resource.text
             soup = BeautifulSoup(source, 'lxml')
             X = soup.find("div", class_="list list--default").find_all("li")[3] 
