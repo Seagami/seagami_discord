@@ -45,9 +45,9 @@ async def 입장(ctx):
     if (ctx.channel.id == int(878003511961464883)):
         await asyncio.sleep(1)
         await seagami.get_channel(int(878003511961464883)).purge(limit=1)
-        await SeagamiCommandsListening.commands_Listening.입장_(ctx)
+        await SeagamiCommandsListening.commands_Listening.in_(ctx)
     else:
-        embed = discord.Embed(description = "> :heart_decoration: 해당 명령어는 노래 채널을 이용해주시기 바랍니다.", color = 0xff9a9e)
+        embed = discord.Embed(description = "> :heart_decoration: 해당 명령어는 명령어 채널을 이용해주시기 바랍니다.", color = 0xff9a9e)
         await ctx.channel.send(embed = embed)
 
 
@@ -58,9 +58,9 @@ async def 퇴장(ctx):
     if (ctx.channel.id == int(878003511961464883)):
         await asyncio.sleep(1)
         await seagami.get_channel(int(878003511961464883)).purge(limit=1)
-        await SeagamiCommandsListening.commands_Listening.퇴장_(ctx)
+        await SeagamiCommandsListening.commands_Listening.out_(ctx)
     else:
-        embed = discord.Embed(description = "> :heart_decoration: 해당 명령어는 노래 채널을 이용해주시기 바랍니다.", color = 0xff9a9e)
+        embed = discord.Embed(description = "> :heart_decoration: 해당 명령어는 명령어 채널을 이용해주시기 바랍니다.", color = 0xff9a9e)
         await ctx.channel.send(embed = embed)
 
 
@@ -71,9 +71,9 @@ async def 재생(ctx, url):
     if (ctx.channel.id == int(878003511961464883)):
         await asyncio.sleep(1)
         await seagami.get_channel(int(878003511961464883)).purge(limit=1)
-        await SeagamiCommandsListening.commands_Listening.재생_(ctx, url)
+        await SeagamiCommandsListening.commands_Listening.play_(ctx, url)
     else:
-        embed = discord.Embed(description = "> :heart_decoration: 해당 명령어는 노래 채널을 이용해주시기 바랍니다.", color = 0xff9a9e)
+        embed = discord.Embed(description = "> :heart_decoration: 해당 명령어는 명령어 채널을 이용해주시기 바랍니다.", color = 0xff9a9e)
         await ctx.channel.send(embed = embed)
 
 
@@ -84,9 +84,9 @@ async def 일시정지(ctx):
     if (ctx.channel.id == int(878003511961464883)):
         await asyncio.sleep(1)
         await seagami.get_channel(int(878003511961464883)).purge(limit=1)
-        await SeagamiCommandsListening.commands_Listening.일시정지_(ctx)
+        await SeagamiCommandsListening.commands_Listening.pause_(ctx)
     else:
-        embed = discord.Embed(description = "> :heart_decoration: 해당 명령어는 노래 채널을 이용해주시기 바랍니다.", color = 0xff9a9e)
+        embed = discord.Embed(description = "> :heart_decoration: 해당 명령어는 명령어 채널을 이용해주시기 바랍니다.", color = 0xff9a9e)
         await ctx.channel.send(embed = embed)
 
 
@@ -97,9 +97,9 @@ async def 다시듣기(ctx):
     if (ctx.channel.id == int(878003511961464883)):
         await asyncio.sleep(1)
         await seagami.get_channel(int(878003511961464883)).purge(limit=1)
-        await SeagamiCommandsListening.commands_Listening.다시듣기_(ctx)
+        await SeagamiCommandsListening.commands_Listening.resume_(ctx)
     else:
-        embed = discord.Embed(description = "> :heart_decoration: 해당 명령어는 노래 채널을 이용해주시기 바랍니다.", color = 0xff9a9e)
+        embed = discord.Embed(description = "> :heart_decoration: 해당 명령어는 명령어 채널을 이용해주시기 바랍니다.", color = 0xff9a9e)
         await ctx.channel.send(embed = embed)
 
 
@@ -110,9 +110,9 @@ async def 그만듣기(ctx):
     if (ctx.channel.id == int(878003511961464883)):
         await asyncio.sleep(1)
         await seagami.get_channel(int(878003511961464883)).purge(limit=1)
-        await SeagamiCommandsListening.commands_Listening.그만듣기_(ctx)
+        await SeagamiCommandsListening.commands_Listening.stop_(ctx)
     else:
-        embed = discord.Embed(description = "> :heart_decoration: 해당 명령어는 노래 채널을 이용해주시기 바랍니다.", color = 0xff9a9e)
+        embed = discord.Embed(description = "> :heart_decoration: 해당 명령어는 명령어 채널을 이용해주시기 바랍니다.", color = 0xff9a9e)
         await ctx.channel.send(embed = embed)
 
 
@@ -123,9 +123,9 @@ async def 반복재생(ctx, url):
     if (ctx.channel.id == int(878003511961464883)):
         await asyncio.sleep(1)
         await seagami.get_channel(int(878003511961464883)).purge(limit=1)
-        await SeagamiCommandsListening.commands_Listening.반복재생_(ctx, url)
+        await SeagamiCommandsListening.commands_Listening.replay_(ctx, url)
     else:
-        embed = discord.Embed(description = "> :heart_decoration: 해당 명령어는 노래 채널을 이용해주시기 바랍니다.", color = 0xff9a9e)
+        embed = discord.Embed(description = "> :heart_decoration: 해당 명령어는 명령어 채널을 이용해주시기 바랍니다.", color = 0xff9a9e)
         await ctx.channel.send(embed = embed)
 
 
