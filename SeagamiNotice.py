@@ -15,7 +15,8 @@ def thread_():
         sleep(5)
         b['title'] = a['title']
         resource = requests.get('https://lostark.game.onstove.com/News/Notice/List')
-        if resource.status_code == 200:
+        try:
+            resource.status_code == 200:
             source = resource.text
             soup = BeautifulSoup(source, 'lxml')
             X = soup.find("div", class_="list list--default").find_all("li")[3] 
@@ -24,7 +25,7 @@ def thread_():
             a['title'] = A.text
             a['Link'] = B
             print('공지사항을 성공적으로 읽었습니다.')
-        else:
+        except:
             print('로스트아크가 점검 중 입니다.')
         sleep(300)
 
