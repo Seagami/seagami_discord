@@ -41,7 +41,7 @@ class commands_Listening:
             URL = L['formats'][0]['url']
             TITLE = L[str('title')]
             embed = discord.Embed(color = 0xff9a9e) 
-            embed.add_field(name = "> 신청하신 노래를 1회 재생 합니다.", value = ":heart_decoration:일시정지 :heart_decoration:다시듣기 :heart_decoration:그만듣기를 사용하실 수 있습니다.", inline = False)
+            embed.add_field(name = "> ```🌷신청하신 노래를 1회 재생 합니다.```", value = "``🌷일시정지 🌷다시듣기 🌷그만듣기를 사용하실 수 있습니다.``", inline = False)
             embed.set_footer(text = TITLE)
             await ctx.send(embed = embed)
             VoiceChannel.play(discord.FFmpegPCMAudio(URL, **B))
@@ -52,9 +52,13 @@ class commands_Listening:
             return None
         if VoiceChannel.is_playing():
             VoiceChannel.pause()
-            await ctx.send(embed = discord.Embed(description = ":heart_decoration: 재생중인 노래를 일시정지 했습니다.", color = 0xff9a9e))
+            embed = discord.Embed(color = 0xff9a9e)
+            embed.add_field(name = "```🌷일시 정지```", value = "``재생 중인 노래를 일시 정지 하였습니다.``", inline = False)
+            await ctx.channel.send(embed = embed)
         else:
-            await ctx.send(embed = discord.Embed(description = ":heart_decoration: 지금은 노래가 재생되지 않고 있습니다.", color = 0xff9a9e))
+            embed = discord.Embed(color = 0xff9a9e)
+            embed.add_field(name = "```🌷일시 정지```", value = "``지금은 노래가 재생되지 않고 있습니다.``", inline = False)
+            await ctx.channel.send(embed = embed)
 
 
     async def resume_(ctx):
@@ -63,9 +67,13 @@ class commands_Listening:
         try:
             VoiceChannel.resume()
         except:
-            await ctx.send(embed = discord.Embed(description = ":heart_decoration: 지금은 노래가 재생되지 않고 있습니다.", color = 0xff9a9e))
+            embed = discord.Embed(color = 0xff9a9e)
+            embed.add_field(name = "```🌷다시 듣기```", value = "``지금은 노래가 재생되지 않고 있습니다.``", inline = False)
+            await ctx.channel.send(embed = embed)
         else:
-            await ctx.send(embed = discord.Embed(description = ":heart_decoration: 일시정지된 노래를 다시 재생했습니다.", color = 0xff9a9e))
+            embed = discord.Embed(color = 0xff9a9e)
+            embed.add_field(name = "```🌷다시 듣기```", value = "``일시 정지한 노래를 다시 재생하였습니다.``", inline = False)
+            await ctx.channel.send(embed = embed)
 
 
     async def stop_(ctx):
@@ -75,9 +83,13 @@ class commands_Listening:
         if VoiceChannel.is_playing():
             VoiceChannel.stop()
             number = 0
-            await ctx.send(embed = discord.Embed(description = ":heart_decoration: 재생중인 노래를 종료했습니다.", color = 0xff9a9e))
+            embed = discord.Embed(color = 0xff9a9e)
+            embed.add_field(name = "```🌷그만 듣기```", value = "``재생 중인 노래를 종료했습니다.``", inline = False)
+            await ctx.channel.send(embed = embed)
         else:
-            await ctx.send(embed = discord.Embed(description = ":heart_decoration: 지금은 노래가 재생되지 않고 있습니다.", color = 0xff9a9e))
+            embed = discord.Embed(color = 0xff9a9e)
+            embed.add_field(name = "```🌷그만 듣기```", value = "``지금은 노래가 재생되지 않고 있습니다.``", inline = False)
+            await ctx.channel.send(embed = embed)
 
 
     async def replay_(ctx, url):
@@ -98,7 +110,7 @@ class commands_Listening:
                 TITLE = L[str('title')]
             number = 1
             embed = discord.Embed(color = 0xff9a9e) 
-            embed.add_field(name = "> 신청하신 노래를 반복 재생 합니다.", value = ":heart_decoration:일시정지 :heart_decoration:다시듣기 :heart_decoration:그만듣기를 사용하실 수 있습니다.", inline = False)
+            embed.add_field(name = "> ```🌷신청하신 노래를 반복 재생 합니다.```", value = "``🌷일시정지 🌷다시듣기 🌷그만듣기를 사용하실 수 있습니다.``", inline = False)
             embed.set_footer(text = TITLE)
             await ctx.send(embed = embed)
             Listening_function.again(ctx, url)
