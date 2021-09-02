@@ -2,6 +2,7 @@ import discord
 import asyncio
 import SeagamiCommandsListening
 import SeagamiNotice
+import SeagamiCharacter
 from discord.ext import commands
 
 
