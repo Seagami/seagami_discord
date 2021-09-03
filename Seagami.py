@@ -30,13 +30,16 @@ async def on_ready():
 
 @seagami.event
 async def on_member_join(member):
-    message_ = "<@{}>님, 새가미와 아이들에 오신 걸 환영합니다.".format(str(member.id))
+    message_ = "<@{}>".format(str(member.id))
     embed = discord.Embed(color = 0xff9a9e)
-    embed.add_field(name = "```🌷환영해요.```", value = f"``{message_}``", inline = False)
-    embed.set_footer(text = "잠시 후 자동으로 역할이 부여됩니다.")
-    await seagami.get_channel(int(879993490996600852)).send(embed = embed)
-    await asyncio.sleep(10)
+    embed.add_field(name = "```🌷환영해요.```", value = f"``🌷``{message_}``님, 새가미와 아이들에 오신 걸 환영합니다.``", inline = False)
+    buttons = [Button(label = "역할 받기", style = 4, custom_id = "4")]
+    await seagami.get_channel(int(879993490996600852)).send(embed = embed, components = buttons)
+    interaction = await seagami.wait_for(
+        "button_click", check = lambda inter: inter.custom_id == "4"
+    )
     await member.add_roles(seagami.get_guild(int(870543165004849152)).get_role(int(870552731419566111)))
+    await interaction.send(content = "공격대 역할을 받았습니다.")
 
 
 @seagami.command()
