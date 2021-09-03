@@ -2,9 +2,12 @@ import discord
 from discord.channel import VoiceChannel
 from youtube_dl import YoutubeDL
 from discord import FFmpegPCMAudio
+from discord_components import ComponentsBot, Button
 
 
 number = 1
+intents = discord.Intents.all()
+seagami = ComponentsBot(command_prefix='.', intents = intents)
 
 
 class commands_Listening:
@@ -39,26 +42,31 @@ class commands_Listening:
             with YoutubeDL(A) as youtube_dl:
                 L = youtube_dl.extract_info(url, download=False)
             URL = L['formats'][0]['url']
-            TITLE = L[str('title')]
             embed = discord.Embed(color = 0xff9a9e) 
-            embed.add_field(name = "```🌷신청하신 노래를 1회 재생 합니다.```", value = "``🌷일시정지 🌷다시듣기 🌷그만듣기를 사용하실 수 있습니다.``", inline = False)
-            embed.set_footer(text = TITLE)
-            await ctx.send(embed = embed)
+            embed.add_field(name = "> ```🌷신청하신 노래를 1회 재생 합니다.```", value = "``아래의 버튼을 눌러 🌷일시정지 🌷다시듣기 🌷그만듣기를 사용하실 수 있습니다.``", inline = False)
+            buttons = [[Button(label = "일시 정지", style = 1, custom_id = "1"), Button(label = "다시 듣기", style = 3, custom_id = "2"), Button(label = "그만 듣기", style = 4, custom_id = "3")]]
+            await ctx.send(embed = embed, components = buttons)
             VoiceChannel.play(discord.FFmpegPCMAudio(URL, **B))
+            
+            interaction = await seagami.wait_for("button_click", check = lambda inter: inter.custom_id == "1")
+            await commands_Listening.pause_(ctx)
+            await interaction.send(content = "재생중인 노래를 일시 정지 하였습니다.")
 
+            interaction = await seagami.wait_for("button_click", check = lambda inter: inter.custom_id == "2")
+            await commands_Listening.resume_(ctx)
+            await interaction.send(content = "일시 정지된 노래를 다시 재생합니다.")
+
+            interaction = await seagami.wait_for("button_click", check = lambda inter: inter.custom_id == "3")
+            await commands_Listening.stop_(ctx)
+            await interaction.send(content = "재생 중인 노래를 종료 합니다.")
 
     async def pause_(ctx):
         if ctx.author.bot:
             return None
         if VoiceChannel.is_playing():
             VoiceChannel.pause()
-            embed = discord.Embed(color = 0xff9a9e)
-            embed.add_field(name = "```🌷일시 정지```", value = "``재생 중인 노래를 일시 정지 하였습니다.``", inline = False)
-            await ctx.channel.send(embed = embed)
         else:
-            embed = discord.Embed(color = 0xff9a9e)
-            embed.add_field(name = "```🌷일시 정지```", value = "``지금은 노래가 재생되지 않고 있습니다.``", inline = False)
-            await ctx.channel.send(embed = embed)
+            pass
 
 
     async def resume_(ctx):
@@ -67,13 +75,7 @@ class commands_Listening:
         try:
             VoiceChannel.resume()
         except:
-            embed = discord.Embed(color = 0xff9a9e)
-            embed.add_field(name = "```🌷다시 듣기```", value = "``지금은 노래가 재생되지 않고 있습니다.``", inline = False)
-            await ctx.channel.send(embed = embed)
-        else:
-            embed = discord.Embed(color = 0xff9a9e)
-            embed.add_field(name = "```🌷다시 듣기```", value = "``일시 정지한 노래를 다시 재생하였습니다.``", inline = False)
-            await ctx.channel.send(embed = embed)
+            pass
 
 
     async def stop_(ctx):
@@ -83,18 +85,12 @@ class commands_Listening:
         if VoiceChannel.is_playing():
             VoiceChannel.stop()
             number = 0
-            embed = discord.Embed(color = 0xff9a9e)
-            embed.add_field(name = "```🌷그만 듣기```", value = "``재생 중인 노래를 종료했습니다.``", inline = False)
-            await ctx.channel.send(embed = embed)
         else:
-            embed = discord.Embed(color = 0xff9a9e)
-            embed.add_field(name = "```🌷그만 듣기```", value = "``지금은 노래가 재생되지 않고 있습니다.``", inline = False)
-            await ctx.channel.send(embed = embed)
+            pass
 
 
     async def replay_(ctx, url):
         global number
-        A = {'format': 'bestaudio', 'noplaylist':'True'}
         if ctx.author.bot:
             return None
         try:
@@ -105,14 +101,23 @@ class commands_Listening:
                 await VoiceChannel.move_to(ctx.message.author.voice.channel)
             except:
                 pass
-            with YoutubeDL(A) as youtube_dl:
-                L = youtube_dl.extract_info(url, download=False)
-                TITLE = L[str('title')]
             number = 1
             embed = discord.Embed(color = 0xff9a9e) 
-            embed.add_field(name = "```🌷신청하신 노래를 반복 재생 합니다.```", value = "``🌷일시정지 🌷다시듣기 🌷그만듣기를 사용하실 수 있습니다.``", inline = False)
-            embed.set_footer(text = TITLE)
-            await ctx.send(embed = embed)
+            embed.add_field(name = "> ```🌷신청하신 노래를 1회 재생 합니다.```", value = "``아래의 버튼을 눌러 🌷일시정지 🌷다시듣기 🌷그만듣기를 사용하실 수 있습니다.``", inline = False)
+            buttons = [[Button(label = "일시 정지", style = 1, custom_id = "1"), Button(label = "다시 듣기", style = 3, custom_id = "2"), Button(label = "그만 듣기", style = 4, custom_id = "3")]]
+            await ctx.send(embed = embed, components = buttons)
+            
+            interaction = await seagami.wait_for("button_click", check = lambda inter: inter.custom_id == "1")
+            await commands_Listening.pause_(ctx)
+            await interaction.send(content = "재생중인 노래를 일시 정지 하였습니다.")
+
+            interaction = await seagami.wait_for("button_click", check = lambda inter: inter.custom_id == "2")
+            await commands_Listening.resume_(ctx)
+            await interaction.send(content = "일시 정지된 노래를 다시 재생합니다.")
+
+            interaction = await seagami.wait_for("button_click", check = lambda inter: inter.custom_id == "3")
+            await commands_Listening.stop_(ctx)
+            await interaction.send(content = "재생 중인 노래를 종료 합니다.")
             Listening_function.again(ctx, url)
 
 
