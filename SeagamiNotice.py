@@ -10,7 +10,6 @@ b = {'title':''}
 
 def thread_():
     while True:
-        sleep(5)
         b['title'] = a['title']
         try:
             resource = requests.get('https://lostark.game.onstove.com/News/Notice/List')
