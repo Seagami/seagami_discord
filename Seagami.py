@@ -3,6 +3,7 @@ import asyncio
 import SeagamiCommandsListening
 import SeagamiNotice
 import SeagamiCharacter
+import SeagamiUpdate
 from discord.ext import commands
 
 
@@ -11,19 +12,37 @@ intents = discord.Intents.all()
 seagami = commands.Bot(command_prefix='.', intents = intents)
 
 
+class Update_:
+    async def a_():
+        await asyncio.sleep(1)
+        if SeagamiNotice.a['title'] == SeagamiNotice.b['title']:
+            print('')
+        else:
+            embed = discord.Embed(color = 0xff9a9e)
+            embed.add_field(name = "```🌷로스트아크 공지사항```", value = "``🌷로스트아크 점검 시, 봇의 기능이 제한됩니다.``", inline = False)
+            embed.add_field(name = f"```🔯 {SeagamiNotice.a['title']}```", value = '``📕``'f"[바로가기]({SeagamiNotice.a['Link']})", inline = False)
+            await seagami.get_channel(int(877973959465914378)).send(embed = embed)
+
+
+class Update:
+    async def b_():
+        await asyncio.sleep(1)
+        if SeagamiUpdate.c['title'] == SeagamiUpdate.d['title']:
+            print('')
+        else:
+            embed = discord.Embed(color = 0xff9a9e)
+            embed.add_field(name = "```🌷로스트아크 리샤의 편지```", value = "``🌷로스트아크 점검 시, 봇의 기능이 제한됩니다.``", inline = False)
+            embed.add_field(name = f"```🔯 {SeagamiUpdate.c['title']}```", value = '``📕``'f"[바로가기]({SeagamiUpdate.c['Link']})", inline = False)
+            await seagami.get_channel(int(877973959465914378)).send(embed = embed)
+
+
 @seagami.event
 async def on_ready():
     await seagami.change_presence(status=discord.Status.online)
     print('[알림]디스코드 봇 서비스가 시작되었습니다...', seagami.user.name)
     while True:
-        if SeagamiNotice.a['title'] == SeagamiNotice.b['title']:
-            print('새 공지사항이 없습니다.')
-        else:
-            print('알림 채널에 새 공지사항을 등록합니다.')
-            embed = discord.Embed(color = 0xff9a9e)
-            embed.add_field(name = "> ```🌷로스트아크 공지사항```", value = "> ``🌷로스트아크 점검 시, 봇의 기능이 제한됩니다.``", inline = False)
-            embed.add_field(name = f"```🔯 {SeagamiNotice.a['title']}```", value = '``📕``'f"[바로가기]({SeagamiNotice.a['Link']})", inline = False)
-            await seagami.get_channel(int(878004091505221643)).send(embed = embed)
+        await Update_.a_()
+        await Update.b_()
         await asyncio.sleep(335)
 
 
