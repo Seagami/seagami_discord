@@ -5,6 +5,7 @@ import SeagamiNotice
 import SeagamiCharacter
 import SeagamiUpdate
 from discord.ext import commands
+from discord_components import DiscordComponents, Button
 
 
 token = "ODc1OTU4ODEzMzE5MTA2NjAw.YRdGNw.PEJaZghHmbhZUIq-chrPvip7ZNY"
@@ -16,12 +17,17 @@ class Update_:
     async def a_():
         await asyncio.sleep(1)
         if SeagamiNotice.a['title'] == SeagamiNotice.b['title']:
-            print('')
+            embed = discord.Embed(color = 0xff9a9e)
+            embed.add_field(name = "```🌷로스트아크 공지사항```", value = "``🌷로스트아크 점검 시, 봇의 기능이 제한됩니다.``", inline = False)
+            embed.add_field(name = f"```👑 {SeagamiNotice.a['title']}```", value = '``📕 추가 정보를 확인하려면 아래의 바로가기 버튼을 눌러주세요.``', inline = False)
+            buttons = [Button(label = "바로가기", style = 5, url = f"{SeagamiNotice.a['Link']}", custom_id="Notice")]
+            await seagami.get_channel(int(878004091505221643)).send(embed = embed, components = buttons)
         else:
             embed = discord.Embed(color = 0xff9a9e)
             embed.add_field(name = "```🌷로스트아크 공지사항```", value = "``🌷로스트아크 점검 시, 봇의 기능이 제한됩니다.``", inline = False)
-            embed.add_field(name = f"```🔯 {SeagamiNotice.a['title']}```", value = '``📕``'f"[바로가기]({SeagamiNotice.a['Link']})", inline = False)
-            await seagami.get_channel(int(878004091505221643)).send(embed = embed)
+            embed.add_field(name = f"```👑 {SeagamiNotice.a['title']}```", value = '``📕 추가 정보를 확인하려면 아래의 바로가기 버튼을 눌러주세요.``', inline = False)
+            buttons = [Button(label = "바로가기", style = 5, url = f"{SeagamiNotice.a['Link']}", custom_id="Notice")]
+            await seagami.get_channel(int(878004091505221643)).send(embed = embed, components = buttons)
 
 
 class Update:
@@ -32,8 +38,9 @@ class Update:
         else:
             embed = discord.Embed(color = 0xff9a9e)
             embed.add_field(name = "```🌷로스트아크 리샤의 편지```", value = "``🌷로스트아크 점검 시, 봇의 기능이 제한됩니다.``", inline = False)
-            embed.add_field(name = f"```🔯 {SeagamiUpdate.c['title']}```", value = '``📕``'f"[바로가기]({SeagamiUpdate.c['Link']})", inline = False)
-            await seagami.get_channel(int(878004091505221643)).send(embed = embed)
+            embed.add_field(name = f"```👑 {SeagamiUpdate.c['title']}```", value = '``📕 추가 정보를 확인하려면 아래의 바로가기 버튼을 눌러주세요.``', inline = False)
+            buttons = [Button(label = "바로가기", style = 5, url = f"{SeagamiUpdate.c['Link']}", custom_id="New content")]
+            await seagami.get_channel(int(878004091505221643)).send(embed = embed, components = buttons)
 
 
 @seagami.event
