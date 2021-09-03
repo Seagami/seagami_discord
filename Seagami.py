@@ -3,7 +3,6 @@ import asyncio
 import SeagamiCommandsListening
 import SeagamiNotice
 import SeagamiCharacter
-import SeagamiUpdate
 from discord.ext import commands
 from discord_components import DiscordComponents, Button
 
