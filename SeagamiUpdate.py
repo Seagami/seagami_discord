@@ -12,7 +12,6 @@ def thread_():
     while True:
         sleep(5)
         d['title'] = c['title']
-        sleep(86400)
         try:
             resource = requests.get('https://lostark.game.onstove.com/News/GMNote/List')
             if resource.status_code == 200:
@@ -30,6 +29,7 @@ def thread_():
         except:
             print('로스트아크 서버 점검 중 입니다.')
             print(resource.status_code)
+        sleep(300)
 
 
 thread = threading.Thread(target = thread_)
