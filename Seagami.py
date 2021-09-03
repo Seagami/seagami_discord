@@ -18,7 +18,7 @@ async def on_ready():
     print('[알림]디스코드 봇 서비스가 시작되었습니다...', seagami.user.name)
     while True:
         if SeagamiNotice.a['title'] == SeagamiNotice.b['title']:
-            return
+            print('')
         else:
             embed = discord.Embed(color = 0xff9a9e)
             embed.add_field(name = "```🌷로스트아크 공지사항```", value = "``🌷로스트아크 점검 시, 봇의 기능이 제한됩니다.``", inline = False)
