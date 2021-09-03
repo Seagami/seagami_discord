@@ -15,7 +15,6 @@ seagami = commands.Bot(command_prefix='.', intents = intents)
 
 class Update_:
     async def a_():
-        await asyncio.sleep(1)
         if SeagamiNotice.a['title'] == SeagamiNotice.b['title']:
             embed = discord.Embed(color = 0xff9a9e)
             embed.add_field(name = "```🌷로스트아크 공지사항```", value = "``🌷로스트아크 점검 시, 봇의 기능이 제한됩니다.``", inline = False)
@@ -32,7 +31,6 @@ class Update_:
 
 class Update:
     async def b_():
-        await asyncio.sleep(1)
         if SeagamiUpdate.c['title'] == SeagamiUpdate.d['title']:
             print('')
         else:
