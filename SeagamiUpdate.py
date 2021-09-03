@@ -11,6 +11,7 @@ d = {'title':''}
 def thread_():
     while True:
         d['title'] = c['title']
+        sleep(5)
         try:
             resource = requests.get('https://lostark.game.onstove.com/News/GMNote/List')
             if resource.status_code == 200:
