@@ -26,7 +26,7 @@ class Update_:
 
 class Update:
     async def b_():
-        await asyncio.sleep(1)
+        await asyncio.sleep(86000)
         if SeagamiUpdate.c['title'] == SeagamiUpdate.d['title']:
             print('')
         else:
