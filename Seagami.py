@@ -13,8 +13,11 @@ intents = discord.Intents.all()
 seagami = commands.Bot(command_prefix='.', intents = intents)
 
 
-class Update_:
-    async def a_():
+@seagami.event
+async def on_ready():
+    await seagami.change_presence(status=discord.Status.online)
+    print('[알림]디스코드 봇 서비스가 시작되었습니다...', seagami.user.name)
+    while True:
         if SeagamiNotice.a['title'] == SeagamiNotice.b['title']:
             embed = discord.Embed(color = 0xff9a9e)
             embed.add_field(name = "```🌷로스트아크 공지사항```", value = "``🌷로스트아크 점검 시, 봇의 기능이 제한됩니다.``", inline = False)
@@ -27,27 +30,6 @@ class Update_:
             embed.add_field(name = f"```👑 {SeagamiNotice.a['title']}```", value = '``📕 추가 정보를 확인하려면 아래의 바로가기 버튼을 눌러주세요.``', inline = False)
             buttons = [Button(label = "바로가기", style = 5, url = f"{SeagamiNotice.a['Link']}", custom_id="Notice")]
             await seagami.get_channel(int(878004091505221643)).send(embed = embed, components = buttons)
-
-
-class Update:
-    async def b_():
-        if SeagamiUpdate.c['title'] == SeagamiUpdate.d['title']:
-            print('')
-        else:
-            embed = discord.Embed(color = 0xff9a9e)
-            embed.add_field(name = "```🌷로스트아크 리샤의 편지```", value = "``🌷로스트아크 점검 시, 봇의 기능이 제한됩니다.``", inline = False)
-            embed.add_field(name = f"```👑 {SeagamiUpdate.c['title']}```", value = '``📕 추가 정보를 확인하려면 아래의 바로가기 버튼을 눌러주세요.``', inline = False)
-            buttons = [Button(label = "바로가기", style = 5, url = f"{SeagamiUpdate.c['Link']}", custom_id="New content")]
-            await seagami.get_channel(int(878004091505221643)).send(embed = embed, components = buttons)
-
-
-@seagami.event
-async def on_ready():
-    await seagami.change_presence(status=discord.Status.online)
-    print('[알림]디스코드 봇 서비스가 시작되었습니다...', seagami.user.name)
-    while True:
-        await Update_.a_()
-        await Update.b_()
         await asyncio.sleep(335)
 
 
