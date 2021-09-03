@@ -1,4 +1,3 @@
-import time
 import threading
 import requests
 from bs4 import BeautifulSoup
@@ -11,7 +10,6 @@ b = {'title':''}
 
 def thread_():
     while True:
-        print(time.strftime('%m월 %d일 %H시 %M분'))
         sleep(5)
         b['title'] = a['title']
         try:
@@ -24,8 +22,6 @@ def thread_():
                 B = ("https://lostark.game.onstove.com/" + X.find("a")["href"])
                 a['title'] = A.text
                 a['Link'] = B
-                print('공지사항을 성공적으로 읽었습니다.')
-                print(resource.status_code)
         except:
             print('로스트아크 서버 점검 중 입니다.')
             print(resource.status_code)
