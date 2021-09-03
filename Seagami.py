@@ -76,7 +76,7 @@ async def 퇴장(ctx):
 async def 재생(ctx, url):
     if (ctx.channel.id == int(878003511961464883)):
         if ctx.author.bot:
-            return None
+            pass
         else:
             await SeagamiCommandsListening.commands_Listening.play_(ctx, url)
             await asyncio.sleep(1)
@@ -135,7 +135,7 @@ async def 그만듣기(ctx):
 async def 반복재생(ctx, url):
     if (ctx.channel.id == int(878003511961464883)):
         if ctx.author.bot:
-            return None
+            pass
         else:
             await SeagamiCommandsListening.commands_Listening.replay_(ctx, url)
             await asyncio.sleep(1)
