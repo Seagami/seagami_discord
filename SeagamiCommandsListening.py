@@ -1,4 +1,5 @@
 import discord
+import Seagami
 from discord.channel import VoiceChannel
 from youtube_dl import YoutubeDL
 from discord import FFmpegPCMAudio
@@ -6,7 +7,8 @@ from discord_components import ComponentsBot, Button
 
 
 number = 1
-seagami = discord.Client()
+intents = discord.Intents.all()
+seagami = Seagami.seagami
 
 
 class commands_Listening:
