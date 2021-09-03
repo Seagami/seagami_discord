@@ -21,7 +21,7 @@ class Update_:
             embed = discord.Embed(color = 0xff9a9e)
             embed.add_field(name = "```🌷로스트아크 공지사항```", value = "``🌷로스트아크 점검 시, 봇의 기능이 제한됩니다.``", inline = False)
             embed.add_field(name = f"```🔯 {SeagamiNotice.a['title']}```", value = '``📕``'f"[바로가기]({SeagamiNotice.a['Link']})", inline = False)
-            await seagami.get_channel(int(877973959465914378)).send(embed = embed)
+            await seagami.get_channel(int(878004091505221643)).send(embed = embed)
 
 
 class Update:
@@ -33,7 +33,7 @@ class Update:
             embed = discord.Embed(color = 0xff9a9e)
             embed.add_field(name = "```🌷로스트아크 리샤의 편지```", value = "``🌷로스트아크 점검 시, 봇의 기능이 제한됩니다.``", inline = False)
             embed.add_field(name = f"```🔯 {SeagamiUpdate.c['title']}```", value = '``📕``'f"[바로가기]({SeagamiUpdate.c['Link']})", inline = False)
-            await seagami.get_channel(int(877973959465914378)).send(embed = embed)
+            await seagami.get_channel(int(878004091505221643)).send(embed = embed)
 
 
 @seagami.event
