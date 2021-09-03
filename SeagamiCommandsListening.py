@@ -6,8 +6,7 @@ from discord_components import ComponentsBot, Button
 
 
 number = 1
-intents = discord.Intents.all()
-seagami = ComponentsBot(command_prefix='.', intents = intents)
+seagami = discord.Client()
 
 
 class commands_Listening:
@@ -97,7 +96,7 @@ class commands_Listening:
                 pass
             number = 1
             embed = discord.Embed(color = 0xff9a9e) 
-            embed.add_field(name = "```🌷신청하신 노래를 1회 재생 합니다.```", value = "``아래의 버튼을 눌러 🌷일시정지 🌷다시듣기 🌷그만듣기를 사용하실 수 있습니다.``", inline = False)
+            embed.add_field(name = "```🌷신청하신 노래를 반복 재생 합니다.```", value = "``아래의 버튼을 눌러 🌷일시정지 🌷다시듣기 🌷그만듣기를 사용하실 수 있습니다.``", inline = False)
             buttons = [[Button(label = "일시 정지", style = 1, custom_id = "1"), Button(label = "다시 듣기", style = 3, custom_id = "2"), Button(label = "그만 듣기", style = 4, custom_id = "3")]]
             await ctx.send(embed = embed, components = buttons)
             Listening_function.again(ctx, url)
