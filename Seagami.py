@@ -34,7 +34,7 @@ async def on_member_join(member):
     embed.add_field(name = "```🌷환영해요.```", value = f"``🌷``{message_}``님, 새가미와 아이들에 오신 걸 환영합니다.``", inline = False)
     buttons = [Button(label = "역할 받기", style = 4, custom_id = "4")]
     await seagami.get_channel(int(879993490996600852)).send(embed = embed, components = buttons)
-    await seagami.wait_for(check = lambda inter: inter.custom_id == "role")
+    await seagami.wait_for('button_click', check = lambda inter: inter.custom_id == "role")
     await add_role(member)
     await seagami.reply(content = "공격대 역할을 받았습니다.")
 
