@@ -153,21 +153,25 @@ async def 검색(ctx, name):
 @buttons.click
 async def button_pause(ctx):
     await SeagamiCommandsListening.commands_Listening.pause_()
+    await ctx.reply('노래가 일시 정지 되었습니다.')
 
 
 @buttons.click
 async def button_resume(ctx):
-    await SeagamiCommandsListening.commands_Listening.resume_()        
+    await SeagamiCommandsListening.commands_Listening.resume_()
+    await ctx.reply('노래가 다시 재생 되고 있습니다.')      
     
 
 @buttons.click
 async def button_stop(ctx):
     await SeagamiCommandsListening.commands_Listening.stop_()  
+    await ctx.reply('재생중인 노래를 종료 하였습니다.')
     
 
 @buttons.click
 async def button_out(ctx):
-    await SeagamiCommandsListening.commands_Listening.out_()        
+    await SeagamiCommandsListening.commands_Listening.out_()  
+    await ctx.reply('새가미 봇이 음성채널에서 퇴장하였습니다.')
            
 
 seagami.run(token)
