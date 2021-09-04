@@ -34,6 +34,11 @@ async def on_member_join(member):
     embed.add_field(name = "```🌷환영해요.```", value = f"``🌷``{message_}``님, 새가미와 아이들에 오신 걸 환영합니다.``", inline = False)
     buttons = [Button(label = "역할 받기", style = 4, custom_id = "role")]
     await seagami.get_channel(int(879993490996600852)).send(embed = embed, components = buttons)
+    interaction = await seagami.wait_for(
+        "button_click", check = lambda inter: inter.custom_id == "role"
+    )
+    await add_role(member)
+    await interaction.reply('공격대 역할을 지급하였습니다.')
 
 @seagami.command()
 async def 입장(ctx):
@@ -82,7 +87,7 @@ async def 반복재생(ctx, url):
                 [Button(label = "일시 정지", style = 1, custom_id = "button_pause"), 
                  Button(label = "다시 듣기", style = 3, custom_id = "button_resume"), 
                  Button(label = "그만 듣기", style = 4, custom_id = "button_stop"), 
-                 Button(label = "퇴장", style = 4, custom_id = "8")
+                 Button(label = "퇴장", style = 4, custom_id = "button_out")
                 ]
         ]
         await ctx.send(embed = embed, components = buttons)  
@@ -132,11 +137,6 @@ async def 검색(ctx, name):
         
 async def add_role(member):
     await member.add_roles(seagami.get_guild(int(870543165004849152)).get_role(int(870552731419566111)))      
-
-@buttons.click
-async def role(ctx, member):
-    await add_role(member)
-    await ctx.reply('공격대 역할을 지급하였습니다.')
         
 @buttons.click
 async def button_pause(ctx):
