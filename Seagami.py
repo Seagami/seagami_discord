@@ -7,12 +7,10 @@ from discord.ext import commands
 from discord_components import *
 from discord_buttons_plugin import *
 
-
 token = "ODc1OTU4ODEzMzE5MTA2NjAw.YRdGNw.PEJaZghHmbhZUIq-chrPvip7ZNY"
 intents = discord.Intents.all()
 seagami = commands.Bot(command_prefix='.', intents = intents)
 buttons = ButtonsClient(seagami)
-
 
 @seagami.event
 async def on_ready():
@@ -28,11 +26,9 @@ async def on_ready():
             buttons = [Button(label = "바로가기", style = 5, url = f"{SeagamiNotice.a['Link']}", custom_id="Notice")]
             await seagami.get_channel(int(878004091505221643)).send(embed = embed, components = buttons)
         await asyncio.sleep(335)
-
         
 async def add_role(member):
     await member.add_roles(seagami.get_guild(int(870543165004849152)).get_role(int(870552731419566111)))
-  
         
 @seagami.event
 async def on_member_join(member):
@@ -47,7 +43,6 @@ async def on_member_join(member):
     await add_role(member)
     await interaction.send(content = "공격대 역할을 받았습니다.")
 
-
 @seagami.command()
 async def 입장(ctx):
     if (ctx.channel.id == int(878003511961464883)):
@@ -61,7 +56,6 @@ async def 입장(ctx):
         embed = discord.Embed(color = 0xff9a9e)
         embed.add_field(name = "```🌷경고```", value = "``해당 명령어는 노래 채널을 이용해 주시기 바랍니다.``", inline = False)
         await ctx.channel.send(embed = embed)
-
 
 @seagami.command()
 async def 재생(ctx, url):
@@ -78,7 +72,6 @@ async def 재생(ctx, url):
         embed.add_field(name = "```🌷경고```", value = "``해당 명령어는 노래 채널을 이용해 주시기 바랍니다.``", inline = False)
         await ctx.channel.send(embed = embed)
 
-
 @seagami.command()
 async def 반복재생(ctx, url):
     if (ctx.channel.id == int(878003511961464883)):
@@ -93,7 +86,6 @@ async def 반복재생(ctx, url):
         embed = discord.Embed(color = 0xff9a9e)
         embed.add_field(name = "```🌷경고```", value = "``해당 명령어는 노래 채널을 이용해 주시기 바랍니다.``", inline = False)
         await ctx.channel.send(embed = embed)
-
 
 @seagami.command()
 async def 검색(ctx, name):
@@ -134,24 +126,20 @@ async def 검색(ctx, name):
         embed.add_field(name = "```🌷경고```", value = "``해당 명령어는 검색 채널을 이용해 주시기 바랍니다.``", inline = False)
         await ctx.channel.send(embed = embed)
         
-        
 @buttons.click
 async def button_pause(ctx):
     await SeagamiCommandsListening.commands_Listening.pause_()
     await ctx.reply('노래가 일시 정지 되었습니다.')
 
-
 @buttons.click
 async def button_resume(ctx):
     await SeagamiCommandsListening.commands_Listening.resume_()
     await ctx.reply('노래가 다시 재생 되고 있습니다.')      
-    
 
 @buttons.click
 async def button_stop(ctx):
     await SeagamiCommandsListening.commands_Listening.stop_()  
     await ctx.reply('재생중인 노래를 종료 하였습니다.')
-    
 
 @buttons.click
 async def button_out(ctx):
