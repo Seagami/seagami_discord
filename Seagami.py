@@ -115,7 +115,7 @@ async def 검색(ctx, name):
                         embed.add_field(name = "```👑각인```", value = f"``{SeagamiCharacter.ability_engrave[f'ability_engrave{count}']}``", inline = True)
                 except:
                     await asyncio.sleep(1)
-                    buttons = ActionRow([Button(label = "바로가기", style = ButtonType().Link, url = f'https://lostark.game.onstove.com/Profile/Character/{name}', custom_id = "search")])
+                    buttons = [Button(label = "바로가기", style = ButtonType().Link, url = f'https://lostark.game.onstove.com/Profile/Character/{name}', custom_id = "search")]
                     await seagami.get_channel(int(882916863779168267)).send(embed = embed, components = buttons)
             else:
                 embed = discord.Embed(color = 0xff9a9e)
