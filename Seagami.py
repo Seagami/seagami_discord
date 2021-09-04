@@ -9,7 +9,7 @@ from discord_buttons_plugin import *
 
 token = "ODc1OTU4ODEzMzE5MTA2NjAw.YRdGNw.PEJaZghHmbhZUIq-chrPvip7ZNY"
 intents = discord.Intents.all()
-seagami = components.Bot(command_prefix='.', intents = intents)
+seagami = componentsBot(command_prefix='.', intents = intents)
 buttons = ButtonsClient(seagami)
 
 @seagami.event
