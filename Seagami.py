@@ -64,21 +64,6 @@ async def 입장(ctx):
 
 
 @seagami.command()
-async def 퇴장(ctx):
-    if (ctx.channel.id == int(878003511961464883)):
-        if ctx.author.bot:
-            return None
-        else:
-            await SeagamiCommandsListening.commands_Listening.out_(ctx)
-            await asyncio.sleep(1)
-            await ctx.message.delete()
-    else:
-        embed = discord.Embed(color = 0xff9a9e)
-        embed.add_field(name = "```🌷경고```", value = "``해당 명령어는 노래 채널을 이용해 주시기 바랍니다.``", inline = False)
-        await ctx.channel.send(embed = embed)
-
-
-@seagami.command()
 async def 재생(ctx, url):
     if (ctx.channel.id == int(878003511961464883)):
         await SeagamiCommandsListening.commands_Listening.play_(ctx, url)
