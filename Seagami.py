@@ -27,7 +27,11 @@ async def on_ready():
             await seagami.get_channel(int(878004091505221643)).send(embed = embed, components = buttons)
         await asyncio.sleep(335)
 
-
+        
+async def add_role(member):
+    await member.add_roles(seagami.get_guild(int(870543165004849152)).get_role(int(870552731419566111)))
+  
+        
 @seagami.event
 async def on_member_join(member):
     message_ = "<@{}>".format(str(member.id))
@@ -38,7 +42,7 @@ async def on_member_join(member):
     interaction = await seagami.wait_for(
         "button_click", check = lambda inter: inter.custom_id == "4"
     )
-    await member.add_roles(seagami.get_guild(int(870543165004849152)).get_role(int(870552731419566111)))
+    await add_role(member)
     await interaction.send(content = "공격대 역할을 받았습니다.")
 
 
