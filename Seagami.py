@@ -4,13 +4,13 @@ import SeagamiCommandsListening
 import SeagamiNotice
 import SeagamiCharacter
 from discord.ext import commands
-from discord_components import *
-from discord_buttons_plugin import *
+from discord_components import ComponentsBot, Button
+
 
 token = "ODc1OTU4ODEzMzE5MTA2NjAw.YRdGNw.PEJaZghHmbhZUIq-chrPvip7ZNY"
 intents = discord.Intents.all()
-seagami = commands.Bot(command_prefix='.', intents = intents)
-buttons = ButtonsClient(seagami)
+seagami = ComponentsBot(command_prefix='.', intents = intents)
+
 
 @seagami.event
 async def on_ready():
@@ -26,9 +26,11 @@ async def on_ready():
             buttons = [Button(label = "바로가기", style = 5, url = f"{SeagamiNotice.a['Link']}", custom_id="Notice")]
             await seagami.get_channel(int(878004091505221643)).send(embed = embed, components = buttons)
         await asyncio.sleep(335)
+
         
 async def add_role(member):
     await member.add_roles(seagami.get_guild(int(870543165004849152)).get_role(int(870552731419566111)))
+  
         
 @seagami.event
 async def on_member_join(member):
@@ -42,6 +44,7 @@ async def on_member_join(member):
     )
     await add_role(member)
     await interaction.send(content = "공격대 역할을 받았습니다.")
+
 
 @seagami.command()
 async def 입장(ctx):
@@ -57,6 +60,22 @@ async def 입장(ctx):
         embed.add_field(name = "```🌷경고```", value = "``해당 명령어는 노래 채널을 이용해 주시기 바랍니다.``", inline = False)
         await ctx.channel.send(embed = embed)
 
+
+@seagami.command()
+async def 퇴장(ctx):
+    if (ctx.channel.id == int(878003511961464883)):
+        if ctx.author.bot:
+            return None
+        else:
+            await SeagamiCommandsListening.commands_Listening.out_(ctx)
+            await asyncio.sleep(1)
+            await ctx.message.delete()
+    else:
+        embed = discord.Embed(color = 0xff9a9e)
+        embed.add_field(name = "```🌷경고```", value = "``해당 명령어는 노래 채널을 이용해 주시기 바랍니다.``", inline = False)
+        await ctx.channel.send(embed = embed)
+
+
 @seagami.command()
 async def 재생(ctx, url):
     if (ctx.channel.id == int(878003511961464883)):
@@ -65,12 +84,30 @@ async def 재생(ctx, url):
         await ctx.message.delete()
         embed = discord.Embed(color = 0xff9a9e) 
         embed.add_field(name = "```🌷신청하신 노래를 1회 재생 합니다.```", value = "``아래의 버튼을 눌러 👑명령어를 사용하실 수 있습니다.``", inline = False)
-        buttons = [[Button(label = "일시 정지", style = 1, custom_id = "button_pause"), Button(label = "다시 듣기", style = 3, custom_id = "button_resume"), Button(label = "그만 듣기", style = 4, custom_id = "button_stop"), Button(label = "퇴장", style = 4, custom_id = "button_out")]]
+        buttons = [[Button(label = "일시 정지", style = 1, custom_id = "1"), Button(label = "다시 듣기", style = 3, custom_id = "2"), Button(label = "그만 듣기", style = 4, custom_id = "3"), Button(label = "퇴장", style = 4, custom_id = "9")]]
         await ctx.send(embed = embed, components = buttons)
+            
+        interaction = await seagami.wait_for("button_click", check = lambda inter: inter.custom_id == "1")
+        await SeagamiCommandsListening.commands_Listening.pause_()
+        await interaction.send(content = "재생중인 노래를 일시 정지 하였습니다.")
+
+        interaction = await seagami.wait_for("button_click", check = lambda inter: inter.custom_id == "2")
+        await SeagamiCommandsListening.commands_Listening.resume_()
+        await interaction.send(content = "일시 정지된 노래를 다시 재생합니다.")
+
+        interaction = await seagami.wait_for("button_click", check = lambda inter: inter.custom_id == "3")
+        await SeagamiCommandsListening.commands_Listening.stop_()
+        await interaction.send(content = "재생 중인 노래를 종료 합니다.")
+        
+        interaction = await seagami.wait_for("button_click", check = lambda inter: inter.custom_id == "9")
+        await SeagamiCommandsListening.commands_Listening.out_()
+        await interaction.send(content = "새가미 봇이 음성채널에서 퇴장했습니다.")
+        
     else:
         embed = discord.Embed(color = 0xff9a9e)
         embed.add_field(name = "```🌷경고```", value = "``해당 명령어는 노래 채널을 이용해 주시기 바랍니다.``", inline = False)
         await ctx.channel.send(embed = embed)
+
 
 @seagami.command()
 async def 반복재생(ctx, url):
@@ -80,12 +117,30 @@ async def 반복재생(ctx, url):
         await ctx.message.delete()
         embed = discord.Embed(color = 0xff9a9e) 
         embed.add_field(name = "```🌷신청하신 노래를 반복 재생 합니다.```", value = "``아래의 버튼을 눌러 👑명령어를 사용하실 수 있습니다.``", inline = False)
-        buttons = [[Button(label = "일시 정지", style = 1, custom_id = "button_pause"), Button(label = "다시 듣기", style = 3, custom_id = "button_resume"), Button(label = "그만 듣기", style = 4, custom_id = "button_stop"), Button(label = "퇴장", style = 4, custom_id = "8")]]
-        await ctx.send(embed = embed, components = buttons)  
+        buttons = [[Button(label = "일시 정지", style = 1, custom_id = "5"), Button(label = "다시 듣기", style = 3, custom_id = "6"), Button(label = "그만 듣기", style = 4, custom_id = "7"), Button(label = "퇴장", style = 4, custom_id = "8")]]
+        await ctx.send(embed = embed, components = buttons)
+            
+        interaction = await seagami.wait_for("button_click", check = lambda inter: inter.custom_id == "5")
+        await SeagamiCommandsListening.commands_Listening.pause_()
+        await interaction.send(content = "재생중인 노래를 일시 정지 하였습니다.")
+
+        interaction = await seagami.wait_for("button_click", check = lambda inter: inter.custom_id == "6")
+        await SeagamiCommandsListening.commands_Listening.resume_()
+        await interaction.send(content = "일시 정지된 노래를 다시 재생합니다.")
+
+        interaction = await seagami.wait_for("button_click", check = lambda inter: inter.custom_id == "7")
+        await SeagamiCommandsListening.commands_Listening.stop_()
+        await interaction.send(content = "재생 중인 노래를 종료 합니다.")
+        
+        interaction = await seagami.wait_for("button_click", check = lambda inter: inter.custom_id == "8")
+        await SeagamiCommandsListening.commands_Listening.out_()
+        await interaction.send(content = "새가미 봇이 음성채널에서 퇴장했습니다.")
+        
     else:
         embed = discord.Embed(color = 0xff9a9e)
         embed.add_field(name = "```🌷경고```", value = "``해당 명령어는 노래 채널을 이용해 주시기 바랍니다.``", inline = False)
         await ctx.channel.send(embed = embed)
+
 
 @seagami.command()
 async def 검색(ctx, name):
@@ -114,8 +169,7 @@ async def 검색(ctx, name):
                     for count in range(8):
                         embed.add_field(name = "```👑각인```", value = f"``{SeagamiCharacter.ability_engrave[f'ability_engrave{count}']}``", inline = True)
                 except:
-                    await asyncio.sleep(1)
-                    buttons = [Button(label = "바로가기", style = ButtonType().Link, url = f'https://lostark.game.onstove.com/Profile/Character/{name}', custom_id = "search")]
+                    buttons = [Button(label = "바로가기", style = 5, url = f'https://lostark.game.onstove.com/Profile/Character/{name}', custom_id="Search")]
                     await seagami.get_channel(int(882916863779168267)).send(embed = embed, components = buttons)
             else:
                 embed = discord.Embed(color = 0xff9a9e)
@@ -126,26 +180,6 @@ async def 검색(ctx, name):
         embed = discord.Embed(color = 0xff9a9e)
         embed.add_field(name = "```🌷경고```", value = "``해당 명령어는 검색 채널을 이용해 주시기 바랍니다.``", inline = False)
         await ctx.channel.send(embed = embed)
-        
-@buttons.click
-async def button_pause(ctx):
-    await SeagamiCommandsListening.commands_Listening.pause_()
-    await ctx.reply('노래가 일시 정지 되었습니다.')
 
-@buttons.click
-async def button_resume(ctx):
-    await SeagamiCommandsListening.commands_Listening.resume_()
-    await ctx.reply('노래가 다시 재생 되고 있습니다.')      
-
-@buttons.click
-async def button_stop(ctx):
-    await SeagamiCommandsListening.commands_Listening.stop_()  
-    await ctx.reply('재생중인 노래를 종료 하였습니다.')
-
-@buttons.click
-async def button_out(ctx):
-    await SeagamiCommandsListening.commands_Listening.out_()  
-    await ctx.reply('새가미 봇이 음성채널에서 퇴장하였습니다.')
-           
 
 seagami.run(token)
