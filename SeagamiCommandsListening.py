@@ -21,7 +21,7 @@ class commands_Listening:
                 return None
     
 
-    async def out_(ctx):
+    async def out_():
         if ctx.author.bot:
             return None
         try:
