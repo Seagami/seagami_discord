@@ -48,7 +48,7 @@ class commands_Listening:
 
 
     async def resume_():
-        if VoiceChannel.pause()
+        if VoiceChannel.pause():
             VoiceChannel.resume()
 
 
