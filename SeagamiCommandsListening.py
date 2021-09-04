@@ -2,9 +2,11 @@ import discord
 from discord.channel import VoiceChannel
 from youtube_dl import YoutubeDL
 from discord import FFmpegPCMAudio
+from discord_components import ComponentsBot
 
 
 number = 1
+seagami = ComponentsBot
 
 
 class commands_Listening:
