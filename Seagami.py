@@ -28,7 +28,7 @@ async def on_ready():
         await asyncio.sleep(335)
         
 @seagami.event
-async def on_member_join(member):
+async def on_member_join(ctx, member):
     message_ = "<@{}>".format(str(member.id))
     embed = discord.Embed(color = 0xff9a9e)
     embed.add_field(name = "```🌷환영해요.```", value = f"``🌷``{message_}``님, 새가미와 아이들에 오신 걸 환영합니다.``", inline = False)
@@ -133,7 +133,7 @@ async def 검색(ctx, name):
 @buttons.click
 async def role_(member):
     await member.add_roles(seagami.get_guild(int(870543165004849152)).get_role(int(870552731419566111))) 
-    await interaction.send(content = '공격대 역할을 지급하였습니다.')
+    await ctx.reply(content = '공격대 역할을 지급하였습니다.')
         
 @buttons.click
 async def button_pause(ctx):
