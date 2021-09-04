@@ -38,7 +38,7 @@ async def on_member_join(member):
         "button_click", check = lambda inter: inter.custom_id == "role"
     )
     await add_role(member)
-    await interaction.reply('공격대 역할을 지급하였습니다.')
+    await interaction.send('공격대 역할을 지급하였습니다.')
 
 @seagami.command()
 async def 입장(ctx):
