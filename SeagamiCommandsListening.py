@@ -6,7 +6,8 @@ from discord_components import ComponentsBot
 
 
 number = 1
-seagami = ComponentsBot
+intents = discord.Intents.all()
+seagami = ComponentsBot(command_prefix='.', intents = intents)
 
 
 class commands_Listening:
