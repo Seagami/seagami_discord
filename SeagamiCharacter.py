@@ -1,7 +1,6 @@
 import requests
 from bs4 import BeautifulSoup
 
-
 class_info = {'class':''} 
 name_ = {'name':''} 
 Level_ = {'Level':''} 
@@ -10,7 +9,6 @@ item_Level = {'item_Level':''}
 ability_battle = {} 
 ability_engrave = {} 
 code= {'code':''}
-
 
 class search_info:
     async def info_(ctx, name):
