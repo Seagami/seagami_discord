@@ -127,9 +127,8 @@ async def add_role(member):
     await member.add_roles(seagami.get_guild(int(870543165004849152)).get_role(int(870552731419566111)))      
 
 @buttons.click
-async def role(ctx, member):
+async def role(member):
     await add_role(member)
-    await ctx.reply(content = "공격대 역할을 받았습니다.")
         
 @buttons.click
 async def button_pause(ctx):
