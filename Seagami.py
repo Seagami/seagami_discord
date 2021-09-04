@@ -134,7 +134,7 @@ async def add_role(member):
     await member.add_roles(seagami.get_guild(int(870543165004849152)).get_role(int(870552731419566111)))      
     
 @buttons.click
-async def role(member)
+async def role(member):
     await add_role(member)
         
 @buttons.click
