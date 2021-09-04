@@ -3,9 +3,7 @@ from discord.channel import VoiceChannel
 from youtube_dl import YoutubeDL
 from discord import FFmpegPCMAudio
 
-
 number = 1
-
 
 class commands_Listening:
     async def in_(ctx):
@@ -20,13 +18,11 @@ class commands_Listening:
             except:
                 return None
     
-
     async def out_():
         try:
             await VoiceChannel.disconnect()
         except:
             return None
-
 
     async def play_(ctx, url):
         if ctx.author.bot:
@@ -39,20 +35,17 @@ class commands_Listening:
             URL = L['formats'][0]['url']
             VoiceChannel.play(discord.FFmpegPCMAudio(URL, **B))
             
-
     async def pause_():
         if VoiceChannel.is_playing():
             VoiceChannel.pause()
         else:
             return None
 
-
     async def resume_():
         try:
             VoiceChannel.resume()
         except:
             return None
-
 
     async def stop_():
         global number
@@ -61,7 +54,6 @@ class commands_Listening:
             number = 0
         else:
             return None
-
 
     async def replay_(ctx, url):
         global number
@@ -77,7 +69,6 @@ class commands_Listening:
                 pass
             number = 1
             Listening_function.again(ctx, url)
-
 
 class Listening_function():
     def again(ctx, url):
