@@ -45,11 +45,15 @@ class commands_Listening:
     async def pause_():
         if VoiceChannel.is_playing():
             VoiceChannel.pause()
+        else:
+            pass
 
 
     async def resume_():
-        if VoiceChannel.pause():
+        try:
             VoiceChannel.resume()
+        except:
+            pass
 
 
     async def stop_():
@@ -57,6 +61,8 @@ class commands_Listening:
         if VoiceChannel.is_playing():
             VoiceChannel.stop()
             number = 0
+        else:
+            pass
 
 
     async def replay_(ctx, url):
