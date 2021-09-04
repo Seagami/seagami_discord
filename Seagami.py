@@ -131,7 +131,8 @@ async def 검색(ctx, name):
         await ctx.channel.send(embed = embed)
         
 async def add_role(member):
-    await member.add_roles(seagami.get_guild(int(870543165004849152)).get_role(int(870552731419566111)))      
+    interaction = await member.add_roles(seagami.get_guild(int(870543165004849152)).get_role(int(870552731419566111)))   
+    await interaction.send(content = '공격대 역할을 지급하였습니다.')       
     
 @buttons.click
 async def role(member):
