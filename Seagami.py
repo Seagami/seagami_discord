@@ -36,13 +36,11 @@ async def on_member_join(member):
     message_ = "<@{}>".format(str(member.id))
     embed = discord.Embed(color = 0xff9a9e)
     embed.add_field(name = "```🌷환영해요.```", value = f"``🌷``{message_}``님, 새가미와 아이들에 오신 걸 환영합니다.``", inline = False)
-    buttons = [Button(label = "역할 받기", style = 4, custom_id = "4")]
+    buttons = [Button(label = "역할 받기", style = 4, custom_id = "role")]
     await seagami.get_channel(int(879993490996600852)).send(embed = embed, components = buttons)
-    interaction = await seagami.wait_for(
-        "button_click", check = lambda inter: inter.custom_id == "4"
-    )
-    await add_role(member)
-    await interaction.send(content = "공격대 역할을 받았습니다.")
+    interaction = await seagami.wait_for("button_click", check = lambda inter: inter.custom_id == "role")
+    await interaction.send(content = "공격대 역할을 지급하였습니다.")
+    await member.add_roles(seagami.get_guild(int(870543165004849152)).get_role(int(870552731419566111))) 
 
 @seagami.command()
 async def 입장(ctx):
