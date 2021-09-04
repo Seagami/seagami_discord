@@ -2,12 +2,9 @@ import discord
 from discord.channel import VoiceChannel
 from youtube_dl import YoutubeDL
 from discord import FFmpegPCMAudio
-from discord_components import ComponentsBot
 
 
 number = 1
-intents = discord.Intents.all()
-seagami = ComponentsBot(command_prefix='.', intents = intents)
 
 
 class commands_Listening:
@@ -45,25 +42,21 @@ class commands_Listening:
             VoiceChannel.play(discord.FFmpegPCMAudio(URL, **B))
             
 
-    async def pause_(ctx):
+    async def pause_():
         if VoiceChannel.is_playing():
             VoiceChannel.pause()
 
 
-    async def resume_(ctx):
-        try:
+    async def resume_():
+        if VoiceChannel.pause()
             VoiceChannel.resume()
-        except:
-            print('')
 
 
-    async def stop_(ctx):
+    async def stop_():
         global number
         if VoiceChannel.is_playing():
             VoiceChannel.stop()
             number = 0
-        else:
-            print('')
 
 
     async def replay_(ctx, url):
