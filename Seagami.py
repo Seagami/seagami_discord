@@ -9,7 +9,7 @@ from discord_buttons_plugin import *
 
 token = "ODc1OTU4ODEzMzE5MTA2NjAw.YRdGNw.PEJaZghHmbhZUIq-chrPvip7ZNY"
 intents = discord.Intents.all()
-seagami = ComponentsBot(command_prefix='.', intents = intents)
+seagami = commands.Bot(command_prefix='.', intents = intents)
 buttons = ButtonsClient(seagami)
 
 @seagami.event
@@ -32,7 +32,7 @@ async def on_member_join(member):
     message_ = "<@{}>".format(str(member.id))
     embed = discord.Embed(color = 0xff9a9e)
     embed.add_field(name = "```🌷환영해요.```", value = f"``🌷``{message_}``님, 새가미와 아이들에 오신 걸 환영합니다.``", inline = False)
-    buttons = [Button(label = "역할 받기", style = 4, custom_id = "role")]
+    buttons = [Button(label = "역할 받기", style = 4, custom_id = "role_")]
     await seagami.get_channel(int(879993490996600852)).send(embed = embed, components = buttons)
 
 @seagami.command()
@@ -129,14 +129,11 @@ async def 검색(ctx, name):
         embed = discord.Embed(color = 0xff9a9e)
         embed.add_field(name = "```🌷경고```", value = "``해당 명령어는 검색 채널을 이용해 주시기 바랍니다.``", inline = False)
         await ctx.channel.send(embed = embed)
-        
-async def add_role(member):
-    interaction = await member.add_roles(seagami.get_guild(int(870543165004849152)).get_role(int(870552731419566111)))   
-    await interaction.send(content = '공격대 역할을 지급하였습니다.')       
-    
+              
 @buttons.click
-async def role(member):
-    await add_role(member)
+async def role_(member):
+    await member.add_roles(seagami.get_guild(int(870543165004849152)).get_role(int(870552731419566111))) 
+    await interaction.send(content = '공격대 역할을 지급하였습니다.')
         
 @buttons.click
 async def button_pause(ctx):
