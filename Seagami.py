@@ -27,9 +27,6 @@ async def on_ready():
             await seagami.get_channel(int(878004091505221643)).send(embed = embed, components = buttons)
         await asyncio.sleep(335)
         
-async def add_role(member):
-    await member.add_roles(seagami.get_guild(int(870543165004849152)).get_role(int(870552731419566111)))
-        
 @seagami.event
 async def on_member_join(member):
     message_ = "<@{}>".format(str(member.id))
@@ -126,6 +123,14 @@ async def 검색(ctx, name):
         embed.add_field(name = "```🌷경고```", value = "``해당 명령어는 검색 채널을 이용해 주시기 바랍니다.``", inline = False)
         await ctx.channel.send(embed = embed)
         
+async def add_role(member):
+    await member.add_roles(seagami.get_guild(int(870543165004849152)).get_role(int(870552731419566111)))      
+
+@buttons.click
+async def role(ctx, member):
+    await add_role(member)
+    await ctx.reply(content = "공격대 역할을 받았습니다.")
+        
 @buttons.click
 async def button_pause(ctx):
     await SeagamiCommandsListening.commands_Listening.pause_()
@@ -144,7 +149,6 @@ async def button_stop(ctx):
 @buttons.click
 async def button_out(ctx):
     await SeagamiCommandsListening.commands_Listening.out_()  
-    await ctx.reply('새가미 봇이 음성채널에서 퇴장하였습니다.')
-           
+    await ctx.reply('새가미 봇이 음성채널에서 퇴장하였습니다.')    
 
 seagami.run(token)
