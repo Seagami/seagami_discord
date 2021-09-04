@@ -22,8 +22,6 @@ class commands_Listening:
     
 
     async def out_():
-        if ctx.author.bot:
-            return None
         try:
             await VoiceChannel.disconnect()
         except:
