@@ -45,19 +45,19 @@ class commands_Listening:
             VoiceChannel.play(discord.FFmpegPCMAudio(URL, **B))
             
 
-    async def pause_(ctx: discord.Message):
+    async def pause_(ctx):
         if VoiceChannel.is_playing():
             VoiceChannel.pause()
 
 
-    async def resume_(ctx: discord.Message):
+    async def resume_(ctx):
         try:
             VoiceChannel.resume()
         except:
             print('')
 
 
-    async def stop_(ctx: discord.Message):
+    async def stop_(ctx):
         global number
         if VoiceChannel.is_playing():
             VoiceChannel.stop()
