@@ -28,7 +28,7 @@ async def on_ready():
         await asyncio.sleep(335)
         
 @seagami.event
-async def on_member_join(ctx, member):
+async def on_member_join(member):
     message_ = "<@{}>".format(str(member.id))
     embed = discord.Embed(color = 0xff9a9e)
     embed.add_field(name = "```🌷환영해요.```", value = f"``🌷``{message_}``님, 새가미와 아이들에 오신 걸 환영합니다.``", inline = False)
