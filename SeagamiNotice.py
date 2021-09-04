@@ -3,10 +3,8 @@ import requests
 from bs4 import BeautifulSoup
 from time import sleep
 
-
 a = {'title':'', 'Link':''}
 b = {'title':''}
-
 
 def thread_():
     while True:
@@ -26,7 +24,6 @@ def thread_():
             print('로스트아크 서버 점검 중 입니다.')
             print(resource.status_code)
         sleep(300)
-
 
 thread = threading.Thread(target = thread_)
 thread.start()
