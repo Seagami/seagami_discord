@@ -119,12 +119,12 @@ async def 반복재생(ctx, url):
     description="캐릭터 정보를 검색 할 수 있습니다.",
     guild_ids=[870543165004849152]
 )
-async def 검색(ctx, name):
+async def 검색(ctx, name_m):
     if (ctx.channel.id == int(882916863779168267)):
         if ctx.author.bot:
             return None
         else:
-            await SeagamiCharacter.search_info.info_(ctx, name)
+            await SeagamiCharacter.search_info.info_(ctx, name_m)
             await ctx.reply('캐릭터 정보를 검색중 입니다.')
             if SeagamiCharacter.code['code'] != '100':
                 embed = discord.Embed(color = 0xff9a9e)
@@ -144,7 +144,7 @@ async def 검색(ctx, name):
                     for count in range(8):
                         embed.add_field(name = "```👑각인```", value = f"``{SeagamiCharacter.ability_engrave[f'ability_engrave{count}']}``", inline = True)
                 except:
-                    components = [[Button(style = 5 , label = "바로가기", url = f'https://lostark.game.onstove.com/Profile/Character/{name}')]]
+                    components = [[Button(style = 5 , label = "바로가기", url = f'https://lostark.game.onstove.com/Profile/Character/{name_m}')]]
                     await ctx.send(embed = embed, components = components)
             else:
                 embed = discord.Embed(color = 0xff9a9e)
