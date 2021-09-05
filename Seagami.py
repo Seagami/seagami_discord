@@ -49,7 +49,7 @@ async def on_member_join(member):
     description="새가미 봇이 음성채널로 이동합니다.",
     guild_ids=[870543165004849152]
 )
-async def in_voice(ctx):
+async def 입장(ctx):
     if (ctx.channel.id == int(878003511961464883)):
         if ctx.author.bot:
             return None
@@ -68,7 +68,7 @@ async def in_voice(ctx):
     description="새가미 봇이 음성채널에서 퇴장합니다.",
     guild_ids=[870543165004849152]
 )
-async def out_voice(ctx):
+async def 퇴장(ctx):
     if (ctx.channel.id == int(878003511961464883)):
         if ctx.author.bot:
             return None
@@ -87,7 +87,7 @@ async def out_voice(ctx):
     description="노래를 재생합니다.",
     guild_ids=[870543165004849152]
 )
-async def play_voice(ctx, url):
+async def 재생(ctx, url):
     if (ctx.channel.id == int(878003511961464883)):
         await SeagamiCommandsListening.commands_Listening.play_(ctx, url)
         await ctx.reply('새가미 봇이 신청하신 노래를 1회 재생합니다.')
@@ -107,7 +107,7 @@ async def play_voice(ctx, url):
     description="노래를 반복재생합니다.",
     guild_ids=[870543165004849152]
 )
-async def replay_voice(ctx, url):
+async def 반복재생(ctx, url):
     if (ctx.channel.id == int(878003511961464883)):
         await SeagamiCommandsListening.commands_Listening.replay_(ctx, url)
         await ctx.reply('새가미 봇이 신청하신 노래를 1회 재생합니다.')
