@@ -56,8 +56,6 @@ async def 입장(ctx):
         else:
             await SeagamiCommandsListening.commands_Listening.in_(ctx)
             await ctx.reply('새가미 봇이 음성채널로 이동하였습니다.')
-            await asyncio.sleep(1)
-            await ctx.message.delete()
     else:
         embed = discord.Embed(color = 0xff9a9e)
         embed.add_field(name = "```🌷경고```", value = "``해당 명령어는 노래 채널을 이용해 주시기 바랍니다.``", inline = False)
@@ -75,8 +73,6 @@ async def 퇴장(ctx):
         else:
             await SeagamiCommandsListening.commands_Listening.out_(ctx)
             await ctx.reply('새가미 봇이 음성채널로 이동하였습니다.')
-            await asyncio.sleep(1)
-            await ctx.message.delete()
     else:
         embed = discord.Embed(color = 0xff9a9e)
         embed.add_field(name = "```🌷경고```", value = "``해당 명령어는 노래 채널을 이용해 주시기 바랍니다.``", inline = False)
@@ -91,8 +87,6 @@ async def 재생(ctx, url):
     if (ctx.channel.id == int(878003511961464883)):
         await SeagamiCommandsListening.commands_Listening.play_(ctx, url)
         await ctx.reply('새가미 봇이 신청하신 노래를 1회 재생합니다.')
-        await asyncio.sleep(1)
-        await ctx.message.delete()
         embed = discord.Embed(color = 0xff9a9e) 
         embed.add_field(name = "```🌷신청하신 노래를 1회 재생 합니다.```", value = "``아래의 버튼을 눌러 👑명령어를 사용하실 수 있습니다.``", inline = False)
         buttons = [[Button(label = "일시 정지", style = 1, custom_id = "button_pause"), Button(label = "다시 듣기", style = 3, custom_id = "button_resume"), Button(label = "그만 듣기", style = 4, custom_id = "button_stop"), Button(label = "퇴장", style = 4, custom_id = "button_out")]]
@@ -111,8 +105,6 @@ async def 반복재생(ctx, url):
     if (ctx.channel.id == int(878003511961464883)):
         await SeagamiCommandsListening.commands_Listening.replay_(ctx, url)
         await ctx.reply('새가미 봇이 신청하신 노래를 1회 재생합니다.')
-        await asyncio.sleep(1)
-        await ctx.message.delete()
         embed = discord.Embed(color = 0xff9a9e) 
         embed.add_field(name = "```🌷신청하신 노래를 반복 재생 합니다.```", value = "``아래의 버튼을 눌러 👑명령어를 사용하실 수 있습니다.``", inline = False)
         buttons = [[Button(label = "일시 정지", style = 1, custom_id = "button_pause"), Button(label = "다시 듣기", style = 3, custom_id = "button_resume"), Button(label = "그만 듣기", style = 4, custom_id = "button_stop"), Button(label = "퇴장", style = 4, custom_id = "button_out")]]
@@ -134,8 +126,6 @@ async def 검색(ctx, name):
         else:
             await SeagamiCharacter.search_info.info_(ctx, name)
             await ctx.reply('캐릭터 정보를 검색중 입니다.')
-            await asyncio.sleep(1)
-            await ctx.message.delete()
             if SeagamiCharacter.code['code'] != '100':
                 embed = discord.Embed(color = 0xff9a9e)
                 embed.add_field(name = f"> ```🌷{SeagamiCharacter.name_['name']}```", value = f"> ``🌷{SeagamiCharacter.class_info['class']}``", inline = False)
