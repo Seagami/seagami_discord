@@ -96,7 +96,7 @@ async def replay_voice(ctx: SlashCommand, 링크):
         await ctx.reply('해당 명령어는 여기서 사용할 수 없습니다.')
 
 @slash.slash(name="검색", description="캐릭터 정보를 검색 할 수 있습니다.", guild_ids=[870543165004849152])
-async def search(ctx, 캐릭터명):
+async def search(ctx: SlashCommand, 캐릭터명):
     if (ctx.channel.id == int(882916863779168267)):
             await SeagamiCharacter.search_info.info_(ctx, 캐릭터명)
             await ctx.reply('캐릭터 정보를 검색중 입니다.')
