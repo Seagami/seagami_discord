@@ -48,27 +48,33 @@ async def on_member_join(member):
 async def in_voice(ctx: SlashCommand):
     if (ctx.channel.id == int(878003511961464883)):
         await SeagamiCommandsListening.commands_Listening.in_(ctx)
-        await ctx.reply('새가미 봇이 음성채널로 이동하였습니다.')
+        await ctx.reply('``🌷``새가미 봇이 음성채널로 이동하였습니다.')
     else:
-        await ctx.reply('해당 명령어는 여기서 사용할 수 없습니다.')
+        await ctx.reply('``🌷``해당 명령어는 여기서 사용할 수 없습니다.')
 
 @slash.slash(name="퇴장", description="새가미 봇이 음성채널에서 퇴장합니다.", guild_ids=[870543165004849152])
 async def in_voice(ctx: SlashCommand):
     if (ctx.channel.id == int(878003511961464883)):
         await SeagamiCommandsListening.commands_Listening.out_(ctx)
-        await ctx.reply('새가미 봇이 음성채널에서 퇴장하였습니다.')
+        await ctx.reply('``🌷``새가미 봇이 음성채널에서 퇴장하였습니다.')
     else:
-        await ctx.reply('해당 명령어는 여기서 사용할 수 없습니다.')
+        await ctx.reply('``🌷``해당 명령어는 여기서 사용할 수 없습니다.')
 
 @slash.slash(name="재생", description="새가미 봇을 통해 노래를 재생할 수 있습니다.", guild_ids=[870543165004849152])
 async def in_voice(ctx: SlashCommand, 링크):
     if (ctx.channel.id == int(878003511961464883)):
         await SeagamiCommandsListening.commands_Listening.play_(ctx, 링크)
-        await ctx.reply('신청하신 노래를 1회 재생 합니다.')
-        embed = discord.Embed(color = 0xff9a9e) 
-        embed.add_field(name = "```🌷신청하신 노래를 1회 재생 합니다.```", value = "``아래의 버튼을 눌러 👑명령어를 사용하실 수 있습니다.``", inline = False)
-        buttons = [[Button(label = "일시 정지", style = 1, custom_id = "button_pause"), Button(label = "다시 듣기", style = 3, custom_id = "button_resume"), Button(label = "그만 듣기", style = 4, custom_id = "button_stop")]]
-        await ctx.send(embed = embed, components = buttons) 
+        await ctx.reply('``🌷``신청하신 노래를 1회 재생 합니다.')
+        await buttons.send(
+        content = "아래의 버튼을 눌러 ``👑명령어``를 사용하실 수 있습니다.", 
+        channel = ctx.channel.id,
+        components = [
+            ActionRow(
+                    [Button(label = "일시 정지", style = 1, custom_id = "button_pause"), 
+                    Button(label = "다시 듣기", style = 3, custom_id = "button_resume"),
+                    Button(label = "그만 듣기", style = 4, custom_id = "button_stop")
+                    ]
+                    )])
     else:
         await ctx.reply('해당 명령어는 여기서 사용할 수 없습니다.')
 
@@ -76,11 +82,17 @@ async def in_voice(ctx: SlashCommand, 링크):
 async def in_voice(ctx: SlashCommand, 링크):
     if (ctx.channel.id == int(878003511961464883)):
         await SeagamiCommandsListening.commands_Listening.replay_(ctx, 링크)
-        await ctx.reply('신청하신 노래를 반복 재생 합니다.')
-        embed = discord.Embed(color = 0xff9a9e) 
-        embed.add_field(name = "```🌷신청하신 노래를 반복 재생 합니다.```", value = "``아래의 버튼을 눌러 👑명령어를 사용하실 수 있습니다.``", inline = False)
-        buttons = [[Button(label = "일시 정지", style = 1, custom_id = "button_pause"), Button(label = "다시 듣기", style = 3, custom_id = "button_resume"), Button(label = "그만 듣기", style = 4, custom_id = "button_stop")]]
-        await ctx.send(embed = embed, components = buttons)
+        await ctx.reply('``🌷``신청하신 노래를 반복 재생 합니다.')
+        await buttons.send(
+        content = "아래의 버튼을 눌러 ``👑명령어``를 사용하실 수 있습니다.", 
+        channel = ctx.channel.id,
+        components = [
+            ActionRow(
+                    [Button(label = "일시 정지", style = 1, custom_id = "button_pause"), 
+                    Button(label = "다시 듣기", style = 3, custom_id = "button_resume"),
+                    Button(label = "그만 듣기", style = 4, custom_id = "button_stop")
+                    ]
+                    )])
     else:
         await ctx.reply('해당 명령어는 여기서 사용할 수 없습니다.')
 
