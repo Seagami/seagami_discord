@@ -107,6 +107,7 @@ async def search_(ctx: SlashCommand, 캐릭터명):
     if (ctx.channel.id == int(882916863779168267)):
             await SeagamiCharacter.search_info.info_(ctx, 캐릭터명)
             if SeagamiCharacter.code['code'] != '100':
+                await ctx.reply(f'``🌷{캐릭터명}``검색이 완료되었습니다.')
                 embed = discord.Embed(color = 0x2F3136)
                 embed.add_field(name = f"> ```🌷{SeagamiCharacter.name_['name']}```", value = f"> ``🌷{SeagamiCharacter.class_info['class']}``", inline = False)
                 embed.add_field(name = "```📕캐릭터 레벨```", value = f"``Lv. {SeagamiCharacter.Level_['Level'][8:]}``", inline = True)
@@ -126,7 +127,6 @@ async def search_(ctx: SlashCommand, 캐릭터명):
                         if KeyError:
                             break
                 except:
-                    await ctx.reply(f'``🌷{캐릭터명}``검색이 완료되었습니다.')
                     await seagami.get_channel(int(882916863779168267)).send(embed = embed, components = components_)
             else:
                 await ctx.reply('``🌷``로스트아크 점검 중 입니다.')
