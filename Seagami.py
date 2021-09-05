@@ -103,6 +103,7 @@ async def replay_voice(ctx: SlashCommand, 링크):
 
 @slash.slash(name="검색", description="캐릭터 정보를 검색 할 수 있습니다.", guild_ids=[870543165004849152])
 async def search_(ctx: SlashCommand, 캐릭터명):
+    components_ = [Button(label = "바로가기", style = 5, url = f'https://lostark.game.onstove.com/Profile/Character/{캐릭터명}')]
     if (ctx.channel.id == int(882916863779168267)):
             await SeagamiCharacter.search_info.info_(ctx, 캐릭터명)
             if SeagamiCharacter.code['code'] != '100':
@@ -125,11 +126,8 @@ async def search_(ctx: SlashCommand, 캐릭터명):
                         if KeyError:
                             break
                 except:
-                    components_ = [[
-                                    Button(label = "바로가기", style = 5, url = f'https://lostark.game.onstove.com/Profile/Character/{캐릭터명}')
-                                    ]]
                     await ctx.reply(f'``🌷{캐릭터명}``검색이 완료되었습니다.')
-                    await seagami.get_channel(int(882916863779168267)).send(embed = embed)
+                    await seagami.get_channel(int(882916863779168267)).send(embed = embed, components = components_)
             else:
                 await ctx.reply('``🌷``로스트아크 점검 중 입니다.')
                 SeagamiCharacter.code['code'] = '200'          
