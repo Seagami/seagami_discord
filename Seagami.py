@@ -22,7 +22,7 @@ async def on_ready():
         if SeagamiNotice.a['title'] == SeagamiNotice.b['title']:
             print('')
         else:
-            embed = discord.Embed(color = 0xff9a9e)
+            embed = discord.Embed(color = 0x36393F)
             embed.add_field(name = "```🌷로스트아크 공지사항```", value = "``🌷로스트아크 점검 시, 봇의 기능이 제한됩니다.``", inline = False)
             embed.add_field(name = f"```👑 {SeagamiNotice.a['title']}```", value = '``📕 추가 정보를 확인하려면 아래의 바로가기 버튼을 눌러주세요.``', inline = False)
             components_notice = [[Button(label = "바로가기", style = 5, url = f"{SeagamiNotice.a['Link']}")]]
@@ -35,7 +35,7 @@ async def add_role(member):
 @seagami.event
 async def on_member_join(member):
     message_ = "<@{}>".format(str(member.id))
-    embed = discord.Embed(color = 0xff9a9e)
+    embed = discord.Embed(color = 0x36393F)
     embed.add_field(name = "```🌷환영해요.```", value = f"``🌷``{message_}``님, 새가미와 아이들에 오신 걸 환영합니다.``", inline = False)
     buttons = [Button(label = "역할 받기", style = 4, custom_id = "role")]
     await seagami.get_channel(int(879993490996600852)).send(embed = embed, components = buttons)
@@ -108,7 +108,7 @@ async def 검색(ctx, 캐릭터명):
             await SeagamiCharacter.search_info.info_(ctx, 캐릭터명)
             await ctx.reply('캐릭터 정보를 검색중 입니다.')
             if SeagamiCharacter.code['code'] != '100':
-                embed = discord.Embed(color = 0xff9a9e)
+                embed = discord.Embed(color = 0x36393F)
                 embed.add_field(name = f"> ```🌷{SeagamiCharacter.name_['name']}```", value = f"> ``🌷{SeagamiCharacter.class_info['class']}``", inline = False)
                 embed.add_field(name = "```📕캐릭터 레벨```", value = f"``Lv. {SeagamiCharacter.Level_['Level'][8:]}``", inline = True)
                 embed.add_field(name = "```📕원정대 레벨```", value = f"``Lv. {SeagamiCharacter.expedition_Level['expedition'][9:]}``", inline = True)
@@ -128,14 +128,12 @@ async def 검색(ctx, 캐릭터명):
                     components = [[Button(style = 5 , label = "바로가기", url = f'https://lostark.game.onstove.com/Profile/Character/{캐릭터명}')]]
                     await ctx.send(embed = embed, components = components)
             else:
-                embed = discord.Embed(color = 0xff9a9e)
+                embed = discord.Embed(color = 0x36393F)
                 embed.add_field(name = "```🌷로스트아크 점검```", value = "``현재 로스트아크 점검 중 입니다.``", inline = False)
                 await seagami.get_channel(int(882916863779168267)).send(embed = embed)
                 SeagamiCharacter.code['code'] = '200'          
     else:
-        embed = discord.Embed(color = 0xff9a9e)
-        embed.add_field(name = "```🌷경고```", value = "``해당 명령어는 검색 채널을 이용해 주시기 바랍니다.``", inline = False)
-        await ctx.channel.send(embed = embed)
+        await ctx.reply('해당 명령어는 여기서 사용할 수 없습니다.')
 
 @buttons.click
 async def button_pause(ctx):
