@@ -10,8 +10,8 @@ from discord_slash import SlashCommand
 from discord import Intents
 
 token = "ODc1OTU4ODEzMzE5MTA2NjAw.YRdGNw.PEJaZghHmbhZUIq-chrPvip7ZNY"
-seagami = commands.Bot(command_prefix='.', intents = Intents.default())
-slash = SlashCommand(seagami)
+seagami = commands.Bot(command_prefix='.', intents = Intents.all())
+slash = SlashCommand(seagami, sync_commands = True)
 buttons = ButtonsClient(seagami)
 
 @seagami.event
