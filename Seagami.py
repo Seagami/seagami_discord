@@ -105,7 +105,6 @@ async def replay_voice(ctx: SlashCommand, 링크):
 async def search_(ctx: SlashCommand, 캐릭터명):
     if (ctx.channel.id == int(882916863779168267)):
             await SeagamiCharacter.search_info.info_(ctx, 캐릭터명)
-            await asyncio.sleep(1)
             if SeagamiCharacter.code['code'] != '100':
                 embed = discord.Embed(color = 0x2F3136)
                 embed.add_field(name = f"> ```🌷{SeagamiCharacter.name_['name']}```", value = f"> ``🌷{SeagamiCharacter.class_info['class']}``", inline = False)
@@ -127,7 +126,7 @@ async def search_(ctx: SlashCommand, 캐릭터명):
                     components_ = [[
                                     Button(label = "바로가기", style = 5, url = f'https://lostark.game.onstove.com/Profile/Character/{캐릭터명}')
                                     ]]
-                    await ctx.send(f'``🌷{캐릭터명}``검색이 완료되었습니다.')
+                    await ctx.reply(f'``🌷{캐릭터명}``검색이 완료되었습니다.')
                     await seagami.get_channel(int(882916863779168267)).send(embed = embed, components = components_)
             else:
                 await ctx.reply('``🌷``로스트아크 점검 중 입니다.')
