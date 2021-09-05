@@ -96,9 +96,9 @@ async def in_voice(ctx: SlashCommand, 링크):
         await ctx.reply('해당 명령어는 여기서 사용할 수 없습니다.')
 
 @slash.slash(name="검색", description="캐릭터 정보를 검색 할 수 있습니다.", guild_ids=[870543165004849152])
-async def 검색(ctx, 캐릭터명):
+async def 검색(ctx, name):
     if (ctx.channel.id == int(882916863779168267)):
-            await SeagamiCharacter.search_info.info_(ctx, 캐릭터명)
+            await SeagamiCharacter.search_info.info_(ctx, name)
             await ctx.reply('캐릭터 정보를 검색중 입니다.')
             if SeagamiCharacter.code['code'] != '100':
                 embed = discord.Embed(color = 0x36393F)
@@ -118,7 +118,7 @@ async def 검색(ctx, 캐릭터명):
                     for count in range(8):
                         embed.add_field(name = "```👑각인```", value = f"``{SeagamiCharacter.ability_engrave[f'ability_engrave{count}']}``", inline = True)
                 except:
-                    components = [[Button(style = 5 , label = "바로가기", url = f'https://lostark.game.onstove.com/Profile/Character/{캐릭터명}')]]
+                    components = [[Button(style = 5 , label = "바로가기", url = f'https://lostark.game.onstove.com/Profile/Character/{name}')]]
                     await ctx.send(embed = embed, components = components)
             else:
                 embed = discord.Embed(color = 0x36393F)
