@@ -129,7 +129,7 @@ async def search_(ctx: SlashCommand, 캐릭터명):
                                     Button(label = "바로가기", style = 5, url = f'https://lostark.game.onstove.com/Profile/Character/{캐릭터명}')
                                     ]]
                     await ctx.reply(f'``🌷{캐릭터명}``검색이 완료되었습니다.')
-                    await seagami.get_channel(int(882916863779168267)).send(embed = embed, components = components_)
+                    await seagami.get_channel(int(882916863779168267)).send(embed = embed)
             else:
                 await ctx.reply('``🌷``로스트아크 점검 중 입니다.')
                 SeagamiCharacter.code['code'] = '200'          
