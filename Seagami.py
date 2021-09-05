@@ -96,7 +96,7 @@ async def replay_voice(ctx: SlashCommand, 링크):
                         Button(label = "그만 듣기", style = 4, custom_id = "button_stop")
                         ]
                         )])
-    except::
+    except:
         await ctx.reply('해당 명령어는 여기서 사용할 수 없습니다.')
 
 @slash.slash(name="검색", description="캐릭터 정보를 검색 할 수 있습니다.", guild_ids=[870543165004849152])
@@ -130,7 +130,7 @@ async def search(ctx: SlashCommand, 캐릭터명):
                     embed.add_field(name = "```🌷로스트아크 점검```", value = "``현재 로스트아크 점검 중 입니다.``", inline = False)
                     await seagami.get_channel(int(882916863779168267)).send(embed = embed)
                     SeagamiCharacter.code['code'] = '200'          
-    except::
+    except:
         await ctx.reply('해당 명령어는 여기서 사용할 수 없습니다.')
 
 @buttons.click
