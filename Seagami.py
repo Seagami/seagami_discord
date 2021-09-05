@@ -52,7 +52,7 @@ async def in_voice(ctx: SlashCommand):
         await ctx.reply('``🌷``해당 명령어는 여기서 사용할 수 없습니다.')
 
 @slash.slash(name="퇴장", description="새가미 봇이 음성채널에서 퇴장합니다.", guild_ids=[870543165004849152])
-async def in_voice(ctx: SlashCommand):
+async def out_voice(ctx: SlashCommand):
     if (ctx.channel.id == int(878003511961464883)):
         await SeagamiCommandsListening.commands_Listening.out_(ctx)
         await ctx.reply('``🌷``새가미 봇이 음성채널에서 퇴장하였습니다.')
@@ -60,7 +60,7 @@ async def in_voice(ctx: SlashCommand):
         await ctx.reply('``🌷``해당 명령어는 여기서 사용할 수 없습니다.')
 
 @slash.slash(name="재생", description="새가미 봇을 통해 노래를 재생할 수 있습니다.", guild_ids=[870543165004849152])
-async def in_voice(ctx: SlashCommand, 링크):
+async def play_voice(ctx: SlashCommand, 링크):
     if (ctx.channel.id == int(878003511961464883)):
         await SeagamiCommandsListening.commands_Listening.play_(ctx, 링크)
         await ctx.reply('``🌷``신청하신 노래를 1회 재생 합니다.')
@@ -78,7 +78,7 @@ async def in_voice(ctx: SlashCommand, 링크):
         await ctx.reply('해당 명령어는 여기서 사용할 수 없습니다.')
 
 @slash.slash(name="반복 재생", description="새가미 봇을 통해 노래를 반복 재생할 수 있습니다.", guild_ids=[870543165004849152])
-async def in_voice(ctx: SlashCommand, 링크):
+async def replay_voice(ctx: SlashCommand, 링크):
     if (ctx.channel.id == int(878003511961464883)):
         await SeagamiCommandsListening.commands_Listening.replay_(ctx, 링크)
         await ctx.reply('``🌷``신청하신 노래를 반복 재생 합니다.')
@@ -96,9 +96,9 @@ async def in_voice(ctx: SlashCommand, 링크):
         await ctx.reply('해당 명령어는 여기서 사용할 수 없습니다.')
 
 @slash.slash(name="검색", description="캐릭터 정보를 검색 할 수 있습니다.", guild_ids=[870543165004849152])
-async def 검색(ctx, name):
+async def search(ctx, 캐릭터명):
     if (ctx.channel.id == int(882916863779168267)):
-            await SeagamiCharacter.search_info.info_(ctx, name)
+            await SeagamiCharacter.search_info.info_(ctx, 캐릭터명)
             await ctx.reply('캐릭터 정보를 검색중 입니다.')
             if SeagamiCharacter.code['code'] != '100':
                 embed = discord.Embed(color = 0x36393F)
@@ -118,7 +118,7 @@ async def 검색(ctx, name):
                     for count in range(8):
                         embed.add_field(name = "```👑각인```", value = f"``{SeagamiCharacter.ability_engrave[f'ability_engrave{count}']}``", inline = True)
                 except:
-                    components = [[Button(style = 5 , label = "바로가기", url = f'https://lostark.game.onstove.com/Profile/Character/{name}')]]
+                    components = [[Button(style = 5 , label = "바로가기", url = f'https://lostark.game.onstove.com/Profile/Character/{캐릭터명}')]]
                     await ctx.send(embed = embed, components = components)
             else:
                 embed = discord.Embed(color = 0x36393F)
