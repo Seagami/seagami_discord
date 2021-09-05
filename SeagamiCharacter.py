@@ -11,13 +11,13 @@ ability_engrave = {}
 code= {'code':''}
 
 class search_info:
-    async def info_(ctx, 캐릭터명):
+    async def info_(ctx, name):
         try: 
             for count_ in range(8):
                 del ability_engrave[f'ability_engrave{count_}']
         except:
-            name_['name'] = 캐릭터명
-            resource = requests.get(f'https://lostark.game.onstove.com/Profile/Character/{캐릭터명}')
+            name_['name'] = name
+            resource = requests.get(f'https://lostark.game.onstove.com/Profile/Character/{name}')
             if resource.status_code == 200:
                 source = resource.text
                 soup = BeautifulSoup(source, 'html.parser')
