@@ -16,7 +16,6 @@ buttons = ButtonsClient(seagami)
 
 @seagami.event
 async def on_ready():
-    DiscordComponents(seagami)
     await seagami.change_presence(status=discord.Status.online)
     print('[알림]디스코드 봇 서비스가 시작되었습니다...', seagami.user.name)
     while True:
