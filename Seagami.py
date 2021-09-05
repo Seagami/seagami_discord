@@ -45,87 +45,92 @@ async def on_member_join(member):
 
 @slash.slash(name="입장", description="새가미 봇이 음성채널로 이동합니다.", guild_ids=[870543165004849152])
 async def in_voice(ctx: SlashCommand):
-    if (ctx.channel.id == int(878003511961464883)):
-        await SeagamiCommandsListening.commands_Listening.in_(ctx)
-        await ctx.reply('``🌷``새가미 봇이 음성채널로 이동하였습니다.')
-    else:
+    try:
+        if (ctx.channel.id == int(878003511961464883)):
+            await SeagamiCommandsListening.commands_Listening.in_(ctx)
+            await ctx.reply('``🌷``새가미 봇이 음성채널로 이동하였습니다.')
+    except:
         await ctx.reply('``🌷``해당 명령어는 여기서 사용할 수 없습니다.')
 
 @slash.slash(name="퇴장", description="새가미 봇이 음성채널에서 퇴장합니다.", guild_ids=[870543165004849152])
 async def out_voice(ctx: SlashCommand):
-    if (ctx.channel.id == int(878003511961464883)):
-        await SeagamiCommandsListening.commands_Listening.out_(ctx)
-        await ctx.reply('``🌷``새가미 봇이 음성채널에서 퇴장하였습니다.')
-    else:
+    try:
+        if (ctx.channel.id == int(878003511961464883)):
+            await SeagamiCommandsListening.commands_Listening.out_(ctx)
+            await ctx.reply('``🌷``새가미 봇이 음성채널에서 퇴장하였습니다.')
+    except:
         await ctx.reply('``🌷``해당 명령어는 여기서 사용할 수 없습니다.')
 
 @slash.slash(name="재생", description="새가미 봇을 통해 노래를 재생할 수 있습니다.", guild_ids=[870543165004849152])
 async def play_voice(ctx: SlashCommand, 링크):
-    if (ctx.channel.id == int(878003511961464883)):
-        await SeagamiCommandsListening.commands_Listening.play_(ctx, 링크)
-        await ctx.reply('``🌷``신청하신 노래를 1회 재생 합니다.')
-        await buttons.send(
-        content = "아래의 버튼을 눌러 ``👑명령어``를 사용하실 수 있습니다.", 
-        channel = ctx.channel.id,
-        components = [
-            ActionRow(
-                    [Button(label = "일시 정지", style = 1, custom_id = "button_pause"), 
-                    Button(label = "다시 듣기", style = 3, custom_id = "button_resume"),
-                    Button(label = "그만 듣기", style = 4, custom_id = "button_stop")
-                    ]
-                    )])
-    else:
+    try:
+        if (ctx.channel.id == int(878003511961464883)):
+            await SeagamiCommandsListening.commands_Listening.play_(ctx, 링크)
+            await ctx.reply('``🌷``신청하신 노래를 1회 재생 합니다.')
+            await buttons.send(
+            content = "아래의 버튼을 눌러 ``👑명령어``를 사용하실 수 있습니다.", 
+            channel = ctx.channel.id,
+            components = [
+                ActionRow(
+                        [Button(label = "일시 정지", style = 1, custom_id = "button_pause"), 
+                        Button(label = "다시 듣기", style = 3, custom_id = "button_resume"),
+                        Button(label = "그만 듣기", style = 4, custom_id = "button_stop")
+                        ]
+                        )])
+    except:
         await ctx.reply('해당 명령어는 여기서 사용할 수 없습니다.')
 
 @slash.slash(name="반복 재생", description="새가미 봇을 통해 노래를 반복 재생할 수 있습니다.", guild_ids=[870543165004849152])
 async def replay_voice(ctx: SlashCommand, 링크):
-    if (ctx.channel.id == int(878003511961464883)):
-        await SeagamiCommandsListening.commands_Listening.replay_(ctx, 링크)
-        await ctx.reply('``🌷``신청하신 노래를 반복 재생 합니다.')
-        await buttons.send(
-        content = "아래의 버튼을 눌러 ``👑명령어``를 사용하실 수 있습니다.", 
-        channel = ctx.channel.id,
-        components = [
-            ActionRow(
-                    [Button(label = "일시 정지", style = 1, custom_id = "button_pause"), 
-                    Button(label = "다시 듣기", style = 3, custom_id = "button_resume"),
-                    Button(label = "그만 듣기", style = 4, custom_id = "button_stop")
-                    ]
-                    )])
-    else:
+    try:
+        if (ctx.channel.id == int(878003511961464883)):
+            await SeagamiCommandsListening.commands_Listening.replay_(ctx, 링크)
+            await ctx.reply('``🌷``신청하신 노래를 반복 재생 합니다.')
+            await buttons.send(
+            content = "아래의 버튼을 눌러 ``👑명령어``를 사용하실 수 있습니다.", 
+            channel = ctx.channel.id,
+            components = [
+                ActionRow(
+                        [Button(label = "일시 정지", style = 1, custom_id = "button_pause"), 
+                        Button(label = "다시 듣기", style = 3, custom_id = "button_resume"),
+                        Button(label = "그만 듣기", style = 4, custom_id = "button_stop")
+                        ]
+                        )])
+    except::
         await ctx.reply('해당 명령어는 여기서 사용할 수 없습니다.')
 
 @slash.slash(name="검색", description="캐릭터 정보를 검색 할 수 있습니다.", guild_ids=[870543165004849152])
 async def search(ctx: SlashCommand, 캐릭터명):
-    if (ctx.channel.id == int(882916863779168267)):
-            await SeagamiCharacter.search_info.info_(ctx, 캐릭터명)
-            await ctx.reply('캐릭터 정보를 검색중 입니다.')
-            if SeagamiCharacter.code['code'] != '100':
-                embed = discord.Embed(color = 0x36393F)
-                embed.add_field(name = f"> ```🌷{SeagamiCharacter.name_['name']}```", value = f"> ``🌷{SeagamiCharacter.class_info['class']}``", inline = False)
-                embed.add_field(name = "```📕캐릭터 레벨```", value = f"``Lv. {SeagamiCharacter.Level_['Level'][8:]}``", inline = True)
-                embed.add_field(name = "```📕원정대 레벨```", value = f"``Lv. {SeagamiCharacter.expedition_Level['expedition'][9:]}``", inline = True)
-                embed.add_field(name = "```📕아이템 레벨```", value = f"``Lv. {SeagamiCharacter.item_Level['item_Level'][12:]}``", inline = True)
-                embed.add_field(name = "> ```🔯특성```", value = "> ``🔯펫 효과가 적용 된 특성입니다.``", inline = False)
-                embed.add_field(name = "```🔯치명```", value = f"``{SeagamiCharacter.ability_battle['ability_battle1']}``", inline = True)
-                embed.add_field(name = "```🔯특화```", value = f"``{SeagamiCharacter.ability_battle['ability_battle3']}``", inline = True)
-                embed.add_field(name = "```🔯제압```", value = f"``{SeagamiCharacter.ability_battle['ability_battle5']}``", inline = True)
-                embed.add_field(name = "```🔯신속```", value = f"``{SeagamiCharacter.ability_battle['ability_battle7']}``", inline = True)
-                embed.add_field(name = "```🔯인내```", value = f"``{SeagamiCharacter.ability_battle['ability_battle9']}``", inline = True)
-                embed.add_field(name = "```🔯숙련```", value = f"``{SeagamiCharacter.ability_battle['ability_battle11']}``", inline = True)
-                embed.add_field(name = "> ```👑각인```", value = "> ``👑현재 사용중인 각인입니다.``", inline = False)
-                try:
-                    for count in range(8):
-                        embed.add_field(name = "```👑각인```", value = f"``{SeagamiCharacter.ability_engrave[f'ability_engrave{count}']}``", inline = True)
-                except:
-                    components = [[Button(style = 5 , label = "바로가기", url = f'https://lostark.game.onstove.com/Profile/Character/{캐릭터명}')]]
-                    await ctx.send(embed = embed, components = components)
-            else:
-                embed = discord.Embed(color = 0x36393F)
-                embed.add_field(name = "```🌷로스트아크 점검```", value = "``현재 로스트아크 점검 중 입니다.``", inline = False)
-                await seagami.get_channel(int(882916863779168267)).send(embed = embed)
-                SeagamiCharacter.code['code'] = '200'          
-    else:
+    try:
+        if (ctx.channel.id == int(882916863779168267)):
+                await SeagamiCharacter.search_info.info_(ctx, 캐릭터명)
+                await ctx.reply('캐릭터 정보를 검색중 입니다.')
+                if SeagamiCharacter.code['code'] != '100':
+                    embed = discord.Embed(color = 0x36393F)
+                    embed.add_field(name = f"> ```🌷{SeagamiCharacter.name_['name']}```", value = f"> ``🌷{SeagamiCharacter.class_info['class']}``", inline = False)
+                    embed.add_field(name = "```📕캐릭터 레벨```", value = f"``Lv. {SeagamiCharacter.Level_['Level'][8:]}``", inline = True)
+                    embed.add_field(name = "```📕원정대 레벨```", value = f"``Lv. {SeagamiCharacter.expedition_Level['expedition'][9:]}``", inline = True)
+                    embed.add_field(name = "```📕아이템 레벨```", value = f"``Lv. {SeagamiCharacter.item_Level['item_Level'][12:]}``", inline = True)
+                    embed.add_field(name = "> ```🔯특성```", value = "> ``🔯펫 효과가 적용 된 특성입니다.``", inline = False)
+                    embed.add_field(name = "```🔯치명```", value = f"``{SeagamiCharacter.ability_battle['ability_battle1']}``", inline = True)
+                    embed.add_field(name = "```🔯특화```", value = f"``{SeagamiCharacter.ability_battle['ability_battle3']}``", inline = True)
+                    embed.add_field(name = "```🔯제압```", value = f"``{SeagamiCharacter.ability_battle['ability_battle5']}``", inline = True)
+                    embed.add_field(name = "```🔯신속```", value = f"``{SeagamiCharacter.ability_battle['ability_battle7']}``", inline = True)
+                    embed.add_field(name = "```🔯인내```", value = f"``{SeagamiCharacter.ability_battle['ability_battle9']}``", inline = True)
+                    embed.add_field(name = "```🔯숙련```", value = f"``{SeagamiCharacter.ability_battle['ability_battle11']}``", inline = True)
+                    embed.add_field(name = "> ```👑각인```", value = "> ``👑현재 사용중인 각인입니다.``", inline = False)
+                    try:
+                        for count in range(8):
+                            embed.add_field(name = "```👑각인```", value = f"``{SeagamiCharacter.ability_engrave[f'ability_engrave{count}']}``", inline = True)
+                    except:
+                        components = [[Button(style = 5 , label = "바로가기", url = f'https://lostark.game.onstove.com/Profile/Character/{캐릭터명}')]]
+                        await ctx.send(embed = embed, components = components)
+                else:
+                    embed = discord.Embed(color = 0x36393F)
+                    embed.add_field(name = "```🌷로스트아크 점검```", value = "``현재 로스트아크 점검 중 입니다.``", inline = False)
+                    await seagami.get_channel(int(882916863779168267)).send(embed = embed)
+                    SeagamiCharacter.code['code'] = '200'          
+    except::
         await ctx.reply('해당 명령어는 여기서 사용할 수 없습니다.')
 
 @buttons.click
