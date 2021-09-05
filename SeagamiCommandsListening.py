@@ -11,27 +11,27 @@ class commands_Listening:
             return None
         try:
             global VoiceChannel
-            VoiceChannel = await ctx.message.author.voice.channel.connect()
+            VoiceChannel = await ctx.author.voice.channel.connect()
         except:
             try:
-                await VoiceChannel.move_to(ctx.message.author.voice.channel)
+                await VoiceChannel.move_to(ctx.author.voice.channel)
             except:
                 return None
     
-    async def out_():
+    async def out_(ctx):
         try:
             await VoiceChannel.disconnect()
         except:
             return None
 
-    async def play_(ctx, url):
+    async def play_(ctx, 링크):
         if ctx.author.bot:
             return None
         A = {'format': 'bestaudio','noplaylist':'True'}
         B = {'before_options': '-reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 5', 'options': '-vn'}
         if not VoiceChannel.is_playing():
             with YoutubeDL(A) as youtube_dl:
-                L = youtube_dl.extract_info(url, download=False)
+                L = youtube_dl.extract_info(링크, download=False)
             URL = L['formats'][0]['url']
             VoiceChannel.play(discord.FFmpegPCMAudio(URL, **B))
             
@@ -61,24 +61,24 @@ class commands_Listening:
             return None
         try:
             global VoiceChannel
-            VoiceChannel = await ctx.message.author.voice.channel.connect()  
+            VoiceChannel = await ctx.author.voice.channel.connect()  
         except:
             try:
-                await VoiceChannel.move_to(ctx.message.author.voice.channel)
+                await VoiceChannel.move_to(ctx.author.voice.channel)
             except:
                 pass
             number = 1
             Listening_function.again(ctx, url)
 
 class Listening_function():
-    def again(ctx, url):
+    def again(ctx, 링크):
         global number
         global music_now
         A = {'format': 'bestaudio', 'noplaylist':'True'}
         B = {'before_options': '-reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 5', 'options': '-vn'}
         if number:
             with YoutubeDL(A) as youtube_dl:
-                L = youtube_dl.extract_info(url, download=False)
+                L = youtube_dl.extract_info(링크, download=False)
                 URL = L['formats'][0]['url']
                 if not VoiceChannel.is_playing():
-                    VoiceChannel.play(FFmpegPCMAudio(URL, **B), after = lambda e: Listening_function.again(ctx, url))
+                    VoiceChannel.play(FFmpegPCMAudio(URL, **B), after = lambda e: Listening_function.again(ctx, 링크))
