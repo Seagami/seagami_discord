@@ -122,6 +122,8 @@ async def search_(ctx: SlashCommand, 캐릭터명):
                 try:
                     for count in range(8):
                         embed.add_field(name = "```👑각인```", value = f"``{SeagamiCharacter.ability_engrave[f'ability_engrave{count}']}``", inline = True)
+                        if KeyError:
+                            break
                 except:
                     components_ = [[
                                     Button(label = "바로가기", style = 5, url = f'https://lostark.game.onstove.com/Profile/Character/{캐릭터명}')
