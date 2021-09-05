@@ -6,10 +6,12 @@ import SeagamiCharacter
 from discord.ext import commands
 from discord_buttons_plugin import *
 from discord_components.client import DiscordComponents
+from discord_slash import SlashCommand
+from discord import Intents
 
 token = "ODc1OTU4ODEzMzE5MTA2NjAw.YRdGNw.PEJaZghHmbhZUIq-chrPvip7ZNY"
-intents = discord.Intents.all()
-seagami = commands.Bot(command_prefix='.', intents = intents)
+seagami = commands.Bot(command_prefix='.', intents = Intents.default())
+slash = SlashCommand(seagami, sync_commands=True)
 button = ButtonsClient(seagami)
 
 @seagami.event
@@ -42,13 +44,18 @@ async def on_member_join(member):
     await interaction.send(content = "공격대 역할을 지급하였습니다.")
     await member.add_roles(seagami.get_guild(int(870543165004849152)).get_role(int(870552731419566111))) 
 
-@seagami.command()
-async def 입장(ctx):
+@slash.slash(
+    name="입장",
+    description="새가미 봇이 음성채널로 이동합니다.",
+    guild_ids=[870543165004849152]
+)
+async def in_voice(ctx):
     if (ctx.channel.id == int(878003511961464883)):
         if ctx.author.bot:
             return None
         else:
             await SeagamiCommandsListening.commands_Listening.in_(ctx)
+            await ctx.reply('새가미 봇이 음성채널로 이동하였습니다.')
             await asyncio.sleep(1)
             await ctx.message.delete()
     else:
@@ -56,13 +63,18 @@ async def 입장(ctx):
         embed.add_field(name = "```🌷경고```", value = "``해당 명령어는 노래 채널을 이용해 주시기 바랍니다.``", inline = False)
         await ctx.channel.send(embed = embed)
 
-@seagami.command()
-async def 퇴장(ctx):
+@slash.slash(
+    name="퇴장",
+    description="새가미 봇이 음성채널에서 퇴장합니다.",
+    guild_ids=[870543165004849152]
+)
+async def out_voice(ctx):
     if (ctx.channel.id == int(878003511961464883)):
         if ctx.author.bot:
             return None
         else:
             await SeagamiCommandsListening.commands_Listening.out_(ctx)
+            await ctx.reply('새가미 봇이 음성채널로 이동하였습니다.')
             await asyncio.sleep(1)
             await ctx.message.delete()
     else:
@@ -70,10 +82,15 @@ async def 퇴장(ctx):
         embed.add_field(name = "```🌷경고```", value = "``해당 명령어는 노래 채널을 이용해 주시기 바랍니다.``", inline = False)
         await ctx.channel.send(embed = embed)
 
-@seagami.command()
-async def 재생(ctx, url):
+@slash.slash(
+    name="재생",
+    description="노래를 재생합니다.",
+    guild_ids=[870543165004849152]
+)
+async def play_voice(ctx, url):
     if (ctx.channel.id == int(878003511961464883)):
         await SeagamiCommandsListening.commands_Listening.play_(ctx, url)
+        await ctx.reply('새가미 봇이 신청하신 노래를 1회 재생합니다.')
         await asyncio.sleep(1)
         await ctx.message.delete()
         embed = discord.Embed(color = 0xff9a9e) 
@@ -85,10 +102,15 @@ async def 재생(ctx, url):
         embed.add_field(name = "```🌷경고```", value = "``해당 명령어는 노래 채널을 이용해 주시기 바랍니다.``", inline = False)
         await ctx.channel.send(embed = embed)
 
-@seagami.command()
-async def 반복재생(ctx, url):
+@slash.slash(
+    name="반복재생",
+    description="노래를 반복재생합니다.",
+    guild_ids=[870543165004849152]
+)
+async def replay_voice(ctx, url):
     if (ctx.channel.id == int(878003511961464883)):
         await SeagamiCommandsListening.commands_Listening.replay_(ctx, url)
+        await ctx.reply('새가미 봇이 신청하신 노래를 1회 재생합니다.')
         await asyncio.sleep(1)
         await ctx.message.delete()
         embed = discord.Embed(color = 0xff9a9e) 
@@ -100,13 +122,18 @@ async def 반복재생(ctx, url):
         embed.add_field(name = "```🌷경고```", value = "``해당 명령어는 노래 채널을 이용해 주시기 바랍니다.``", inline = False)
         await ctx.channel.send(embed = embed)
 
-@seagami.command()
+@slash.slash(
+    name="검색",
+    description="캐릭터 정보를 검색 할 수 있습니다.",
+    guild_ids=[870543165004849152]
+)
 async def 검색(ctx, name):
     if (ctx.channel.id == int(882916863779168267)):
         if ctx.author.bot:
             return None
         else:
             await SeagamiCharacter.search_info.info_(ctx, name)
+            await ctx.reply('캐릭터 정보를 검색중 입니다.')
             await asyncio.sleep(1)
             await ctx.message.delete()
             if SeagamiCharacter.code['code'] != '100':
