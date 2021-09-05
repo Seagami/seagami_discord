@@ -11,7 +11,7 @@ from discord import Intents
 
 token = "ODc1OTU4ODEzMzE5MTA2NjAw.YRdGNw.PEJaZghHmbhZUIq-chrPvip7ZNY"
 seagami = commands.Bot(command_prefix='.', intents = Intents.default())
-slash = SlashCommand(seagami, sync_commands = True)
+slash = SlashCommand(seagami)
 buttons = ButtonsClient(seagami)
 
 @seagami.event
