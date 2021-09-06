@@ -9,11 +9,13 @@ from discord_buttons_plugin import *
 from discord_slash import SlashCommand
 from discord import Intents
 from discord_components.client import DiscordComponents
+import warnings
 
 token = "ODc1OTU4ODEzMzE5MTA2NjAw.YRdGNw.PEJaZghHmbhZUIq-chrPvip7ZNY"
 seagami = commands.Bot(command_prefix='.', intents = Intents.all())
 slash = SlashCommand(seagami, sync_commands = True)
 buttons = ButtonsClient(seagami)
+warnings.filterwarnings('ignore')
 
 @seagami.event
 async def on_ready():
