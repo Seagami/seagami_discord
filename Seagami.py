@@ -44,7 +44,7 @@ async def on_member_join(member):
 @slash.slash(name="입장", description="새가미 봇이 음성채널로 이동합니다.", guild_ids=[870543165004849152])
 async def in_voice(ctx: SlashCommand):
     try:
-        if (ctx.channel.id == 878003511961464883):
+        if (ctx.channel.id == int(878003511961464883)):
             await SeagamiCommandsListening.commands_Listening.in_(ctx)
             await ctx.reply('``🌷``새가미 봇이 음성채널로 이동하였습니다.')
     except:
@@ -53,7 +53,7 @@ async def in_voice(ctx: SlashCommand):
 @slash.slash(name="퇴장", description="새가미 봇이 음성채널에서 퇴장합니다.", guild_ids=[870543165004849152])
 async def out_voice(ctx: SlashCommand):
     try:
-        if (ctx.channel.id == 878003511961464883):
+        if (ctx.channel.id == int(878003511961464883)):
             await SeagamiCommandsListening.commands_Listening.out_(ctx)
             await ctx.reply('``🌷``새가미 봇이 음성채널에서 퇴장하였습니다.')
     except:
@@ -62,7 +62,7 @@ async def out_voice(ctx: SlashCommand):
 @slash.slash(name="재생", description="새가미 봇을 통해 노래를 재생할 수 있습니다.", guild_ids=[870543165004849152])
 async def play_voice(ctx: SlashCommand, 링크):
     try:
-        if (ctx.channel.id == 878003511961464883):
+        if (ctx.channel.id == int(878003511961464883)):
             await SeagamiCommandsListening.commands_Listening.play_(ctx, 링크)
             await ctx.reply('``🌷``신청하신 노래를 ``1회``재생 합니다.')
             await buttons.send(
@@ -81,7 +81,7 @@ async def play_voice(ctx: SlashCommand, 링크):
 @slash.slash(name="반복재생", description="새가미 봇을 통해 노래를 반복 재생할 수 있습니다.", guild_ids=[870543165004849152])
 async def replay_voice(ctx: SlashCommand, 링크):
     try:
-        if (ctx.channel.id == 878003511961464883):
+        if (ctx.channel.id == int(878003511961464883)):
             await SeagamiCommandsListening.commands_Listening.replay_(ctx, 링크)
             await ctx.reply('``🌷``신청하신 노래를 반복 재생 합니다.')
             await buttons.send(
