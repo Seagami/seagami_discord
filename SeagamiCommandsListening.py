@@ -73,7 +73,6 @@ class commands_Listening:
 class Listening_function():
     def again(ctx, 링크):
         global number
-        global music_now
         A = {'format': 'bestaudio', 'noplaylist':'True'}
         B = {'before_options': '-reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 5', 'options': '-vn'}
         if number:
