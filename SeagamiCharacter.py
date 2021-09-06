@@ -20,7 +20,7 @@ class search_info:
             resource = requests.get(f'https://lostark.game.onstove.com/Profile/Character/{캐릭터명}')
             if resource.status_code == 200:
                 source = resource.text
-                soup = BeautifulSoup(source, 'html.parser')
+                soup = BeautifulSoup(source, 'lxml')
                 try:
                     c_class_info = soup.find('img', class_ = 'profile-character-info__img')
                     class_info_ = c_class_info.attrs['alt']
