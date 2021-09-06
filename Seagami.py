@@ -4,10 +4,10 @@ import SeagamiCommandsListening
 import SeagamiNotice
 import SeagamiCharacter
 from discord_buttons_plugin import *
-from discord.ext import commands
-from discord_slash import SlashCommand
-from discord import Intents
-from discord_components.client import DiscordComponents
+from discord.ext import *
+from discord_slash import *
+from discord import *
+from discord_components.client import *
 
 token = "ODc1OTU4ODEzMzE5MTA2NjAw.YRdGNw.PEJaZghHmbhZUIq-chrPvip7ZNY"
 seagami = commands.Bot(command_prefix='.', intents = Intents.all())
