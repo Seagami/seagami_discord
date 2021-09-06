@@ -7,8 +7,6 @@ number = 1
 
 class commands_Listening:
     async def in_(ctx):
-        if ctx.author.bot:
-            return None
         try:
             global VoiceChannel
             VoiceChannel = await ctx.author.voice.channel.connect()
@@ -25,8 +23,6 @@ class commands_Listening:
             return None
 
     async def play_(ctx, 링크):
-        if ctx.author.bot:
-            return None
         A = {'format': 'bestaudio','noplaylist':'True'}
         B = {'before_options': '-reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 5', 'options': '-vn'}
         if not VoiceChannel.is_playing():
@@ -57,8 +53,6 @@ class commands_Listening:
 
     async def replay_(ctx, 링크):
         global number
-        if ctx.author.bot:
-            return None
         try:
             global VoiceChannel
             VoiceChannel = await ctx.author.voice.channel.connect()  
