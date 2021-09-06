@@ -55,7 +55,7 @@ class commands_Listening:
         else:
             return None
 
-    async def replay_(ctx, url):
+    async def replay_(ctx, 링크):
         global number
         if ctx.author.bot:
             return None
@@ -68,7 +68,7 @@ class commands_Listening:
             except:
                 pass
             number = 1
-            Listening_function.again(ctx, url)
+            Listening_function.again(ctx, 링크)
 
 class Listening_function():
     def again(ctx, 링크):
