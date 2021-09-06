@@ -5,7 +5,6 @@ import SeagamiNotice
 import SeagamiCharacter
 from discord_buttons_plugin import *
 from discord.ext import commands
-from discord_buttons_plugin import *
 from discord_slash import SlashCommand
 from discord import Intents
 from discord_components.client import DiscordComponents
