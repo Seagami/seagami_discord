@@ -42,12 +42,11 @@ async def on_member_join(member):
 
 @slash.slash(name="입장", description="새가미 봇이 음성채널로 이동합니다.", guild_ids=[870543165004849152])
 async def in_voice(ctx: SlashCommand):
-    try:
         if (ctx.channel.id == int(878003511961464883)):
             await SeagamiCommandsListening.commands_Listening.in_(ctx)
             await ctx.reply('``🌷``새가미 봇이 음성채널로 이동하였습니다.')
-    except:
-        await ctx.reply('``🌷``해당 명령어는 여기서 사용할 수 없습니다.')
+        else:
+            await ctx.reply('``🌷``해당 명령어는 여기서 사용할 수 없습니다.')
 
 @slash.slash(name="퇴장", description="새가미 봇이 음성채널에서 퇴장합니다.", guild_ids=[870543165004849152])
 async def out_voice(ctx: SlashCommand):
