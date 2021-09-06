@@ -8,13 +8,11 @@ from discord.ext import commands
 from discord_slash import SlashCommand
 from discord import Intents
 from discord_components.client import DiscordComponents
-import warnings
 
 token = "ODc1OTU4ODEzMzE5MTA2NjAw.YRdGNw.PEJaZghHmbhZUIq-chrPvip7ZNY"
 seagami = commands.Bot(command_prefix='.', intents = Intents.all())
 slash = SlashCommand(seagami, sync_commands = True)
 buttons = ButtonsClient(seagami)
-warnings.filterwarnings('ignore')
 
 @seagami.event
 async def on_ready():
@@ -31,9 +29,6 @@ async def on_ready():
             components_notice = [Button(label = "바로가기", style = 5, url = f"{SeagamiNotice.a['Link']}")]
             await seagami.get_channel(int(878004091505221643)).send(embed = embed, components = components_notice)
         await asyncio.sleep(335)
-
-async def add_role(member):
-    await member.add_roles(seagami.get_guild(int(870543165004849152)).get_role(int(870552731419566111)))
       
 @seagami.event
 async def on_member_join(member):
