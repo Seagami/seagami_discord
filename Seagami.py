@@ -4,10 +4,11 @@ import SeagamiCommandsListening
 import SeagamiNotice
 import SeagamiCharacter
 from discord_buttons_plugin import *
-from discord.ext import *
-from discord_slash import *
-from discord import *
-from discord_components.client import *
+from discord.ext import commands
+from discord_buttons_plugin import *
+from discord_slash import SlashCommand
+from discord import Intents
+from discord_components.client import DiscordComponents
 
 token = "ODc1OTU4ODEzMzE5MTA2NjAw.YRdGNw.PEJaZghHmbhZUIq-chrPvip7ZNY"
 seagami = commands.Bot(command_prefix='.', intents = Intents.all())
@@ -35,10 +36,8 @@ async def on_member_join(member):
     message_ = "<@{}>".format(str(member.id))
     embed = discord.Embed(color = 0x2F3136)
     embed.add_field(name = "```🌷환영해요.```", value = f"``🌷``{message_}``님, 새가미와 아이들에 오신 걸 환영합니다.``", inline = False)
-    buttons = [Button(label = "역할 받기", style = 4, custom_id = "role")]
+    buttons = [Button(label = "역할 받기", style = 2, custom_id = "role")]
     await seagami.get_channel(int(879993490996600852)).send(embed = embed, components = buttons)
-    interaction = await seagami.wait_for("button_click", check = lambda inter: inter.custom_id == "role")
-    await interaction.send(content = "공격대 역할을 지급하였습니다.")
     await member.add_roles(seagami.get_guild(int(870543165004849152)).get_role(int(870552731419566111))) 
 
 @slash.slash(name="입장", description="새가미 봇이 음성채널로 이동합니다.", guild_ids=[870543165004849152])
@@ -99,11 +98,9 @@ async def replay_voice(ctx: SlashCommand, 링크):
 
 @slash.slash(name="검색", description="캐릭터 정보를 검색 할 수 있습니다.", guild_ids=[870543165004849152])
 async def search_(ctx: SlashCommand, 캐릭터명):
-    components_ = [Button(label = "바로가기", style = 5, url = f'https://lostark.game.onstove.com/Profile/Character/{캐릭터명}')]
     if (ctx.channel.id == int(882916863779168267)):
             await SeagamiCharacter.search_info.info_(ctx, 캐릭터명)
             if SeagamiCharacter.code['code'] != '100':
-                await ctx.reply(f'``🌷{캐릭터명}``검색이 완료되었습니다.')
                 embed = discord.Embed(color = 0x2F3136)
                 embed.add_field(name = f"> ```🌷{SeagamiCharacter.name_['name']}```", value = f"> ``🌷{SeagamiCharacter.class_info['class']}``", inline = False)
                 embed.add_field(name = "```📕캐릭터 레벨```", value = f"``Lv. {SeagamiCharacter.Level_['Level'][8:]}``", inline = True)
@@ -121,6 +118,10 @@ async def search_(ctx: SlashCommand, 캐릭터명):
                     for count in range(8):
                         embed.add_field(name = "```👑각인```", value = f"``{SeagamiCharacter.ability_engrave[f'ability_engrave{count}']}``", inline = True)
                 except:
+                    components_ = [[
+                                    Button(label = "바로가기", style = 5, url = f'https://lostark.game.onstove.com/Profile/Character/{캐릭터명}')
+                                    ]]
+                    await ctx.reply(f'``🌷{캐릭터명}``검색이 완료되었습니다.')
                     await seagami.get_channel(int(882916863779168267)).send(embed = embed, components = components_)
             else:
                 await ctx.reply('``🌷``로스트아크 점검 중 입니다.')
