@@ -40,7 +40,7 @@ async def on_member_join(member):
     await seagami.get_channel(int(879993490996600852)).send(embed = embed, components = buttons)
     await member.add_roles(seagami.get_guild(int(870543165004849152)).get_role(int(870552731419566111))) 
 
-@slash.slash(name="입장", description="새가미 봇이 음성채널로 이동합니다.", guild_ids=[870543165004849152])
+@slash.slash(name="입장", description="새가미 봇이 음성채널로 이동합니다.")
 async def in_voice(ctx: SlashCommand):
         if (ctx.channel.id == int(878003511961464883)):
             await SeagamiCommandsListening.commands_Listening.in_(ctx)
@@ -48,7 +48,7 @@ async def in_voice(ctx: SlashCommand):
         else:
             await ctx.reply('``🌷``해당 명령어는 여기서 사용할 수 없습니다.')
 
-@slash.slash(name="퇴장", description="새가미 봇이 음성채널에서 퇴장합니다.", guild_ids=[870543165004849152])
+@slash.slash(name="퇴장", description="새가미 봇이 음성채널에서 퇴장합니다.")
 async def out_voice(ctx: SlashCommand):
     try:
         if (ctx.channel.id == int(878003511961464883)):
@@ -57,7 +57,7 @@ async def out_voice(ctx: SlashCommand):
     except:
         await ctx.reply('``🌷``해당 명령어는 여기서 사용할 수 없습니다.')
 
-@slash.slash(name="재생", description="새가미 봇을 통해 노래를 재생할 수 있습니다.", guild_ids=[870543165004849152])
+@slash.slash(name="재생", description="새가미 봇을 통해 노래를 재생할 수 있습니다.")
 async def play_voice(ctx: SlashCommand, 링크):
     try:
         if (ctx.channel.id == int(878003511961464883)):
@@ -76,7 +76,7 @@ async def play_voice(ctx: SlashCommand, 링크):
     except:
         await ctx.reply('해당 명령어는 여기서 사용할 수 없습니다.')
 
-@slash.slash(name="반복재생", description="새가미 봇을 통해 노래를 반복 재생할 수 있습니다.", guild_ids=[870543165004849152])
+@slash.slash(name="반복재생", description="새가미 봇을 통해 노래를 반복 재생할 수 있습니다.")
 async def replay_voice(ctx: SlashCommand, 링크):
     try:
         if (ctx.channel.id == int(878003511961464883)):
@@ -95,7 +95,7 @@ async def replay_voice(ctx: SlashCommand, 링크):
     except:
         await ctx.reply('해당 명령어는 여기서 사용할 수 없습니다.')
 
-@slash.slash(name="검색", description="캐릭터 정보를 검색 할 수 있습니다.", guild_ids=[870543165004849152])
+@slash.slash(name="검색", description="캐릭터 정보를 검색 할 수 있습니다.")
 async def search_(ctx: SlashCommand, 캐릭터명):
     if (ctx.channel.id == int(882916863779168267)):
             await SeagamiCharacter.search_info.info_(ctx, 캐릭터명)
