@@ -124,8 +124,6 @@ async def search_(ctx: SlashCommand, 캐릭터명):
                 try:
                     for count in range(8):
                         embed.add_field(name = "```👑각인```", value = f"``{SeagamiCharacter.ability_engrave[f'ability_engrave{count}']}``", inline = True)
-                        if KeyError:
-                            break
                 except:
                     await seagami.get_channel(int(882916863779168267)).send(embed = embed, components = components_)
             else:
