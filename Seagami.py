@@ -1,6 +1,5 @@
 import discord
 import asyncio
-from discord_slash.context import ComponentContext
 import SeagamiCommandsListening
 import SeagamiNotice
 import SeagamiCharacter
@@ -8,6 +7,7 @@ from discord.ext import commands
 from discord_slash import SlashCommand, SlashContext
 from discord import Intents
 from discord_slash.utils.manage_components import create_button, create_actionrow
+from discord_slash.context import ComponentContext
 
 token = "ODc1OTU4ODEzMzE5MTA2NjAw.YRdGNw.PEJaZghHmbhZUIq-chrPvip7ZNY"
 seagami = commands.Bot(command_prefix='.', intents = Intents.all())
