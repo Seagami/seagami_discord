@@ -1,115 +1,112 @@
 import discord
 import asyncio
+from discord_slash.context import ComponentContext
 import SeagamiCommandsListening
 import SeagamiNotice
 import SeagamiCharacter
-from discord_buttons_plugin import *
 from discord.ext import commands
-from discord_buttons_plugin import *
-from discord_slash import SlashCommand
+from discord_slash import SlashCommand, SlashContext
 from discord import Intents
-from discord_components.client import DiscordComponents
-import warnings
+from discord_slash.utils.manage_components import create_button, create_actionrow
 
 token = "ODc1OTU4ODEzMzE5MTA2NjAw.YRdGNw.PEJaZghHmbhZUIq-chrPvip7ZNY"
 seagami = commands.Bot(command_prefix='.', intents = Intents.all())
 slash = SlashCommand(seagami, sync_commands = True)
-buttons = ButtonsClient(seagami)
-warnings.filterwarnings('ignore')
 
 @seagami.event
 async def on_ready():
-    DiscordComponents(seagami)
     await seagami.change_presence(status=discord.Status.online)
     print('[알림]디스코드 봇 서비스가 시작되었습니다...', seagami.user.name)
     while True:
         if SeagamiNotice.a['title'] == SeagamiNotice.b['title']:
-            print('')
+            return
         else:
             embed = discord.Embed(color = 0x2F3136)
             embed.add_field(name = "```🌷로스트아크 공지사항```", value = "``🌷로스트아크 점검 시, 봇의 기능이 제한됩니다.``", inline = False)
             embed.add_field(name = f"```👑 {SeagamiNotice.a['title']}```", value = '``📕 추가 정보를 확인하려면 아래의 바로가기 버튼을 눌러주세요.``', inline = False)
-            components_notice = [[Button(label = "바로가기", style = 5, custom_id = 'Notice', url = f"{SeagamiNotice.a['Link']}")]]
-            await seagami.get_channel(int(878004091505221643)).send(embed = embed, components = components_notice)
+            components_notice = [create_button(label = "바로가기", style = 5, url = f"{SeagamiNotice.a['Link']}")]
+            action_row = create_actionrow(*components_notice)
+            await seagami.get_channel(int(878004091505221643)).send(embed = embed, components = [action_row])
         await asyncio.sleep(335)
-
-async def add_role(member):
-    await member.add_roles(seagami.get_guild(int(870543165004849152)).get_role(int(870552731419566111)))
       
 @seagami.event
 async def on_member_join(member):
     message_ = "<@{}>".format(str(member.id))
     embed = discord.Embed(color = 0x2F3136)
     embed.add_field(name = "```🌷환영해요.```", value = f"``🌷``{message_}``님, 새가미와 아이들에 오신 걸 환영합니다.``", inline = False)
-    buttons = [Button(label = "역할 받기", style = 4, custom_id = "role")]
-    await seagami.get_channel(int(879993490996600852)).send(embed = embed, components = buttons)
-    interaction = await seagami.wait_for("button_click", check = lambda inter: inter.custom_id == "role")
-    await interaction.send(content = "공격대 역할을 지급하였습니다.")
-    await member.add_roles(seagami.get_guild(int(870543165004849152)).get_role(int(870552731419566111))) 
+    components_role = [create_button(label = "역할받기", style = 3, custom_id = "button_role")]
+    action_row = create_actionrow(*components_role)
+    await seagami.get_channel(int(879993490996600852)).send(embed = embed, components = [action_row])
 
 @slash.slash(name="입장", description="새가미 봇이 음성채널로 이동합니다.", guild_ids=[870543165004849152])
-async def in_voice(ctx: SlashCommand):
+async def in_voice(ctx: SlashContext):
     try:
-        if (ctx.channel.id == 878003511961464883):
+        if (ctx.channel.id == int(878003511961464883)):
             await SeagamiCommandsListening.commands_Listening.in_(ctx)
-            await ctx.reply('``🌷``새가미 봇이 음성채널로 이동하였습니다.')
+            embed = discord.Embed(color = 0x2F3136)
+            embed.add_field(name = "``🌷새가미 봇이 음성채널로 입장하였습니다.``", value = "``🌷SlashCommand로 명령어를 사용하실 수 있습니다.``", inline = False)
+            await ctx.reply(embed = embed)
     except:
-        await ctx.reply('``🌷``해당 명령어는 여기서 사용할 수 없습니다.')
+        embed = discord.Embed(color = 0x2F3136)
+        embed.add_field(name = "``🌷경고``", value = "``🌷해당 명령어는 이 채널에서 사용할 수 없습니다.``", inline = False)
+        await ctx.reply(embed = embed)
 
 @slash.slash(name="퇴장", description="새가미 봇이 음성채널에서 퇴장합니다.", guild_ids=[870543165004849152])
-async def out_voice(ctx: SlashCommand):
+async def out_voice(ctx: SlashContext):
     try:
-        if (ctx.channel.id == 878003511961464883):
+        if (ctx.channel.id == int(878003511961464883)):
             await SeagamiCommandsListening.commands_Listening.out_(ctx)
-            await ctx.reply('``🌷``새가미 봇이 음성채널에서 퇴장하였습니다.')
+            embed = discord.Embed(color = 0x2F3136)
+            embed.add_field(name = "``🌷새가미 봇이 음성채널에서 퇴장하였습니다.``", value = "``🌷SlashCommand로 명령어를 사용하실 수 있습니다.``", inline = False)
+            await ctx.reply(embed = embed)
     except:
-        await ctx.reply('``🌷``해당 명령어는 여기서 사용할 수 없습니다.')
+        embed = discord.Embed(color = 0x2F3136)
+        embed.add_field(name = "``🌷경고``", value = "``🌷해당 명령어는 이 채널에서 사용할 수 없습니다.``", inline = False)
+        await ctx.reply(embed = embed)
 
 @slash.slash(name="재생", description="새가미 봇을 통해 노래를 재생할 수 있습니다.", guild_ids=[870543165004849152])
-async def play_voice(ctx: SlashCommand, 링크):
+async def play_voice(ctx: SlashContext, 링크):
     try:
-        if (ctx.channel.id == 878003511961464883):
+        if (ctx.channel.id == int(878003511961464883)):
             await SeagamiCommandsListening.commands_Listening.play_(ctx, 링크)
-            await ctx.reply('``🌷``신청하신 노래를 ``1회``재생 합니다.')
-            await buttons.send(
-            content = "아래의 버튼을 눌러 ``👑명령어``를 사용하실 수 있습니다.", 
-            channel = ctx.channel.id,
-            components = [
-                ActionRow([
-                        Button(label = "일시 정지", style = 1, custom_id = "button_pause"), 
-                        Button(label = "다시 듣기", style = 3, custom_id = "button_resume"),
-                        Button(label = "그만 듣기", style = 4, custom_id = "button_stop")
-                        ]
-                        )])
+            embed = discord.Embed(color = 0x2F3136)
+            embed.add_field(name = "``🌷신청하신 노래를 반복재생 합니다.``", value = "``🌷버튼을 통해 명령어를 사용하실 수 있습니다.``", inline = False)
+            components_s = [
+                create_button(label = "일시정지", style = 1, custom_id = "button_pause"),
+                create_button(label = "다시듣기", style = 3, custom_id = "button_resume"),
+                create_button(label = "그만듣기", style = 4, custom_id = "button_stop")
+            ]
+            action_row = create_actionrow(*components_s)
+            await ctx.reply(embed = embed, components = [action_row])
     except:
-        await ctx.reply('해당 명령어는 여기서 사용할 수 없습니다.')
+        embed = discord.Embed(color = 0x2F3136)
+        embed.add_field(name = "``🌷경고``", value = "``🌷해당 명령어는 이 채널에서 사용할 수 없습니다.``", inline = False)
+        await ctx.reply(embed = embed)
 
 @slash.slash(name="반복재생", description="새가미 봇을 통해 노래를 반복 재생할 수 있습니다.", guild_ids=[870543165004849152])
-async def replay_voice(ctx: SlashCommand, 링크):
+async def replay_voice(ctx: SlashContext, 링크):
     try:
-        if (ctx.channel.id == 878003511961464883):
+        if (ctx.channel.id == int(878003511961464883)):
             await SeagamiCommandsListening.commands_Listening.replay_(ctx, 링크)
-            await ctx.reply('``🌷``신청하신 노래를 반복 재생 합니다.')
-            await buttons.send(
-            content = "아래의 버튼을 눌러 ``👑명령어``를 사용하실 수 있습니다.", 
-            channel = ctx.channel.id,
-            components = [
-                ActionRow([
-                        Button(label = "일시 정지", style = 1, custom_id = "button_pause"), 
-                        Button(label = "다시 듣기", style = 3, custom_id = "button_resume"),
-                        Button(label = "그만 듣기", style = 4, custom_id = "button_stop")
-                        ]
-                        )])
+            embed = discord.Embed(color = 0x2F3136)
+            embed.add_field(name = "``🌷신청하신 노래를 반복재생 합니다.``", value = "``🌷버튼을 통해 명령어를 사용하실 수 있습니다.``", inline = False)
+            components_s = [
+                create_button(label = "일시정지", style = 1, custom_id = "button_pause"),
+                create_button(label = "다시듣기", style = 3, custom_id = "button_resume"),
+                create_button(label = "그만듣기", style = 4, custom_id = "button_stop")
+            ]
+            action_row = create_actionrow(*components_s)
+            await ctx.reply(embed = embed, components = [action_row])
     except:
-        await ctx.reply('해당 명령어는 여기서 사용할 수 없습니다.')
+        embed = discord.Embed(color = 0x2F3136)
+        embed.add_field(name = "``🌷경고``", value = "``🌷해당 명령어는 이 채널에서 사용할 수 없습니다.``", inline = False)
+        await ctx.reply(embed = embed)
 
 @slash.slash(name="검색", description="캐릭터 정보를 검색 할 수 있습니다.", guild_ids=[870543165004849152])
-async def search_(ctx: SlashCommand, 캐릭터명):
-    components_ = [Button(label = "바로가기", style = 5, url = f'https://lostark.game.onstove.com/Profile/Character/{캐릭터명}')]
+async def search_(ctx: SlashContext, 캐릭터명):
     if (ctx.channel.id == int(882916863779168267)):
             await SeagamiCharacter.search_info.info_(ctx, 캐릭터명)
             if SeagamiCharacter.code['code'] != '100':
-                await ctx.reply(f'``🌷{캐릭터명}``검색이 완료되었습니다.')
                 embed = discord.Embed(color = 0x2F3136)
                 embed.add_field(name = f"> ```🌷{SeagamiCharacter.name_['name']}```", value = f"> ``🌷{SeagamiCharacter.class_info['class']}``", inline = False)
                 embed.add_field(name = "```📕캐릭터 레벨```", value = f"``Lv. {SeagamiCharacter.Level_['Level'][8:]}``", inline = True)
@@ -127,26 +124,33 @@ async def search_(ctx: SlashCommand, 캐릭터명):
                     for count in range(8):
                         embed.add_field(name = "```👑각인```", value = f"``{SeagamiCharacter.ability_engrave[f'ability_engrave{count}']}``", inline = True)
                 except:
-                    await seagami.get_channel(int(882916863779168267)).send(embed = embed, components = components_)
+                    components_ = [create_button(label = "바로가기", style = 5, url = f'https://lostark.game.onstove.com/Profile/Character/{캐릭터명}')]
+                    action_row = create_actionrow(*components_)
+                    await ctx.reply(embed = embed, components = [action_row])
             else:
                 await ctx.reply('``🌷``로스트아크 점검 중 입니다.')
                 SeagamiCharacter.code['code'] = '200'          
     else:
         await ctx.reply('해당 명령어는 여기서 사용할 수 없습니다.')
 
-@buttons.click
-async def button_pause(ctx):
+@slash.component_callback()
+async def button_pause(ctx: ComponentContext):
     await SeagamiCommandsListening.commands_Listening.pause_()
     await ctx.reply('``🌷``노래가 일시 정지 되었습니다.')
 
-@buttons.click
-async def button_resume(ctx):
+@slash.component_callback()
+async def button_resume(ctx: ComponentContext):
     await SeagamiCommandsListening.commands_Listening.resume_()
     await ctx.reply('``🌷``노래가 다시 재생 되고 있습니다.')      
 
-@buttons.click
-async def button_stop(ctx):
+@slash.component_callback()
+async def button_stop(ctx: ComponentContext):
     await SeagamiCommandsListening.commands_Listening.stop_()  
     await ctx.reply('``🌷``재생중인 노래를 종료 하였습니다.')
+
+@slash.component_callback()
+async def button_role(ctx: ComponentContext, member):
+    await member.add_roles(seagami.get_guild(int(870543165004849152)).get_role(int(870552731419566111))) 
+    await ctx.reply('``🌷``공격대 역할이 지급되었습니다.')
 
 seagami.run(token)
