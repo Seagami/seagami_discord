@@ -20,7 +20,7 @@ async def on_ready():
         for guild in seagami.guilds:
             for channel in guild.text_channels:
                 try:
-                    if channel.name == '공지':
+                    if channel.name == '공지' or '📋ㅣ공지':
                         if SeagamiNotice.a['title'] == SeagamiNotice.b['title']:
                             return
                         else:
