@@ -22,7 +22,6 @@ def thread_():
                 a['Link'] = B
         except:
             print('로스트아크 서버 점검 중 입니다.')
-            print(resource.status_code)
         sleep(300)
 
 thread = threading.Thread(target = thread_)
