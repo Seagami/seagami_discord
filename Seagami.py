@@ -63,7 +63,5 @@ async def search_(ctx: SlashContext, 캐릭터명):
     else:
         await ctx.reply('``🌷``로스트아크 점검 중 입니다.')
         SeagamiCharacter.code['code'] = '200'        
-    else:
-        await ctx.reply('해당 명령어는 여기서 사용할 수 없습니다.')
 
 seagami.run(token)
