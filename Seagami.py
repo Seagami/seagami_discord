@@ -17,12 +17,12 @@ async def on_ready():
     await seagami.change_presence(status=discord.Status.online)
     print('[알림]디스코드 봇 서비스가 시작되었습니다...', seagami.user.name)
     while True:
-        Guild_name = '공지'
-        Guild_name_1 = '알림'
+        channel_name = '공지'
+        channel_name_1 = '알림'
         for guild in seagami.guilds:
             for channel in guild.text_channels:
                 try:
-                    if Guild_name in channel.name or Guild_name_1 in channel.name:
+                    if channel_name in channel.name or channel_name_1 in channel.name:
                         if SeagamiNotice.a['title'] == SeagamiNotice.b['title']:
                             return
                         else:
