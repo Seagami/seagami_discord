@@ -91,4 +91,18 @@ async def search_c(ctx: SlashContext, 캐릭터명):
         await ctx.reply('``🌷``현재 로스트아크 점검 중 입니다.')
         SeagamiCollection.code['code'] = '200'
 
+@slash.slash(name="도움말", description="도움말을 볼 수 있습니다.")
+async def help_(ctx: SlashContext):
+    await ctx.defer(hidden=False)
+    number = []
+    for guild in seagami.guilds:
+        number.append(guild.name)
+    server = len(number)
+    embed = discord.Embed(color = 0x2F3136)
+    embed.add_field(name = f"> ``🌷새가미 봇 제작자``", value = f"> ``🌷유나#2863``", inline = True)
+    embed.add_field(name = "> ``🌷함께 하는 서버``", value = f"> ``🌷{server}개``", inline = True)
+    embed.add_field(name = "> ``🌷사용 가능 명령어``", value = f"> ``🌷" + "/ 를 입력하세요.``", inline = True)
+    embed.add_field(name = "``🌷새가미 봇은 지속적으로 천천히 업데이트 될 예정입니다.``", value = "``🌷버그나 문의 사항은 봇 제작자에게 연락주세요.``", inline = True)
+    await ctx.reply(embed = embed)
+
 seagami.run(token)
