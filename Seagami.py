@@ -70,7 +70,6 @@ async def search_(ctx: SlashContext, 캐릭터명):
 @slash.slash(name="수집품", description="캐릭터의 수집품 정보를 검색 할 수 있습니다.")
 async def search_c(ctx: SlashContext, 캐릭터명):
     await SeagamiCollection.search_c_info.info_c(ctx, 캐릭터명)
-    await asyncio.sleep(1)
     if SeagamiCharacter.code['code'] != '100':
         embed = discord.Embed(color = 0x2F3136)
         embed.add_field(name = f"> ```🌷{캐릭터명}```", value = f"> ``🌷해당 캐릭터의 수집품 검색 결과입니다.``", inline = False)
