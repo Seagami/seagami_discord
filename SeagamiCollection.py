@@ -29,36 +29,28 @@ class search_c_info:
                 soup = BeautifulSoup(source_c, 'html.parser')
                 
                 heart_count = soup.find('div', id = 'lui-tab1-1')
-                heart_count_ = heart_count.find('h4').text
-                heart_counts['heart_'] = heart_count_
+                heart_counts['heart_'] = heart_count.find('h4').text
 
                 star_count = soup.find('div', id = 'lui-tab1-2')
-                star_count_ = star_count.find('h4').text
-                star_counts['count'] = star_count_
+                star_counts['count'] = star_count.find('h4').text
 
                 heart_1_count = soup.find('div', id = 'lui-tab1-3')
-                heart_1_count_ = heart_1_count.find('h4').text
-                heart_1_counts['count'] = heart_1_count_
+                heart_1_counts['count'] = heart_1_count.find('h4').text
 
                 art_count = soup.find('div', id = 'lui-tab1-4')
-                art_count_ = art_count.find('h4').text
-                art_counts['count'] = art_count_
+                art_counts['count'] = art_count.find('h4').text
 
                 seed_count = soup.find('div', id = 'lui-tab1-5')
-                seed_count_ = seed_count.find('h4').text
-                seed_counts['count'] = seed_count_
+                seed_counts['count'] = seed_count.find('h4').text
 
                 adventure_count = soup.find('div', id = 'lui-tab1-6')
-                adventure_count_ = adventure_count.find('h4').text
-                adventure_counts['count'] = adventure_count_
+                adventure_counts['count'] = adventure_count.find('h4').text
 
                 world_count = soup.find('div', id = 'lui-tab1-7')
-                world_count_ = world_count.find('h4').text
-                world_counts['count'] = world_count_
+                world_counts['count'] = world_count.find('h4').text
 
                 leaf_count = soup.find('div', id = 'lui-tab1-8')
-                leaf_count_ = leaf_count.find('h4').text
-                leaf_counts['count'] = leaf_count_
+                leaf_counts['count'] = leaf_count.find('h4').text
             else:
                 code['code'] = '100'
                 return None
