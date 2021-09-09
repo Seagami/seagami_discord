@@ -82,8 +82,8 @@ async def search_c(ctx: SlashContext, 캐릭터명):
             embed.add_field(name = "```🌺세계수의 잎```", value = f"``{SeagamiCollection.leaf_counts['count'][10:]} / 61개``", inline = True)
             embed.add_field(name = "```🌺이그네아의 징표```", value = f"``{SeagamiCollection.world_counts['count'][12:]} / 14개``", inline = True)
             embed.add_field(name = "⠀", value = "⠀", inline = True)
-            components_ = [create_button(label = "바로가기", style = 5, url = f'https://lostark.game.onstove.com/Profile/Character/{캐릭터명}')]
-            action_row = create_actionrow(*components_)
+            components_c = [create_button(label = "바로가기", style = 5, url = f'https://lostark.game.onstove.com/Profile/Character/{캐릭터명}')]
+            action_row = create_actionrow(*components_c)
             await ctx.reply(embed = embed, components = [action_row])
         else:
             await ctx.reply('``🌷``현재 로스트아크 점검 중 입니다.')
