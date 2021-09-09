@@ -26,7 +26,7 @@ class search_c_info:
                 data = {'memberNo': memberNo, 'worldNo': worldNo, 'pcId': pcId}
                 resource_c = requests.post('https://lostark.game.onstove.com/Profile/GetCollection', data)
                 source_c = resource_c.content
-                soup = BeautifulSoup(source_c, 'html.parser')
+                soup = BeautifulSoup(source_c, 'lxml')
                 
                 heart_count = soup.find('div', id = 'lui-tab1-1')
                 heart_counts['heart_'] = heart_count.find('h4').text
