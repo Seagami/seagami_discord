@@ -1,5 +1,6 @@
 import discord
 import asyncio
+import random
 import SeagamiNotice
 import SeagamiCharacter
 import SeagamiCollection
