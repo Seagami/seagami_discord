@@ -36,8 +36,6 @@ async def on_ready():
                             await channel.send(embed = embed, components = [action_row])
                 except Exception:
                     continue
-                else:
-                    break
         await asyncio.sleep(335)
         
 @slash.slash(name="주사위", description="새가미가 주사위를 던져서 결과를 알려드립니다.")
