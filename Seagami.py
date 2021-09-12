@@ -26,7 +26,7 @@ async def on_ready():
                 try:
                     if channel_name in channel.name or channel_name_1 in channel.name:
                         if SeagamiNotice.a['title'] == SeagamiNotice.b['title']:
-                            return
+                            return None
                         else:
                             embed = discord.Embed(color = 0x2F3136)
                             embed.add_field(name = "```🌷로스트아크 공지사항```", value = "``🌷로스트아크 점검 시, 새가미의 일부 기능을 사용할 수 없어요.``", inline = False)
