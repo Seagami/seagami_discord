@@ -26,7 +26,7 @@ async def on_ready():
                 try:
                     if channel_name in channel.name or channel_name_1 in channel.name:
                         if SeagamiNotice.a['title'] == SeagamiNotice.b['title']:
-                            return None
+                            pass
                         else:
                             embed = discord.Embed(color = 0x2F3136)
                             embed.add_field(name = "```🌷로스트아크 공지사항```", value = "``🌷로스트아크 점검 시, 새가미의 일부 기능을 사용할 수 없어요.``", inline = False)
@@ -35,7 +35,7 @@ async def on_ready():
                             action_row = create_actionrow(*components_notice)
                             await channel.send(embed = embed, components = [action_row])
                 except Exception:
-                    continue
+                    pass
         await asyncio.sleep(335)
         
 @slash.slash(name="주사위", description="새가미가 주사위를 던져서 결과를 알려드립니다.")
