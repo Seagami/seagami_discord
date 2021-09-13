@@ -18,7 +18,7 @@ Slash = SlashCommand(Seagami, sync_commands = True)
 @Seagami.event
 async def on_ready():
     await seagami.change_presence(status=discord.Status.online)
-    print('[알림]{}가 시작되었어요...'.format(seagami.user.name))
+    print('[알림]{}가 시작되었어요...'.format(Seagami.user.name))
     while True:
         for guild in Seagami.guilds:
             for channel in guild.text_channels:
@@ -42,9 +42,9 @@ async def random_select(ctx: SlashContext):
     await ctx.defer(hidden=False)
     number_select = random.randrange(1,8)
     if number_select == 7:
-        seagami_m = await ctx.reply('``🌷주사위를 던져 숫자 7이(가) 나왔어요!!!``')
+        Seagami_random = await ctx.reply('``🌷주사위를 던져 숫자 7이(가) 나왔어요!!!``')
         await asyncio.sleep(1.5)
-        await seagami_m.edit(content = '``🌷헤헷...``')
+        await Seagami_random.edit(content = '``🌷헤헷...``')
     else:
         await ctx.reply('``🌷주사위를 던져 숫자 {}이(가) 나왔어요!!!``'.format(number_select))        
 
