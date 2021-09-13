@@ -117,9 +117,9 @@ async def help_(ctx: SlashContext):
     action_row = create_actionrow(*components_new)
     await ctx.reply(embed = embed, components = [action_row])
  
-@slash.component_callback()
+@Slash.component_callback()
 async def love(ctx: ComponentContext):
     await ctx.defer(hidden=True)
     await ctx.reply(content="안녕<@{}>! 새가미를 잘 부탁해!".format(ctx.author.id))
 
-seagami.run(Token)
+Seagami.run(Token)
