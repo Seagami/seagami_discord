@@ -7,8 +7,8 @@ import SeagamiCollection
 import SeagamiToken
 import SeagamiChannel
 from discord.ext import commands
-from discord_slash import SlashCommand, SlashContext
 from discord import Intents
+from discord_slash import SlashCommand, SlashContext
 from discord_slash.utils.manage_components import create_button, create_actionrow
 from discord_slash.context import ComponentContext
 
@@ -19,7 +19,7 @@ Slash = SlashCommand(Seagami, sync_commands = True)
 @Seagami.event
 async def on_ready():
     await seagami.change_presence(status=discord.Status.online)
-    print('[알림]디스코드 봇 서비스가 시작되었어요...', seagami.user.name)
+    print('[알림]{}가 시작되었어요...'.format(seagami.user.name))
     while True:
         for guild in Seagami.guilds:
             for channel in guild.text_channels:
