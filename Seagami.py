@@ -4,24 +4,25 @@ import random
 import SeagamiNotice
 import SeagamiCharacter
 import SeagamiCollection
+import SeagamiToken
 from discord.ext import commands
 from discord_slash import SlashCommand, SlashContext
 from discord import Intents
 from discord_slash.utils.manage_components import create_button, create_actionrow
 from discord_slash.context import ComponentContext
 
-token = "ODc1OTU4ODEzMzE5MTA2NjAw.YRdGNw.PEJaZghHmbhZUIq-chrPvip7ZNY"
-seagami = commands.Bot(command_prefix='/', intents = Intents.all())
-slash = SlashCommand(seagami, sync_commands = True)
+Token = SeagamiToken.Token
+Seagami = commands.Bot(command_prefix='/', intents = Intents.all())
+Slash = SlashCommand(Seagami, sync_commands = True)
 
-@seagami.event
+@Seagami.event
 async def on_ready():
     await seagami.change_presence(status=discord.Status.online)
     print('[알림]디스코드 봇 서비스가 시작되었어요...', seagami.user.name)
     while True:
         channel_name = '공지'
         channel_name_1 = '알림'
-        for guild in seagami.guilds:
+        for guild in Seagami.guilds:
             for channel in guild.text_channels:
                 try:
                     if channel_name in channel.name or channel_name_1 in channel.name:
@@ -38,7 +39,7 @@ async def on_ready():
                     pass
         await asyncio.sleep(335)
         
-@slash.slash(name="주사위", description="새가미가 주사위를 던져서 결과를 알려드립니다.")
+@Slash.slash(name="주사위", description="새가미가 주사위를 던져서 결과를 알려드립니다.")
 async def random_select(ctx: SlashContext):
     await ctx.defer(hidden=False)
     number_select = random.randrange(1,8)
@@ -49,7 +50,7 @@ async def random_select(ctx: SlashContext):
     else:
         await ctx.reply('``🌷주사위를 던져 숫자 {}이(가) 나왔어요!!!``'.format(number_select))        
 
-@slash.slash(name="검색", description="새가미가 캐릭터 정보를 검색 해드려요!")
+@Slash.slash(name="검색", description="새가미가 캐릭터 정보를 검색 해드려요!")
 async def search_(ctx: SlashContext, 캐릭터명):
     await ctx.defer(hidden=False)
     await SeagamiCharacter.search_info.info_(ctx, 캐릭터명)
@@ -78,7 +79,7 @@ async def search_(ctx: SlashContext, 캐릭터명):
         await ctx.reply('``🌷현재 로스트아크가 점검중 인 것 같아요..``')
         SeagamiCharacter.code['code'] = '200'
         
-@slash.slash(name="수집품", description="새가미가 캐릭터의 수집품 정보를 검색 해드려요!")
+@Slash.slash(name="수집품", description="새가미가 캐릭터의 수집품 정보를 검색 해드려요!")
 async def search_c(ctx: SlashContext, 캐릭터명):
     await ctx.defer(hidden=False)
     await SeagamiCollection.search_c_info.info_c(ctx, 캐릭터명)
@@ -101,11 +102,11 @@ async def search_c(ctx: SlashContext, 캐릭터명):
         await ctx.reply('``🌷현재 로스트아크가 점검중 인 것 같아요..``')
         SeagamiCollection.code['code'] = '200'
 
-@slash.slash(name="도움말", description="새가미의 도움말을 볼 수 있어요!")
+@Slash.slash(name="도움말", description="새가미의 도움말을 볼 수 있어요!")
 async def help_(ctx: SlashContext):
     await ctx.defer(hidden=False)
     number = []
-    for guild in seagami.guilds:
+    for guild in Seagami.guilds:
         number.append(guild.name)
     server = len(number)
     embed = discord.Embed(color = 0x2F3136)
@@ -123,4 +124,4 @@ async def love(ctx: ComponentContext):
     await ctx.defer(hidden=True)
     await ctx.reply(content="안녕<@{}>! 새가미를 잘 부탁해!".format(ctx.author.id))
 
-seagami.run(token)
+seagami.run(Token)
