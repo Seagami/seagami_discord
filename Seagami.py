@@ -4,15 +4,14 @@ import random
 import SeagamiNotice
 import SeagamiCharacter
 import SeagamiCollection
-import SeagamiToken
-import SeagamiChannel
+import SeagamiModule
 from discord.ext import commands
 from discord import Intents
 from discord_slash import SlashCommand, SlashContext
 from discord_slash.utils.manage_components import create_button, create_actionrow
 from discord_slash.context import ComponentContext
 
-Token = SeagamiToken.Token
+Token = SeagamiModule.Token
 Seagami = commands.Bot(command_prefix='/', intents = Intents.all())
 Slash = SlashCommand(Seagami, sync_commands = True)
 
@@ -24,7 +23,7 @@ async def on_ready():
         for guild in Seagami.guilds:
             for channel in guild.text_channels:
                 try:
-                    if SeagamiChannel.channel_name in channel.name or SeagamiChannel.channel_name_1 in channel.name:
+                    if SeagamiModule.channel_name in channel.name or SeagamiModule.channel_name_1 in channel.name:
                         if SeagamiNotice.a['title'] == SeagamiNotice.b['title']:
                             pass
                         else:
