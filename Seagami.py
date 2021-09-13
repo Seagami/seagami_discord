@@ -1,10 +1,10 @@
 import discord
 import asyncio
 import random
+import SeagamiModule
 import SeagamiNotice
 import SeagamiCharacter
 import SeagamiCollection
-import SeagamiModule
 from discord import Intents
 from discord.ext import commands
 from discord_slash.context import ComponentContext
