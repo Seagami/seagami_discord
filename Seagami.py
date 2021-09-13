@@ -5,6 +5,7 @@ import SeagamiNotice
 import SeagamiCharacter
 import SeagamiCollection
 import SeagamiToken
+import SeagamiChannel
 from discord.ext import commands
 from discord_slash import SlashCommand, SlashContext
 from discord import Intents
@@ -20,12 +21,10 @@ async def on_ready():
     await seagami.change_presence(status=discord.Status.online)
     print('[알림]디스코드 봇 서비스가 시작되었어요...', seagami.user.name)
     while True:
-        channel_name = '공지'
-        channel_name_1 = '알림'
         for guild in Seagami.guilds:
             for channel in guild.text_channels:
                 try:
-                    if channel_name in channel.name or channel_name_1 in channel.name:
+                    if SeagamiChannel.channel_name in channel.name or SeagamiChannel.channel_name_1 in channel.name:
                         if SeagamiNotice.a['title'] == SeagamiNotice.b['title']:
                             pass
                         else:
