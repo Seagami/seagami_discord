@@ -17,7 +17,7 @@ Slash = SlashCommand(Seagami, sync_commands = True)
 
 @Seagami.event
 async def on_ready():
-    await seagami.change_presence(status=discord.Status.online)
+    await Seagami.change_presence(status=discord.Status.online)
     print('[알림]{}가 시작되었어요...'.format(Seagami.user.name))
     while True:
         for guild in Seagami.guilds:
