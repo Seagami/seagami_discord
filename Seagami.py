@@ -39,7 +39,7 @@ async def on_ready():
         
 @Slash.slash(name="주사위", description="새가미가 주사위를 던져서 결과를 알려드립니다.")
 async def random_select(ctx: SlashContext):
-    await ctx.defer(hidden=False)
+    await ctx.defer(hidden = False)
     number_select = random.randrange(1,8)
     if number_select == 7:
         Seagami_random = await ctx.reply('``🌷주사위를 던져 숫자 7이(가) 나왔어요!!!``')
@@ -50,7 +50,7 @@ async def random_select(ctx: SlashContext):
 
 @Slash.slash(name="검색", description="새가미가 캐릭터 정보를 검색 해드려요!")
 async def search_(ctx: SlashContext, 캐릭터명):
-    await ctx.defer(hidden=False)
+    await ctx.defer(hidden = False)
     await SeagamiCharacter.search_info.info_(ctx, 캐릭터명)
     if SeagamiCharacter.code['code'] != '100':
         embed = discord.Embed(color = 0x2F3136)
@@ -79,7 +79,7 @@ async def search_(ctx: SlashContext, 캐릭터명):
         
 @Slash.slash(name="수집품", description="새가미가 캐릭터의 수집품 정보를 검색 해드려요!")
 async def search_c(ctx: SlashContext, 캐릭터명):
-    await ctx.defer(hidden=False)
+    await ctx.defer(hidden = False)
     await SeagamiCollection.search_c_info.info_c(ctx, 캐릭터명)
     if SeagamiCharacter.code['code'] != '100':
         embed = discord.Embed(color = 0x2F3136)
@@ -102,7 +102,7 @@ async def search_c(ctx: SlashContext, 캐릭터명):
 
 @Slash.slash(name="도움말", description="새가미의 도움말을 볼 수 있어요!")
 async def help_(ctx: SlashContext):
-    await ctx.defer(hidden=False)
+    await ctx.defer(hidden = False)
     number = []
     for guild in Seagami.guilds:
         number.append(guild.name)
@@ -116,6 +116,57 @@ async def help_(ctx: SlashContext):
     components_new = [create_button(label = "좋아요!", style = 1, custom_id = 'love')]
     action_row = create_actionrow(*components_new)
     await ctx.reply(embed = embed, components = [action_row])
+  
+@Slash.slash(name="군단장", description="새가미가 군단장 컨텐츠의 보상을 검색 해드려요! (예시 : 발탄 노말)")
+async def content_(ctx: SlashContext, 군단장):
+    if 군단장 == '발탄 노말':
+        embed_1 = discord.Embed(color = 0x2F3136)
+        embed_1.add_field(name = f"> ``🌷발탄 노말 1관문``", value = f"``🌷클리어 골드 : 800골드`` \n ``🌷기본 보상 : 마수의 뼈 1개, 마수의 힘줄 2개`` \n ``🌷더보기 보상 : 마수의 뼈 1개, 마수의 힘줄 2개``", inline = False)
+        embed_1.add_field(name = f"> ``🌷발탄 노말 2관문``", value = f"``🌷클리어 골드 : 2500골드`` \n ``🌷기본 보상 : 마수의 뼈 2개, 마수의 힘줄 3개`` \n ``🌷더보기 보상 : 마수의 뼈 1개, 마수의 힘줄 3개``", inline = False)
+        await ctx.defer(hidden = False)
+        await ctx.reply(embed = embed_1)
+    elif 군단장 == '발탄 하드':
+        embed_2 = discord.Embed(color = 0x2F3136)
+        embed_2.add_field(name = f"> ``🌷발탄 하드 1관문``", value = f"``🌷클리어 골드 : 1000골드`` \n ``🌷기본 보상 : 마수의 뼈 2개`` \n ``🌷더보기 보상 : 마수의 뼈 2개``", inline = False)
+        embed_2.add_field(name = f"> ``🌷발탄 하드 2관문``", value = f"``🌷클리어 골드 : 3500골드`` \n ``🌷기본 보상 : 마수의 뼈 3개`` \n ``🌷더보기 보상 : 마수의 뼈 3개``", inline = False)
+        await ctx.defer(hidden = False)
+        await ctx.reply(embed = embed_2)
+    elif 군단장 == '비아키스 노말' or 군단장 == '비아 노말':
+        embed_3 = discord.Embed(color = 0x2F3136)
+        embed_3.add_field(name = f"> ``🌷비아키스 노말 1관문``", value = f"``🌷클리어 골드 : 500골드`` \n ``🌷기본 보상 : 욕망의 송곳니 1개`` \n ``🌷더보기 보상 : 욕망의 송곳니 1개``", inline = False)
+        embed_3.add_field(name = f"> ``🌷비아키스 노말 2관문``", value = f"``🌷클리어 골드 : 600골드`` \n ``🌷기본 보상 : 욕망의 날개 1개, 욕망의 송곳니 1개`` \n ``🌷더보기 보상 : 욕망의 날개 1개, 욕망의 송곳니 1개``", inline = False)
+        embed_3.add_field(name = f"> ``🌷비아키스 노말 3관문``", value = f"``🌷클리어 골드 : 2200골드`` \n ``🌷기본 보상 : 욕망의 날개 2개, 욕망의 송곳니 3개`` \n ``🌷더보기 보상 : 욕망의 날개 1개, 욕망의 송곳니 3개``", inline = False)
+        await ctx.defer(hidden = False)
+        await ctx.reply(embed = embed_3)
+    elif 군단장 == '비아키스 하드' or 군단장 == '비아 하드':
+        embed_4 = discord.Embed(color = 0x2F3136)
+        embed_4.add_field(name = f"> ``🌷비아키스 하드 1관문``", value = f"``🌷클리어 골드 : 500골드`` \n ``🌷기본 보상 : 욕망의 날개 1개`` \n ``🌷더보기 보상 : 욕망의 날개 1개``", inline = False)
+        embed_4.add_field(name = f"> ``🌷비아키스 하드 2관문``", value = f"``🌷클리어 골드 : 1000골드`` \n ``🌷기본 보상 : 욕망의 날개 2개`` \n ``🌷더보기 보상 : 욕망의 날개 2개``", inline = False)
+        embed_4.add_field(name = f"> ``🌷비아키스 하드 3관문``", value = f"``🌷클리어 골드 : 3000골드`` \n ``🌷기본 보상 : 욕망의 날개 2개`` \n ``🌷더보기 보상 : 욕망의 날개 2개``", inline = False)
+        await ctx.defer(hidden = False)
+        await ctx.reply(embed = embed_4)
+    elif 군단장 == '쿠크 노말' or 군단장 == '쿠크세이튼 노말' or 군단장 == '쿠쿠 노말' or 군단장 == '쿠쿠세이튼 노말' or 군단장 == '쿠쿠세이뜬 노말':
+        embed_5 = discord.Embed(color = 0x2F3136)
+        embed_5.add_field(name = f"> ``🌷쿠크세이튼 노말 1관문``", value = f"``🌷클리어 골드 : 500골드`` \n ``🌷기본 보상 : 광기의 나팔 1개`` \n ``🌷더보기 보상 : 광기의 나팔 1개``", inline = False)
+        embed_5.add_field(name = f"> ``🌷쿠크세이튼 노말 2관문``", value = f"``🌷클리어 골드 : 1000골드`` \n ``🌷기본 보상 : 광기의 나팔 2개`` \n ``🌷더보기 보상 : 광기의 나팔 2개``", inline = False)
+        embed_5.add_field(name = f"> ``🌷쿠크세이튼 노말 3관문``", value = f"``🌷클리어 골드 : 3000골드`` \n ``🌷기본 보상 : 광기의 나팔 2개`` \n ``🌷더보기 보상 : 광기의 나팔 2개``", inline = False)
+        await ctx.defer(hidden = False)
+        await ctx.reply(embed = embed_5)
+    elif 군단장 == '꿍꿍세이뜬 노말' or 군단장 == '꿍꿍세이뜬' or 군단장 == '꿍꿍세이튼' or 군단장 == '꿍꿍세이튼 노말':
+        embed_6 = discord.Embed(color = 0x2F3136)
+        embed_6.add_field(name = f"> ``🌷{ctx.author.name}``", value = f"``🌷전혀 성장하지 않았구나 꿍꿍세이뜬!!!``", inline = False)
+        await ctx.defer(hidden = False)
+        await ctx.reply(embed = embed_6)
+    elif 군단장 == '아브렐슈드 노말' or 군단장 == '아브렐슈드':
+        embed_7 = discord.Embed(color = 0x2F3136)
+        embed_7.add_field(name = f"> ``🌷아브렐슈드 노말 1~2관문``", value = f"``🌷클리어 골드 : 4500골드`` \n ``🌷기본 보상 : 몽환의 뿔 7개`` \n ``🌷더보기 보상 : 몽환의 뿔 7개``", inline = False)
+        embed_7.add_field(name = f"> ``🌷아브렐슈드 노말 3~4관문``", value = f"``🌷클리어 골드 : 1500골드`` \n ``🌷기본 보상 : 몽환의 뿔 7개`` \n ``🌷더보기 보상 : 몽환의 뿔 7개``", inline = False)
+        embed_7.add_field(name = f"> ``🌷아브렐슈드 노말 5~6관문``", value = f"``🌷클리어 골드 : 1500골드`` \n ``🌷기본 보상 : 몽환의 뿔 8개`` \n ``🌷더보기 보상 : 몽환의 뿔 8개``", inline = False)
+        await ctx.defer(hidden = False)
+        await ctx.reply(embed = embed_7)
+    else:
+        await ctx.defer(hidden = True)
+        await ctx.reply(content = '``🌷``알맞은 내용을 입력해 주세요..!')
  
 @Slash.component_callback()
 async def love(ctx: ComponentContext):
