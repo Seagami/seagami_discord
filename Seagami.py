@@ -21,21 +21,22 @@ async def on_ready():
     await Seagami.change_presence(status=discord.Status.online)
     print('[알림]{}가 시작되었어요...'.format(Seagami.user.name))
     while True:
-        for guild in Seagami.guilds:
-            for channel in guild.text_channels:
-                try:
-                    if SeagamiModule.channel_name in channel.name or SeagamiModule.channel_name_1 in channel.name:
-                        if SeagamiNotice.a['title'] == SeagamiNotice.b['title']:
-                            pass
-                        else:
-                            embed = discord.Embed(color = 0x2F3136)
-                            embed.add_field(name = "```🌷로스트아크 공지사항```", value = "``🌷로스트아크 점검 시, 새가미의 일부 기능을 사용할 수 없어요.``", inline = False)
-                            embed.add_field(name = f"```👑 {SeagamiNotice.a['title']}```", value = '``📕 추가 정보를 확인하려면 아래의 바로가기 버튼을 눌러주세요.``', inline = False)
-                            components_notice = [create_button(label = "바로가기", style = 5, url = f"{SeagamiNotice.a['Link']}")]
-                            action_row = create_actionrow(*components_notice)
-                            await channel.send(embed = embed, components = [action_row])
-                except Exception:
+        try:
+            with open('data_channel.pkl', 'rb') as fr:
+                text_channels = pickle.load(fr)
+                fr.close()
+            for channels in text_channels:
+                if SeagamiNotice.a['title'] == SeagamiNotice.b['title']:
                     pass
+                else:
+                    embed = discord.Embed(color = 0x2F3136)
+                    embed.add_field(name = "```🌷로스트아크 공지사항```", value = "``🌷로스트아크 점검 시, 새가미의 일부 기능을 사용할 수 없어요.``", inline = False)
+                    embed.add_field(name = f"```👑 {SeagamiNotice.a['title']}```", value = '``📕 추가 정보를 확인하려면 아래의 바로가기 버튼을 눌러주세요.``', inline = False)
+                    components_notice = [create_button(label = "바로가기", style = 5, url = f"{SeagamiNotice.a['Link']}")]
+                    action_row = create_actionrow(*components_notice)
+                    await Seagami.get_channel(channels).send(embed = embed, components = [action_row])
+        except Exception:
+            pass
         await asyncio.sleep(335)
         
 @Slash.slash(name="주사위", description="새가미가 주사위를 던져서 결과를 알려드립니다.")
