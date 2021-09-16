@@ -24,7 +24,7 @@ async def on_ready():
         try:
             with open('data_channel.bin', 'rb') as f:
                 text_channels_ = pickle.load(f)
-            for channels in text_channels:
+            for channels in text_channels_:
                 if SeagamiNotice.a['title'] == SeagamiNotice.b['title']:
                     pass
                 else:
