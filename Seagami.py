@@ -121,6 +121,8 @@ async def help_(ctx: SlashContext):
 @Slash.component_callback()
 async def set_(ctx: ComponentContext):
     await ctx.defer(hidden=False)
+    with open('data_channel.bin', 'rb') as f:
+        Seagami_.text_channel = pickle.load(f)
     if ctx.channel.id not in Seagami_.text_channel:
         Seagami_.text_channel.append(ctx.channel.id)
         try:
@@ -128,7 +130,7 @@ async def set_(ctx: ComponentContext):
                 text_channels = pickle.load(f)
             if ctx.channel.id not in text_channels:
                 with open('data_channel.bin', 'a') as f:
-                    pickle.dump(Seagami_.text_channel, f)
+                    pickle.dump(ctx.channel.id, f)
                 await ctx.reply(content = "``🌷알림 채널설정이 완료되었어요!``")
             else:
                 await ctx.reply(content = '``🌷이미 알림 채널로 설정되어있어요!``')
