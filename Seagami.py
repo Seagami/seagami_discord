@@ -113,7 +113,7 @@ async def help_(ctx: SlashContext):
     embed.add_field(name = "> ``🌷사용 가능 명령어``", value = f"> ``🌷" + " / 를 입력하세요.``", inline = True)
     embed.add_field(name = "``🌷새가미 봇은 지속적으로 천천히 업데이트 될 예정이에요.``", value = "``🌷버그나 문의 사항은 봇 개발자에게 연락주세요.``", inline = False)
     embed.add_field(name = "``🌷로스트아크 공지사항 알림 설정``", value = "``🌷해당 채널명에 알림 혹은 공지 라는 단어가 포함되어 있어야 해요..``", inline = False)
-    components_new = [create_button(label = "알림 채널설정", style = 1, custom_id = 'love',  disabled = True), create_button(label = "알림 채널변경", style = 4, custom_id = 'love_1',  disabled = True)]
+    components_new = [create_button(label = "알림 채널설정", style = 1, custom_id = 'love', disabled = True), create_button(label = "알림 채널변경", style = 4, custom_id = 'love_1', disabled = True)]
     action_row = create_actionrow(*components_new)
     await ctx.reply(embed = embed, components = [action_row])
   
