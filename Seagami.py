@@ -22,9 +22,8 @@ async def on_ready():
     print('[알림]{}가 시작되었어요...'.format(Seagami.user.name))
     while True:
         try:
-            with open('data_channel.pkl', 'rb') as fr:
-                text_channels = pickle.load(fr)
-                fr.close()
+            with open('data_channel.bin', 'rb') as f:
+                text_channels_ = pickle.load(f)
             for channels in text_channels:
                 if SeagamiNotice.a['title'] == SeagamiNotice.b['title']:
                     pass
@@ -122,38 +121,37 @@ async def help_(ctx: SlashContext):
 @Slash.component_callback()
 async def set(ctx: ComponentContext):
     await ctx.defer(hidden=False)
-    Seagami_.text_channel.append(ctx.channel.id)
-    try:
-        with open('data_channel.pkl', 'rb') as fr:
-            text_channels = pickle.load(fr)
-            fr.close()
-        if ctx.channel.id not in text_channels:
-            with open('data_channel.pkl', 'wb') as fw:
-                pickle.dump(Seagami_.text_channel, fw)
-                fw.close()
-            await ctx.reply(content = "``🌷알림 채널설정이 완료되었어요.``")
-        else:
-            await ctx.reply(content = '``🌷이미 알림 채널로 설정되어있어요..``')
-    except:
-        with open('data_channel.pkl', 'wb') as fw:
-            pickle.dump(Seagami_.text_channel, fw)
-            fw.close()
-        await ctx.reply(content = "``🌷알림 채널설정이 완료되었어요.``")
+    if ctx.channel.id not in Seagami_.text_channel:
+        Seagami_.text_channel.append(ctx.channel.id)
+        try:
+            with open('data_channel.bin', 'rb') as f:
+                text_channels = pickle.load(f)
+            if ctx.channel.id not in text_channels:
+                with open('data_channel.bin', 'a') as f:
+                    pickle.dump(Seagami_.text_channel, f)
+                await ctx.reply(content = "``🌷알림 채널설정이 완료되었어요!``")
+            else:
+                await ctx.reply(content = '``🌷이미 알림 채널로 설정되어있어요!``')
+        except:
+            with open('data_channel.bin', 'wb') as f:
+                pickle.dump(Seagami_.text_channel, f)
+            await ctx.reply(content = "``🌷알림 채널설정이 완료되었어요!``")
+    else:
+        await ctx.reply(content = '``🌷이미 알림 채널로 설정되어있어요!``')
 
 @Slash.component_callback()
 async def set_1(ctx: ComponentContext):
     await ctx.defer(hidden=False)
+    Seagami_.text_channel.clear()
     try:
-        with open('data_channel.pkl', 'rb') as fr:
-            Seagami_.text_channel = pickle.load(fr)
-            fr.close()
+        with open('data_channel.bin', 'rb') as f:
+            Seagami_.text_channel = pickle.load(f)
         Seagami_.text_channel.remove(ctx.channel.id)
-        with open('data_channel.pkl', 'wb') as fw:
-            pickle.dump(Seagami_.text_channel, fw)
-            fw.close()
-        await ctx.reply(content = "``🌷알림 채널에서 제외되었어요.``")
+        with open('data_channel.bin', 'wb') as f:
+            pickle.dump(Seagami_.text_channel, f)
+        await ctx.reply(content = "``🌷알림 채널에서 제외되었어요!``")
     except:
-        await ctx.reply(content = "``🌷알림 채널로 설정되어 있지 않아요..``")
+        await ctx.reply(content = "``🌷알림 채널로 설정되어 있지 않아요!``")  
   
 @Slash.slash(name="군단장", description="새가미가 군단장 컨텐츠의 보상을 검색 해드려요! (예시 : 발탄 노말)")
 async def content_(ctx: SlashContext, 군단장):
