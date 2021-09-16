@@ -1,7 +1,8 @@
 import discord
 import asyncio
+import pickle
 import random
-import SeagamiModule
+import Seagami_
 import SeagamiNotice
 import SeagamiCharacter
 import SeagamiCollection
@@ -102,7 +103,7 @@ async def search_c(ctx: SlashContext, 캐릭터명):
 
 @Slash.slash(name="도움말", description="새가미의 도움말을 볼 수 있어요!")
 async def help_(ctx: SlashContext):
-    await ctx.defer(hidden = False)
+    await ctx.defer(hidden=False)
     number = []
     for guild in Seagami.guilds:
         number.append(guild.name)
@@ -112,10 +113,46 @@ async def help_(ctx: SlashContext):
     embed.add_field(name = "> ``🌷함께 하는 서버``", value = f"> ``🌷{server}개``", inline = True)
     embed.add_field(name = "> ``🌷사용 가능 명령어``", value = f"> ``🌷" + " / 를 입력하세요.``", inline = True)
     embed.add_field(name = "``🌷새가미 봇은 지속적으로 천천히 업데이트 될 예정이에요.``", value = "``🌷버그나 문의 사항은 봇 개발자에게 연락주세요.``", inline = False)
-    embed.add_field(name = "``🌷로스트아크 공지사항 알림 설정``", value = "``🌷해당 채널명에 알림 혹은 공지 라는 단어가 포함되어 있어야 해요..``", inline = False)
-    components_new = [create_button(label = "알림 채널설정", style = 1, custom_id = 'love', disabled = True), create_button(label = "알림 채널변경", style = 4, custom_id = 'love_1', disabled = True)]
+    embed.add_field(name = "``🌷로스트아크 공지사항 알림 설정``", value = "``🌷원하는 채널에서 /도움말 사용 후 아래의 버튼을 눌러서 설정할 수 있어요.``", inline = False)
+    components_new = [create_button(label = "알림 설정하기", style = 1, custom_id = 'love', disabled = False), create_button(label = "알림 채널변경", style = 4, custom_id = 'love_1')]
     action_row = create_actionrow(*components_new)
     await ctx.reply(embed = embed, components = [action_row])
+
+@Slash.component_callback()
+async def love(ctx: ComponentContext):
+    await ctx.defer(hidden=False)
+    Seagami_.text_channel.append(ctx.channel.id)
+    try:
+        with open('data_channel.pkl', 'rb') as fr:
+            text_channels = pickle.load(fr)
+            fr.close()
+        if ctx.channel.id not in text_channels:
+            with open('data_channel.pkl', 'wb') as fw:
+                pickle.dump(Seagami_.text_channel, fw)
+                fw.close()
+            await ctx.reply(content = "``🌷알림 채널설정이 완료되었어요.``")
+        else:
+            await ctx.reply(content = '``🌷이미 알림 채널로 설정되어있어요..``')
+    except:
+        with open('data_channel.pkl', 'wb') as fw:
+            pickle.dump(Seagami_.text_channel, fw)
+            fw.close()
+        await ctx.reply(content = "``🌷알림 채널설정이 완료되었어요.``")
+
+@Slash.component_callback()
+async def love_1(ctx: ComponentContext):
+    await ctx.defer(hidden=False)
+    try:
+        with open('data_channel.pkl', 'rb') as fr:
+            Seagami_.text_channel = pickle.load(fr)
+            fr.close()
+        Seagami_.text_channel.remove(ctx.channel.id)
+        with open('data_channel.pkl', 'wb') as fw:
+            pickle.dump(Seagami_.text_channel, fw)
+            fw.close()
+        await ctx.reply(content = "``🌷알림 채널에서 제외되었어요.``")
+    except:
+        await ctx.reply(content = "``🌷알림 채널로 설정되어 있지 않아요..``")
   
 @Slash.slash(name="군단장", description="새가미가 군단장 컨텐츠의 보상을 검색 해드려요! (예시 : 발탄 노말)")
 async def content_(ctx: SlashContext, 군단장):
