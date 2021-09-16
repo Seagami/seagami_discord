@@ -12,7 +12,7 @@ from discord_slash.context import ComponentContext
 from discord_slash import SlashCommand, SlashContext
 from discord_slash.utils.manage_components import create_button, create_actionrow
 
-Token = SeagamiModule.Token
+Token = Seagami_.Token
 Seagami = commands.Bot(command_prefix='/', intents = Intents.all())
 Slash = SlashCommand(Seagami, sync_commands = True)
 
