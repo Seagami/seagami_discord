@@ -121,6 +121,7 @@ async def help_(ctx: SlashContext):
 @Slash.component_callback()
 async def set_(ctx: ComponentContext):
     await ctx.defer(hidden=False)
+    Seagami_.text_channel.clear()
     with open('data_channel.bin', 'rb') as f:
         Seagami_.text_channel = pickle.load(f)
     if ctx.channel.id not in Seagami_.text_channel:
