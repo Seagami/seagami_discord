@@ -113,7 +113,7 @@ async def help_(ctx: SlashContext):
     embed.add_field(name = "> ``🌷사용 가능 명령어``", value = f"> ``🌷" + " / 를 입력하세요.``", inline = True)
     embed.add_field(name = "``🌷새가미 봇은 지속적으로 천천히 업데이트 될 예정이에요.``", value = "``🌷버그나 문의 사항은 봇 개발자에게 연락주세요.``", inline = False)
     embed.add_field(name = "``🌷로스트아크 공지사항 알림 설정``", value = "``🌷해당 채널명에 알림 혹은 공지 라는 단어가 포함되어 있어야 해요..``", inline = False)
-    components_new = [create_button(label = "좋아요!", style = 1, custom_id = 'love')]
+    components_new = [create_button(label = "알림 채널설정", style = 1, custom_id = 'love'), create_button(label = "알림 채널변경", style = 4, custom_id = 'love_1')]
     action_row = create_actionrow(*components_new)
     await ctx.reply(embed = embed, components = [action_row])
   
@@ -167,10 +167,5 @@ async def content_(ctx: SlashContext, 군단장):
     else:
         await ctx.defer(hidden = True)
         await ctx.reply(content = '``🌷``알맞은 내용을 입력해 주세요..!')
- 
-@Slash.component_callback()
-async def love(ctx: ComponentContext):
-    await ctx.defer(hidden=True)
-    await ctx.reply(content="안녕<@{}>! 새가미를 잘 부탁해!".format(ctx.author.id))
 
 Seagami.run(Token)
