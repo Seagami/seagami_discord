@@ -44,7 +44,7 @@ async def random_select(ctx: SlashContext):
     number_select = random.randrange(1,8)
     if number_select == 7:
         Seagami_random = await ctx.reply('``🌷주사위를 던져 숫자 7이(가) 나왔어요!!!``')
-        await asyncio.sleep(1.5)
+        await asyncio.sleep(2)
         await Seagami_random.edit(content = '``🌷헤헷...``')
     else:
         await ctx.reply('``🌷주사위를 던져 숫자 {}이(가) 나왔어요!!!``'.format(number_select))        
