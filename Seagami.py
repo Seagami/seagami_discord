@@ -89,7 +89,7 @@ async def search_c(ctx: SlashContext, 캐릭터명):
         embed.add_field(name = "```🌷오르페우스의 별```", value = f"``{SeagamiCollection.star_counts['count'][12:]} / 7개``", inline = True)
         embed.add_field(name = "```🌷거인의 심장```", value = f"``{SeagamiCollection.heart_1_counts['count'][10:]} / 15개``", inline = True)
         embed.add_field(name = "```🌷위대한 미술품```", value = f"``{SeagamiCollection.art_counts['count'][11:]} / 54개``", inline = True)
-        embed.add_field(name = "```🌷모코코 씨앗```", value = f"``{SeagamiCollection.seed_counts['count'][10:]} / 1238개``", inline = True)
+        embed.add_field(name = "```🌷모코코 씨앗```", value = f"``{SeagamiCollection.seed_counts['count'][10:]} / 1,238개``", inline = True)
         embed.add_field(name = "```🌷항해 모험물```", value = f"``{SeagamiCollection.adventure_counts['count'][10:]} / 47개``", inline = True)
         embed.add_field(name = "```🌷세계수의 잎```", value = f"``{SeagamiCollection.leaf_counts['count'][10:]} / 61개``", inline = True)
         embed.add_field(name = "```🌷이그네아의 징표```", value = f"``{SeagamiCollection.world_counts['count'][12:]} / 14개``", inline = True)
