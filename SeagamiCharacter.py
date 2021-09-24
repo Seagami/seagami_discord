@@ -41,7 +41,7 @@ class search_info:
                         ability = soup.find('div', class_ = 'profile-ability-engrave').select('span')[count]
                         ability_engrave[f'ability_engrave{count}'] = ability.text
                 except:
-                    return None
+                    pass
             else:
                 code['code'] = '100'
-                return None
+                pass
