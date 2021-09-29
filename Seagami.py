@@ -194,7 +194,7 @@ async def content_(ctx: SlashContext, 군단장):
         embed_5 = discord.Embed(color = 0x2F3136)
         embed_5.add_field(name = f"``🌷쿠크세이튼 노말 1관문``", value = f"``클리어 골드 : 500골드`` \n ``기본 보상 : 광기의 나팔 1개`` \n ``더보기 보상 : 광기의 나팔 1개``", inline = False)
         embed_5.add_field(name = f"``🌷쿠크세이튼 노말 2관문``", value = f"``클리어 골드 : 1000골드`` \n ``기본 보상 : 광기의 나팔 2개`` \n ``더보기 보상 : 광기의 나팔 2개``", inline = False)
-        embed_5.add_field(name = f"``🌷쿠크세이튼 노말 3관문``", value = f"``클리어 골드 : 3000골드`` \n ``기본 보상 : 광기의 나팔 2개`` \n ``더보기 보상 : 광기의 나팔 2개``", inline = False)
+        embed_5.add_field(name = f"``🌷쿠크세이튼 노말 3관문``", value = f"``클리어 골드 : 3000골드`` \n ``기본 보상 : 광기의 나팔 2개, 에스더의 기운`` \n ``더보기 보상 : 광기의 나팔 2개``", inline = False)
         await ctx.defer(hidden = False)
         await ctx.reply(embed = embed_5)
     elif 군단장 == '꿍꿍세이뜬 노말' or 군단장 == '꿍꿍세이뜬' or 군단장 == '꿍꿍세이튼' or 군단장 == '꿍꿍세이튼 노말':
@@ -202,13 +202,20 @@ async def content_(ctx: SlashContext, 군단장):
         embed_6.add_field(name = f"``🌷{ctx.author.name}``", value = f"``전혀 성장하지 않았구나 꿍꿍세이뜬!!!``", inline = False)
         await ctx.defer(hidden = False)
         await ctx.reply(embed = embed_6)
-    elif 군단장 == '아브렐슈드 노말' or 군단장 == '아브렐슈드':
+    elif 군단장 == '아브렐슈드 노말':
         embed_7 = discord.Embed(color = 0x2F3136)
         embed_7.add_field(name = f"``🌷아브렐슈드 노말 1~2관문``", value = f"``클리어 골드 : 4500골드`` \n ``기본 보상 : 몽환의 뿔 7개`` \n ``더보기 보상 : 몽환의 뿔 7개``", inline = False)
         embed_7.add_field(name = f"``🌷아브렐슈드 노말 3~4관문``", value = f"``클리어 골드 : 1500골드`` \n ``기본 보상 : 몽환의 뿔 7개`` \n ``더보기 보상 : 몽환의 뿔 7개``", inline = False)
-        embed_7.add_field(name = f"``🌷아브렐슈드 노말 5~6관문``", value = f"``클리어 골드 : 1500골드`` \n ``기본 보상 : 몽환의 뿔 8개`` \n ``더보기 보상 : 몽환의 뿔 8개``", inline = False)
+        embed_7.add_field(name = f"``🌷아브렐슈드 노말 5~6관문``", value = f"``클리어 골드 : 1500골드`` \n ``기본 보상 : 몽환의 뿔 8개, 에스더의 기운`` \n ``더보기 보상 : 몽환의 뿔 8개``", inline = False)
         await ctx.defer(hidden = False)
         await ctx.reply(embed = embed_7)
+    elif 군단장 == '아브렐슈드 하드':
+        embed_8 = discord.Embed(color = 0x2F3136)
+        embed_8.add_field(name = f"``🌷아브렐슈드 하드 1~2관문``", value = f"``정확한 보상 목록이 뜨면 업데이트 될 예정입니다.``", inline = False)
+        embed_8.add_field(name = f"``🌷아브렐슈드 하드 3~4관문``", value = f"``정확한 보상 목록이 뜨면 업데이트 될 예정입니다.``", inline = False)
+        embed_8.add_field(name = f"``🌷아브렐슈드 하드 5~6관문``", value = f"``정확한 보상 목록이 뜨면 업데이트 될 예정입니다.``", inline = False)
+        await ctx.defer(hidden = False)
+        await ctx.reply(embed = embed_8)
     else:
         await ctx.defer(hidden = True)
         await ctx.reply(content = '``🌷``알맞은 내용을 입력해 주세요..!')
