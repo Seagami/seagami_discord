@@ -1,9 +1,9 @@
 import discord
 import asyncio
+import Seagami_
 from discord import Intents
 from discord.ext import commands
 
-Token = "ODc3OTc0MjM3MzUxMTQ5NTc4.YR6bOg.I9kxogx5clpgWfo0m-VNcUzy7DY"
 Seagami = commands.Bot(command_prefix='/', intents = Intents.all())
 
 @Seagami.event
@@ -14,4 +14,4 @@ async def on_member_join(member):
     await asyncio.sleep(10)
     await member.add_roles(Seagami.get_guild(870543165004849152).get_role(870552731419566111))
 
-Seagami.run(Token)
+Seagami.run(Seagami_.Token_)
