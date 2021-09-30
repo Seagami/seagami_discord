@@ -213,6 +213,6 @@ async def content_(ctx: SlashContext, 군단장):
         await ctx.reply(embed = embed_7)
     else:
         await ctx.defer(hidden = True)
-        await ctx.reply(content = '``🌷``알맞은 내용을 입력해 주세요..!')
+        await ctx.reply(content = '``🌷알맞은 내용을 입력해 주세요..!``')
 
 Seagami.run(Token)
