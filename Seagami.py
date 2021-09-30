@@ -281,7 +281,7 @@ async def help_(ctx: SlashContext):
     embed.add_field(name = "> ``🌷함께 하는 서버``", value = f"> ``🌷{server}개``", inline = True)
     embed.add_field(name = "> ``🌷사용 가능 명령어``", value = "> ``🌷 / 를 입력하세요.``", inline = True)
     embed.add_field(name = "``🌷새가미 봇은 지속적으로 천천히 업데이트 될 예정이에요.``", value = "``🌷버그나 문의 사항은 봇 개발자에게 연락주세요.``", inline = False)
-    embed.add_field(name = "``🌷명령어 채널 설정``", value = "``🌷원하는 채널에서 /명령어채널 사용 후 아래의 버튼을 눌러서 설정할 수 있어요.``", inline = False)
+    embed.add_field(name = "``🌷명령어 채널 설정``", value = "``🌷원하는 채널에서 /명령어 사용 후 아래의 버튼을 눌러서 설정할 수 있어요.``", inline = False)
     components_new = [create_button(label = "명령어 채널설정", style = 1, custom_id = 'cat_c', disabled = False), create_button(label = "명령어 채널변경", style = 4, custom_id = 'cat_c_del')]
     action_row = create_actionrow(*components_new)
     await ctx.reply(embed = embed, components = [action_row])
