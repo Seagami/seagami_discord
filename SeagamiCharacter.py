@@ -23,13 +23,18 @@ class search_info:
                 item_Level_info = soup.find('div', class_='level-info2__expedition')
                 item_Level_ = item_Level_info
                 Seagami_.item_Level['item_Level'] = item_Level_.text
-                for count in range(12):
-                    ability_battle_info = soup.find('div', class_ = 'profile-ability-battle').find_all('span')[count]
-                    Seagami_.ability_battle[f'ability_battle{count}'] = ability_battle_info.text
-                for count_ in range(8):
-                    ability = soup.find('div', class_ = 'profile-ability-engrave').select('span')[count_]
-                    Seagami_.ability_engrave[f'ability_engrave{count_}'] = ability.text
+                try:
+                    for count_ in range(8):
+                            ability = soup.find('div', class_ = 'profile-ability-engrave').select('span')[count_]
+                            Seagami_.ability_engrave[f'ability_engrave{count_}'] = ability.text
+                except:
+                    try:
+                        for count in range(12):
+                            ability_battle_info = soup.find('div', class_ = 'profile-ability-battle').find_all('span')[count]
+                            Seagami_.ability_battle[f'ability_battle{count}'] = ability_battle_info.text
+                    except:
+                        pass
             except:
                 pass
-            else:
-                Seagami_.code['code'] = '100'
+        else:
+            Seagami_.code['code'] = '100'
