@@ -10,7 +10,7 @@ from discord import Intents
 from discord.ext import commands
 from discord_slash.context import ComponentContext
 from discord_slash import SlashCommand, SlashContext
-from discord_slash.utils.manage_components import create_button, create_actionrow
+from discord_slash.utils.manage_components import create_button, create_actionrow, create_select, create_select_option
 
 Token = Seagami_.Token
 Seagami = commands.Bot(command_prefix='/', intents = Intents.all())
