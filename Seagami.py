@@ -190,7 +190,7 @@ async def content_(ctx: SlashContext, 군단장):
         embed_4.add_field(name = f"``🌷비아키스 하드 3관문``", value = f"``클리어 골드 : 3000골드`` \n ``기본 보상 : 욕망의 날개 2개`` \n ``더보기 보상 : 욕망의 날개 2개``", inline = False)
         await ctx.defer(hidden = False)
         await ctx.reply(embed = embed_4)
-    elif 군단장 == '쿠크 노말' or 군단장 == '쿠크세이튼 노말' or 군단장 == '쿠쿠 노말' or 군단장 == '쿠쿠세이튼 노말' or 군단장 == '쿠쿠세이뜬 노말':
+    elif 군단장 == '쿠크 노말' or 군단장 == '쿠크세이튼 노말' or 군단장 == '쿠쿠 노말' or 군단장 == '쿠쿠세이튼 노말':
         embed_5 = discord.Embed(color = 0x2F3136)
         embed_5.add_field(name = f"``🌷쿠크세이튼 노말 1관문``", value = f"``클리어 골드 : 500골드`` \n ``기본 보상 : 광기의 나팔 1개`` \n ``더보기 보상 : 광기의 나팔 1개``", inline = False)
         embed_5.add_field(name = f"``🌷쿠크세이튼 노말 2관문``", value = f"``클리어 골드 : 1000골드`` \n ``기본 보상 : 광기의 나팔 2개`` \n ``더보기 보상 : 광기의 나팔 2개``", inline = False)
