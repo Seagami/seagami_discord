@@ -33,8 +33,6 @@ async def on_ready():
                         if data_notice_after['title'] == data_notice_before['title']:
                             pass
                         else:
-                            with open('data_notice_before.bin', 'wb') as f:
-                                pickle.dump(data_notice_after, f)
                             embed = discord.Embed(color = 0x2F3136)
                             embed.add_field(name = "```🌷로스트아크 공지사항```", value = "``🌷로스트아크 점검 시, 새가미의 일부 기능을 사용할 수 없어요.``", inline = False)
                             embed.add_field(name = f"```👑{data_notice_after['title']}```", value = '``📕추가 정보를 확인하려면 아래의 바로가기 버튼을 눌러주세요.``', inline = False)
@@ -45,6 +43,8 @@ async def on_ready():
                         continue
         except Exception:
             pass
+        with open('data_notice_before.bin', 'wb') as f:
+            pickle.dump(data_notice_after, f)
         await asyncio.sleep(150)
         
 @Slash.slash(name="주사위", description="새가미가 주사위를 던져서 결과를 알려드립니다.")
