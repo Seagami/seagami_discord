@@ -325,56 +325,6 @@ async def cat_c_del(ctx: ComponentContext):
             pickle.dump(Seagami_.text_channel_c, f)
         await ctx.reply(content = "``🌷명령어 채널에서 제외되었어요!``")
     except:
-        await ctx.reply(content = "``🌷명령어 채널로 설정되어 있지 않아요!``")       
-        
-@Slash.slash(name="투표", description="새가미 봇으로 투표를 할 수 있어요!", guild_ids = [870543165004849152])
-async def vote_(ctx: SlashContext):
-    await ctx.defer(hidden=False)
-    select = create_select(custom_id = "cat_vote_time", 
-    options=[create_select_option(label = "군단장 출발 일정", value = 'date')
-    ], 
-    placeholder="항목을 선택 해 주세요.", 
-    min_values=1)
-    action_row = create_actionrow(select)
-    await ctx.reply(content = '``🌷투표 명령어를 사용하셨습니다. 투표를 원하는 항목을 선택 해 주세요.``', components = [action_row])
-
-@Slash.component_callback()
-async def cat_vote_time(ctx: ComponentContext):
-    await ctx.defer(hidden=True)
-    select = create_select(custom_id = "cat_a", 
-    options=[create_select_option(label = "마수군단장 : 발탄", value = '1'),
-    create_select_option(label = "욕망군단장 : 비아키스", value = '2'),
-    create_select_option(label = "광기군단장 : 쿠크세이튼", value = '3'),
-    create_select_option(label = "몽환군단장 : 아브렐슈드", value = '4')
-    ], 
-    placeholder="항목을 선택 해 주세요.", 
-    min_values=1)
-    action_row = create_actionrow(select)
-    await ctx.reply(content = '``🌷투표를 원하는 군단장을 선택 해 주세요.``', components = [action_row])
-
-@Slash.component_callback()
-async def cat_a(ctx: ComponentContext):
-    await ctx.defer(hidden=True)
-    select = create_select(custom_id = "cat_a_time", 
-    options=[create_select_option(label = "월요일", value = '1'),
-    create_select_option(label = "화요일", value = '2'),
-    create_select_option(label = "수요일", value = '3'),
-    create_select_option(label = "목요일", value = '4'),
-    create_select_option(label = "금요일", value = '5'),
-    create_select_option(label = "토요일", value = '6'),
-    create_select_option(label = "일요일", value = '7'),
-    ], 
-    placeholder="항목을 선택 해 주세요.", 
-    min_values=1)
-    action_row = create_actionrow(select)
-    if ctx.selected_options == ['4']:
-        await ctx.reply(content = '``🔯몽환군단장 : 아브렐슈드에 대한 항목을 선택 해 주세요.``', components = [action_row])
-
-@Slash.component_callback()
-async def cat_a_time(ctx: ComponentContext):
-    await ctx.defer(hidden=True)
-    await ctx.reply(content = f'``🌷투표를 완료하셨습니다. 투표는 익명으로 진행됩니다.``')
-    author = await Seagami.get_user(493097612526747710).create_dm()
-    await author.send(content = f'``🌷투표가 진행되었습니다. 투표 값 : {ctx.selected_options}``')        
+        await ctx.reply(content = "``🌷명령어 채널로 설정되어 있지 않아요!``")            
 
 Seagami.run(Token)
