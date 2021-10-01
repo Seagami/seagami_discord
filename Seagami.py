@@ -29,17 +29,20 @@ async def on_ready():
             with open('data_channel.bin', 'rb') as f:
                 text_channels_ = pickle.load(f)
             for channels in text_channels_:
-                if data_notice_after['title'] == data_notice_before['title']:
-                    pass
-                else:
-                    with open('data_notice_before.bin', 'wb') as f:
-                        pickle.dump(data_notice_after, f)
-                    embed = discord.Embed(color = 0x2F3136)
-                    embed.add_field(name = "```🌷로스트아크 공지사항```", value = "``🌷로스트아크 점검 시, 새가미의 일부 기능을 사용할 수 없어요.``", inline = False)
-                    embed.add_field(name = f"```👑{data_notice_after['title']}```", value = '``📕추가 정보를 확인하려면 아래의 바로가기 버튼을 눌러주세요.``', inline = False)
-                    components_notice = [create_button(label = "바로가기", style = 5, url = f"{data_notice_after['Link']}")]
-                    action_row = create_actionrow(*components_notice)
-                    await Seagami.get_channel(channels).send(embed = embed, components = [action_row])
+                    try:
+                        if data_notice_after['title'] == data_notice_before['title']:
+                            pass
+                        else:
+                            with open('data_notice_before.bin', 'wb') as f:
+                                pickle.dump(data_notice_after, f)
+                            embed = discord.Embed(color = 0x2F3136)
+                            embed.add_field(name = "```🌷로스트아크 공지사항```", value = "``🌷로스트아크 점검 시, 새가미의 일부 기능을 사용할 수 없어요.``", inline = False)
+                            embed.add_field(name = f"```👑{data_notice_after['title']}```", value = '``📕추가 정보를 확인하려면 아래의 바로가기 버튼을 눌러주세요.``', inline = False)
+                            components_notice = [create_button(label = "바로가기", style = 5, url = f"{data_notice_after['Link']}")]
+                            action_row = create_actionrow(*components_notice)
+                            await Seagami.get_channel(channels).send(embed = embed, components = [action_row])
+                    except Exception:
+                        continue
         except Exception:
             pass
         await asyncio.sleep(150)
