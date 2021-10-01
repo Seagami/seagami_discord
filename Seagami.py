@@ -3,9 +3,9 @@ import asyncio
 import pickle
 import random
 import Seagami_
-import SeagamiNotice
-import SeagamiCharacter
-import SeagamiCollection
+import Seagami_notice
+import Seagami_character
+import Seagami_collection
 from discord import Intents
 from discord.ext import commands
 from discord_slash.context import ComponentContext
@@ -64,7 +64,7 @@ async def search_(ctx: SlashContext, 캐릭터명):
     with open('data_channel_c.bin', 'rb') as f:
         channel_c = pickle.load(f)
     if ctx.channel.id in channel_c:
-        await SeagamiCharacter.search_info.info_(ctx, 캐릭터명)
+        await Seagami_character.search_info.info_(ctx, 캐릭터명)
         if Seagami_.code['code'] == '200':
             embed = discord.Embed(color = 0x2F3136)
             embed.add_field(name = f"> ```🌷{Seagami_.name_['name']}```", value = f"> ``🌷{Seagami_.class_info['class']}``", inline = False)
@@ -125,7 +125,7 @@ async def search_c(ctx: SlashContext, 캐릭터명):
     with open('data_channel_c.bin', 'rb') as f:
         channel_c = pickle.load(f)
     if ctx.channel.id in channel_c:
-        await SeagamiCollection.search_c_info.info_c(ctx, 캐릭터명)
+        await Seagami_collection.search_c_info.info_c(ctx, 캐릭터명)
         if Seagami_.code['code'] == '200':
             embed = discord.Embed(color = 0x2F3136)
             embed.add_field(name = f"> ```🌷{캐릭터명}```", value = f"> ``🌷해당 캐릭터의 수집품 검색 결과에요!``", inline = False)
