@@ -7,6 +7,7 @@ from discord_slash import SlashCommand, SlashContext
 from discord_slash.utils.manage_components import create_button, create_actionrow, create_select, create_select_option
 
 Seagami = commands.Bot(command_prefix='/', intents = Intents.all())
+Slash = SlashCommand(Seagami, sync_commands = True)
 
 @Seagami.event
 async def on_member_join(member):
