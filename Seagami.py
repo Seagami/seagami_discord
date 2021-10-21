@@ -79,43 +79,46 @@ async def search_(ctx: SlashContext, 캐릭터명):
             embed.add_field(name = "```🔯인내```", value = f"``{Seagami_.ability_battle['ability_battle9']}``", inline = True)
             embed.add_field(name = "```🔯숙련```", value = f"``{Seagami_.ability_battle['ability_battle11']}``", inline = True)
             embed.add_field(name = "> ```👑각인```", value = "> ``👑현재 사용중인 각인이에요.``", inline = False)
-            try:
-                for count in range(8):
-                    embed.add_field(name = "```👑각인```", value = f"``{Seagami_.ability_engrave[f'ability_engrave{count}']}``", inline = True)
-            except:
-                components_ = [create_button(label = "바로가기", style = 5, url = f'https://lostark.game.onstove.com/Profile/Character/{캐릭터명}')]
-                action_row = create_actionrow(*components_)
-                await ctx.reply(embed = embed, components = [action_row])
+            for count in range(10):
                 try:
-                    for count_1 in range(8):
-                        del Seagami_.ability_engrave[f'ability_engrave{count_1}']
-                except:
-                    try:
-                        for count_2 in range(12):
-                            del Seagami_.ability_battle[f'ability_battle{count_2}']
-                        del Seagami_.class_info['class']
-                        del Seagami_.Level_['Level']
-                        del Seagami_.expedition_Level['expedition']
-                        del Seagami_.item_Level['item_Level']
-                        del Seagami_.name_['name']
-                    except:
-                        pass
+                    embed.add_field(name = "```👑각인```", value = f"``{Seagami_.ability_engrave[f'ability_engrave{count}']}``", inline = True)
+                except Exception:
+                    continue
+            components_ = [create_button(label = "바로가기", style = 5, url = f'https://lostark.game.onstove.com/Profile/Character/{캐릭터명}')]
+            action_row = create_actionrow(*components_)
+            await ctx.reply(embed = embed, components = [action_row])
+            for count_1 in range(8):
+                try:
+                    del Seagami_.ability_engrave[f'ability_engrave{count_1}']
+                except Exception:
+                    continue
+            for count_2 in range(12):
+                try:
+                    del Seagami_.ability_battle[f'ability_battle{count_2}']
+                except Exception:
+                    continue
+            del Seagami_.class_info['class']
+            del Seagami_.Level_['Level']
+            del Seagami_.expedition_Level['expedition']
+            del Seagami_.item_Level['item_Level']
+            del Seagami_.name_['name']
         else:
             await ctx.reply('``🌷현재 로스트아크가 점검중 인 것 같아요..``')
-            try:
-                for count_1 in range(8):
-                    del Seagami_.ability_engrave[f'ability_engrave{count_1}']
-            except:
+            for count_1 in range(8):
                 try:
-                    for count_2 in range(12):
-                        del Seagami_.ability_battle[f'ability_battle{count_2}']
-                    del Seagami_.class_info['class']
-                    del Seagami_.Level_['Level']
-                    del Seagami_.expedition_Level['expedition']
-                    del Seagami_.item_Level['item_Level']
-                    del Seagami_.name_['name']
-                except:
-                    pass
+                    del Seagami_.ability_engrave[f'ability_engrave{count_1}']
+                except Exception:
+                    continue
+            for count_2 in range(12):
+                try:
+                    del Seagami_.ability_battle[f'ability_battle{count_2}']
+                except Exception:
+                    continue
+            del Seagami_.class_info['class']
+            del Seagami_.Level_['Level']
+            del Seagami_.expedition_Level['expedition']
+            del Seagami_.item_Level['item_Level']
+            del Seagami_.name_['name']
     else:
         await ctx.reply(content = '``🌷해당 명령어는 이 채널에서 작동하지 않거나, 명령어 채널을 설정해 주셔야 해요.``')
         
