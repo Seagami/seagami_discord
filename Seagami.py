@@ -334,18 +334,23 @@ async def cat_c_del(ctx: ComponentContext):
 @Slash.slash(name="품질", description="품질 업그레이드를 진행할 수 있어요!")
 async def data_u(ctx: SlashContext):
     await ctx.defer(hidden = True)
-    if os.path.isfile(f'{ctx.author.id}.bin') is True:
-        with open(f'{ctx.author.id}.bin', 'rb') as f:
-            data_ = pickle.load(f)
-        components_new = [create_button(label = "업그레이드", style = 1, custom_id = 'cat__u', disabled = False),
-        create_button(label = "자랑하기", style = 3, custom_id = 'cat_u_a'),
-        create_button(label = "초기화", style = 4, custom_id = 'cat_u_del')]
-        action_row = create_actionrow(*components_new)
-        await ctx.reply(content = f"``🌷{ctx.author.name}님의 현재 품질은 {data_} 입니다.``", components = [action_row])
+    with open('data_channel_c.bin', 'rb') as f:
+        channel_c = pickle.load(f)
+    if ctx.channel.id in channel_c:
+        if os.path.isfile(f'{ctx.author.id}.bin') is True:
+            with open(f'{ctx.author.id}.bin', 'rb') as f:
+                data_ = pickle.load(f)
+            components_new = [create_button(label = "업그레이드", style = 1, custom_id = 'cat__u', disabled = False),
+            create_button(label = "자랑하기", style = 3, custom_id = 'cat_u_a'),
+            create_button(label = "초기화", style = 4, custom_id = 'cat_u_del')]
+            action_row = create_actionrow(*components_new)
+            await ctx.reply(content = f"``🌷{ctx.author.name}님의 현재 품질은 {data_} 입니다.``", components = [action_row])
+        else:
+            components_new = [create_button(label = "생성", style = 1, custom_id = 'cat__c', disabled = False)]
+            action_row = create_actionrow(*components_new)
+            await ctx.reply(content = f"``🌷{ctx.author.name}님, 품질 업그레이드를 하시려면 아래의 버튼을 눌러주세요.``", components = [action_row])
     else:
-        components_new = [create_button(label = "생성", style = 1, custom_id = 'cat__c', disabled = False)]
-        action_row = create_actionrow(*components_new)
-        await ctx.reply(content = f"``🌷{ctx.author.name}님, 품질 업그레이드를 하시려면 아래의 버튼을 눌러주세요.``", components = [action_row])
+        await ctx.reply(content = '``🌷해당 명령어는 이 채널에서 작동하지 않거나, 명령어 채널을 설정해 주셔야 해요.``')        
         
 @Slash.component_callback()
 async def cat__c(ctx: ComponentContext):
