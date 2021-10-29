@@ -438,7 +438,7 @@ async def cat__u(ctx: ComponentContext):
 async def cat_u_del(ctx: ComponentContext):
     await ctx.defer(edit_origin = True)
     try:
-        os.remove(f'{ctx.author.id}.bin')
+        os.remove(f'user/{ctx.author.id}.bin')
         await ctx.edit_origin(content = '``🌷품질 초기화가 완료되었습니다.``')
     except:
         await ctx.reply(content = f"``🌷{ctx.author.name}님의 데이터가 없습니다.``")  
