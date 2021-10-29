@@ -333,7 +333,7 @@ async def cat_c_del(ctx: ComponentContext):
         
 @Slash.slash(name="품질", description="품질 업그레이드를 진행할 수 있어요!")
 async def data_u(ctx: SlashContext):
-    await ctx.defer(hidden = True)
+    await ctx.defer(hidden = True, edit_origin = True)
     if os.path.isfile(f'{ctx.author.id}.bin') is True:
         with open(f'{ctx.author.id}.bin', 'rb') as f:
             data_ = pickle.load(f)
@@ -349,7 +349,7 @@ async def data_u(ctx: SlashContext):
         
 @Slash.component_callback()
 async def cat__c(ctx: ComponentContext):
-    await ctx.defer(hidden=True)
+    await ctx.defer(hidden=True, edit_origin = True)
     A = [0,1,2,3,4,5,6,7,8,9,10]
     B = [11,12,13,14,15,16,17,18,19,20]
     C = [21,22,23,24,25,26,27,28,29,30]
@@ -375,7 +375,7 @@ async def cat__c(ctx: ComponentContext):
         await ctx.reply(content = f"``🌷{ctx.author.name}님, 다른 사람의 품질에 대해 권한이 없습니다.``")
 
 @Slash.component_callback()
-async def cat_u_a(ctx: ComponentContext):
+async def cat_u_a(ctx: ComponentContext, edit_origin = True):
     await ctx.defer(hidden=False)
     try:
         with open(f'{ctx.author.id}.bin', 'rb') as f:
@@ -386,7 +386,7 @@ async def cat_u_a(ctx: ComponentContext):
 
 @Slash.component_callback()
 async def cat__u(ctx: ComponentContext):
-    await ctx.defer(hidden=True)
+    await ctx.defer(hidden=True, edit_origin = True)
     A = [0,1,2,3,4,5,6,7,8,9,10]
     B = [11,12,13,14,15,16,17,18,19,20]
     C = [21,22,23,24,25,26,27,28,29,30]
@@ -422,7 +422,7 @@ async def cat__u(ctx: ComponentContext):
 
 @Slash.component_callback()
 async def cat_u_del(ctx: ComponentContext):
-    await ctx.defer(hidden=True)
+    await ctx.defer(hidden=True, edit_origin = True)
     try:
         os.remove(f'{ctx.author.id}.bin')
         await ctx.edit_origin(content = '``🌷품질 초기화가 완료되었습니다.``')
