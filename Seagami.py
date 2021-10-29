@@ -330,4 +330,102 @@ async def cat_c_del(ctx: ComponentContext):
     except:
         await ctx.reply(content = "``🌷명령어 채널로 설정되어 있지 않아요!``")            
         
+@Slash.slash(name="품질", description="품질 업그레이드를 진행할 수 있어요!")
+async def data_u(ctx: SlashContext):
+    await ctx.defer(hidden = True)
+    if os.path.isfile(f'{ctx.author.id}.bin') is True:
+        with open(f'{ctx.author.id}.bin', 'rb') as f:
+            data_ = pickle.load(f)
+        components_new = [create_button(label = "업그레이드", style = 1, custom_id = 'cat__u', disabled = False),
+        create_button(label = "자랑하기", style = 3, custom_id = 'cat_u_a'),
+        create_button(label = "초기화", style = 4, custom_id = 'cat_u_del')]
+        action_row = create_actionrow(*components_new)
+        await ctx.reply(content = f"``🌷{ctx.author.name}님의 현재 품질은 {data_} 입니다.``", components = [action_row])
+    else:
+        components_new = [create_button(label = "생성", style = 1, custom_id = 'cat__c', disabled = False)]
+        action_row = create_actionrow(*components_new)
+        await ctx.reply(content = f"``🌷{ctx.author.name}님, 품질 업그레이드를 하시려면 아래의 버튼을 눌러주세요.``", components = [action_row])
+        
+@Slash.component_callback()
+async def cat__c(ctx: ComponentContext):
+    await ctx.defer(hidden=True)
+    A = [0,1,2,3,4,5,6,7,8,9,10]
+    B = [11,12,13,14,15,16,17,18,19,20]
+    C = [21,22,23,24,25,26,27,28,29,30]
+    D = [31,32,33,34,35,36,37,38,39,40]
+    E = [41,42,43,44,45,46,47,48,49,50]
+    F = [51,52,53,54,55,56,57,58,59,60]
+    G = [61,62,63,64,65,66,67,68,69,70]
+    H = [71,72,73,74,75,76,77,78,79,80]
+    I = [81,82,83,84,85,86,87,88,89,90]
+    J = [91,92,93,94,95,96,97,98,99,100]
+    samples = random.choices([A,B,C,D,E,F,G,H,I,J], weights=[25.19, 21.41, 17.63, 13.86, 10.07, 6.30, 2.52, 1.26, 1.00, 0.76])
+    choice_s = random.choice(samples)
+    choice_c = random.choice(choice_s)
+    try:
+        with open(f'{ctx.author.id}.bin', 'wb') as f:
+            pickle.dump(choice_c, f)
+        components_new = [create_button(label = "업그레이드", style = 1, custom_id = 'cat__u', disabled = False),
+        create_button(label = "자랑하기", style = 3, custom_id = 'cat_u_a'),
+        create_button(label = "초기화", style = 4, custom_id = 'cat_u_del')]
+        action_row = create_actionrow(*components_new)
+        await ctx.reply(content = f"``🌷{ctx.author.name}님의 현재 품질 : {choice_c} ``", components = [action_row])
+    except:
+        await ctx.reply(content = f"``🌷{ctx.author.name}님, 다른 사람의 품질에 대해 권한이 없습니다.``")
+
+@Slash.component_callback()
+async def cat_u_a(ctx: ComponentContext):
+    await ctx.defer(hidden=False)
+    try:
+        with open(f'{ctx.author.id}.bin', 'rb') as f:
+            data_ = pickle.load(f)
+        await ctx.reply(content = f"``🌷{ctx.author.name}님이 품질 {data_}을 달성하셨습니다!! 모두 축하해 주세요!!``")
+    except:
+        await ctx.reply(content = f"``🌷{ctx.author.name}님, 다른 사람의 품질에 대해 권한이 없습니다.``")
+
+@Slash.component_callback()
+async def cat__u(ctx: ComponentContext):
+    await ctx.defer(hidden=True)
+    A = [0,1,2,3,4,5,6,7,8,9,10]
+    B = [11,12,13,14,15,16,17,18,19,20]
+    C = [21,22,23,24,25,26,27,28,29,30]
+    D = [31,32,33,34,35,36,37,38,39,40]
+    E = [41,42,43,44,45,46,47,48,49,50]
+    F = [51,52,53,54,55,56,57,58,59,60]
+    G = [61,62,63,64,65,66,67,68,69,70]
+    H = [71,72,73,74,75,76,77,78,79,80]
+    I = [81,82,83,84,85,86,87,88,89,90]
+    J = [91,92,93,94,95,96,97,98,99,100]
+    samples = random.choices([A,B,C,D,E,F,G,H,I,J], weights=[25.19, 21.41, 17.63, 13.86, 10.07, 6.30, 2.52, 1.26, 1.00, 0.76])
+    choice_s = random.choice(samples)
+    choice_ = random.choice(choice_s)
+    try:
+        with open(f'{ctx.author.id}.bin', 'rb') as f:
+            data_ = pickle.load(f)
+        if data_ < choice_:
+            components_new = [create_button(label = "업그레이드", style = 1, custom_id = 'cat__u', disabled = False),
+            create_button(label = "자랑하기", style = 3, custom_id = 'cat_u_a'),
+            create_button(label = "초기화", style = 4, custom_id = 'cat_u_del')]
+            action_row = create_actionrow(*components_new)
+            await ctx.reply(content = f'``🌷업그레이드 성공! 품질 {data_} -> {choice_}``', components = [action_row])
+            with open(f'{ctx.author.id}.bin', 'wb') as f:
+                pickle.dump(choice_, f)
+        else:
+            components_new = [create_button(label = "업그레이드", style = 1, custom_id = 'cat__u', disabled = False),
+            create_button(label = "자랑하기", style = 3, custom_id = 'cat_u_a'),
+            create_button(label = "초기화", style = 4, custom_id = 'cat_u_del')]
+            action_row = create_actionrow(*components_new)
+            await ctx.reply(content = f'``🌷업그레이드 실패.. 현재 품질 -> {data_}``', components = [action_row])
+    except:
+        await ctx.reply(content = f"``🌷{ctx.author.name}님, 다른 사람의 품질에 대해 권한이 없습니다.``")
+
+@Slash.component_callback()
+async def cat_u_del(ctx: ComponentContext):
+    await ctx.defer(hidden=True)
+    try:
+        os.remove(f'{ctx.author.id}.bin')
+        await ctx.reply(content = '``🌷품질 초기화가 완료되었습니다.``')
+    except:
+        await ctx.reply(content = f"``🌷{ctx.author.name}님, 다른 사람의 품질에 대해 권한이 없습니다.``")   
+  
 Seagami.run(Token)
