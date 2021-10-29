@@ -337,16 +337,16 @@ async def data_u(ctx: SlashContext):
     with open('data_channel_c.bin', 'rb') as f:
         channel_c = pickle.load(f)
     if ctx.channel.id in channel_c:
-        if os.path.isfile(f'{ctx.author.id}.bin') is True:
-            with open(f'{ctx.author.id}.bin', 'rb') as f:
+        if os.path.isfile(f'user/{ctx.author.id}.bin') is True:
+            with open(f'user/{ctx.author.id}.bin', 'rb') as f:
                 data_ = pickle.load(f)
             components_new = [create_button(label = "업그레이드", style = 1, custom_id = 'cat__u', disabled = False),
             create_button(label = "자랑하기", style = 3, custom_id = 'cat_u_a'),
             create_button(label = "초기화", style = 4, custom_id = 'cat_u_del')]
             action_row = create_actionrow(*components_new)
-            await ctx.reply(content = f"``🌷{ctx.author.name}님의 현재 품질은 {data_} 입니다.``", components = [action_row])
+            await ctx.reply(content = f"``🌷{ctx.author.name}님의 현재 품질은 {data_['num']} 입니다.``", components = [action_row])
         else:
-            components_new = [create_button(label = "생성", style = 1, custom_id = 'cat__c', disabled = False)]
+            components_new = [create_button(label = "시작하기", style = 1, custom_id = 'cat__c', disabled = False)]
             action_row = create_actionrow(*components_new)
             await ctx.reply(content = f"``🌷{ctx.author.name}님, 품질 업그레이드를 하시려면 아래의 버튼을 눌러주세요.``", components = [action_row])
     else:
@@ -368,9 +368,10 @@ async def cat__c(ctx: ComponentContext):
     samples = random.choices([A,B,C,D,E,F,G,H,I,J], weights=[25.19, 21.41, 17.63, 13.86, 10.07, 6.30, 2.52, 1.26, 1.00, 0.76])
     choice_s = random.choice(samples)
     choice_c = random.choice(choice_s)
+    cc_ = {'f_count' : 0, 'count' : 0, 'num' : choice_c}
     try:
-        with open(f'{ctx.author.id}.bin', 'wb') as f:
-            pickle.dump(choice_c, f)
+        with open(f'user/{ctx.author.id}.bin', 'wb') as f:
+            pickle.dump(cc_, f)
         components_new = [create_button(label = "업그레이드", style = 1, custom_id = 'cat__u', disabled = False),
         create_button(label = "자랑하기", style = 3, custom_id = 'cat_u_a'),
         create_button(label = "초기화", style = 4, custom_id = 'cat_u_del')]
@@ -383,9 +384,9 @@ async def cat__c(ctx: ComponentContext):
 async def cat_u_a(ctx: ComponentContext, edit_origin = True):
     await ctx.defer(hidden=False)
     try:
-        with open(f'{ctx.author.id}.bin', 'rb') as f:
+        with open(f'user/{ctx.author.id}.bin', 'rb') as f:
             data_ = pickle.load(f)
-        await ctx.reply(content = f"``🌷{ctx.author.name}님이 품질 {data_}을 달성하셨습니다!! 모두 축하해 주세요!!``")
+        await ctx.reply(content = f"``🌷{ctx.author.name}님이 품질 {data_['num']}을 {data_['count']}번 시도하여 달성하셨습니다!! 모두 축하해 주세요!!``")
     except:
         await ctx.reply(content = f"``🌷{ctx.author.name}님의 데이터가 없습니다.``")
 
@@ -406,22 +407,30 @@ async def cat__u(ctx: ComponentContext):
     choice_s = random.choice(samples)
     choice_ = random.choice(choice_s)
     try:
-        with open(f'{ctx.author.id}.bin', 'rb') as f:
+        with open(f'user/{ctx.author.id}.bin', 'rb') as f:
             data_ = pickle.load(f)
-        if data_ < choice_:
+        if data_['num'] < choice_:
+            data_['count'] = data_['count'] + 1
             components_new = [create_button(label = "업그레이드", style = 1, custom_id = 'cat__u', disabled = False),
             create_button(label = "자랑하기", style = 3, custom_id = 'cat_u_a'),
             create_button(label = "초기화", style = 4, custom_id = 'cat_u_del')]
             action_row = create_actionrow(*components_new)
-            await ctx.edit_origin(content = f'``🌷업그레이드 성공! 품질 {data_} -> {choice_}``', components = [action_row])
-            with open(f'{ctx.author.id}.bin', 'wb') as f:
-                pickle.dump(choice_, f)
+            await ctx.edit_origin(content = f'``🌷업그레이드 성공! 품질 {data_["num"]} -> {choice_}``', components = [action_row])
+            data_a = {'f_count' : 0, 'count' : data_['count'], 'num' : choice_}
+            with open(f'user/{ctx.author.id}.bin', 'wb') as f: 
+                pickle.dump(data_a, f)
         else:
+            with open(f'user/{ctx.author.id}.bin', 'rb') as f:
+                data_a_f = pickle.load(f)
+            data_a_f['f_count'] = data_a_f['f_count'] + 1
+            data_a_f['count'] = data_a_f['count'] + 1
             components_new = [create_button(label = "업그레이드", style = 1, custom_id = 'cat__u', disabled = False),
             create_button(label = "자랑하기", style = 3, custom_id = 'cat_u_a'),
             create_button(label = "초기화", style = 4, custom_id = 'cat_u_del')]
             action_row = create_actionrow(*components_new)
-            await ctx.edit_origin(content = f'``🌷업그레이드 실패.. 현재 품질 -> {data_}``', components = [action_row])
+            await ctx.edit_origin(content = f'``🌷업그레이드 실패({data_a_f["f_count"]}회).. 현재 품질 -> {data_a_f["num"]}``', components = [action_row])
+            with open(f'user/{ctx.author.id}.bin', 'wb') as f: 
+                pickle.dump(data_a_f, f)
     except:
         await ctx.reply(content = f"``🌷{ctx.author.name}님의 데이터가 없습니다.``")
 
