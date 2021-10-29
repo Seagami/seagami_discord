@@ -370,7 +370,7 @@ async def cat__c(ctx: ComponentContext):
         create_button(label = "자랑하기", style = 3, custom_id = 'cat_u_a'),
         create_button(label = "초기화", style = 4, custom_id = 'cat_u_del')]
         action_row = create_actionrow(*components_new)
-        await ctx.reply(content = f"``🌷{ctx.author.name}님의 현재 품질 : {choice_c} ``", components = [action_row])
+        await ctx.edit_origin(content = f"``🌷{ctx.author.name}님의 현재 품질 : {choice_c} ``", components = [action_row])
     except:
         await ctx.reply(content = f"``🌷{ctx.author.name}님, 다른 사람의 품질에 대해 권한이 없습니다.``")
 
@@ -408,7 +408,7 @@ async def cat__u(ctx: ComponentContext):
             create_button(label = "자랑하기", style = 3, custom_id = 'cat_u_a'),
             create_button(label = "초기화", style = 4, custom_id = 'cat_u_del')]
             action_row = create_actionrow(*components_new)
-            await ctx.reply(content = f'``🌷업그레이드 성공! 품질 {data_} -> {choice_}``', components = [action_row])
+            await ctx.edit_origin(content = f'``🌷업그레이드 성공! 품질 {data_} -> {choice_}``', components = [action_row])
             with open(f'{ctx.author.id}.bin', 'wb') as f:
                 pickle.dump(choice_, f)
         else:
@@ -416,7 +416,7 @@ async def cat__u(ctx: ComponentContext):
             create_button(label = "자랑하기", style = 3, custom_id = 'cat_u_a'),
             create_button(label = "초기화", style = 4, custom_id = 'cat_u_del')]
             action_row = create_actionrow(*components_new)
-            await ctx.reply(content = f'``🌷업그레이드 실패.. 현재 품질 -> {data_}``', components = [action_row])
+            await ctx.edit_origin(content = f'``🌷업그레이드 실패.. 현재 품질 -> {data_}``', components = [action_row])
     except:
         await ctx.reply(content = f"``🌷{ctx.author.name}님, 다른 사람의 품질에 대해 권한이 없습니다.``")
 
@@ -425,8 +425,8 @@ async def cat_u_del(ctx: ComponentContext):
     await ctx.defer(hidden=True)
     try:
         os.remove(f'{ctx.author.id}.bin')
-        await ctx.reply(content = '``🌷품질 초기화가 완료되었습니다.``')
+        await ctx.edit_origin(content = '``🌷품질 초기화가 완료되었습니다.``')
     except:
-        await ctx.reply(content = f"``🌷{ctx.author.name}님, 다른 사람의 품질에 대해 권한이 없습니다.``")   
+        await ctx.reply(content = f"``🌷{ctx.author.name}님, 다른 사람의 품질에 대해 권한이 없습니다.``")  
   
 Seagami.run(Token)
