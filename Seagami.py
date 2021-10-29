@@ -372,7 +372,7 @@ async def cat__c(ctx: ComponentContext):
         action_row = create_actionrow(*components_new)
         await ctx.edit_origin(content = f"``🌷{ctx.author.name}님의 현재 품질 : {choice_c} ``", components = [action_row])
     except:
-        await ctx.reply(content = f"``🌷{ctx.author.name}님, 다른 사람의 품질에 대해 권한이 없습니다.``")
+        await ctx.reply(content = f"``🌷{ctx.author.name}님의 데이터가 없습니다.``")
 
 @Slash.component_callback()
 async def cat_u_a(ctx: ComponentContext, edit_origin = True):
@@ -382,7 +382,7 @@ async def cat_u_a(ctx: ComponentContext, edit_origin = True):
             data_ = pickle.load(f)
         await ctx.reply(content = f"``🌷{ctx.author.name}님이 품질 {data_}을 달성하셨습니다!! 모두 축하해 주세요!!``")
     except:
-        await ctx.reply(content = f"``🌷{ctx.author.name}님, 다른 사람의 품질에 대해 권한이 없습니다.``")
+        await ctx.reply(content = f"``🌷{ctx.author.name}님의 데이터가 없습니다.``")
 
 @Slash.component_callback()
 async def cat__u(ctx: ComponentContext):
@@ -418,7 +418,7 @@ async def cat__u(ctx: ComponentContext):
             action_row = create_actionrow(*components_new)
             await ctx.edit_origin(content = f'``🌷업그레이드 실패.. 현재 품질 -> {data_}``', components = [action_row])
     except:
-        await ctx.reply(content = f"``🌷{ctx.author.name}님, 다른 사람의 품질에 대해 권한이 없습니다.``")
+        await ctx.reply(content = f"``🌷{ctx.author.name}님의 데이터가 없습니다.``")
 
 @Slash.component_callback()
 async def cat_u_del(ctx: ComponentContext):
@@ -427,6 +427,6 @@ async def cat_u_del(ctx: ComponentContext):
         os.remove(f'{ctx.author.id}.bin')
         await ctx.edit_origin(content = '``🌷품질 초기화가 완료되었습니다.``')
     except:
-        await ctx.reply(content = f"``🌷{ctx.author.name}님, 다른 사람의 품질에 대해 권한이 없습니다.``")  
+        await ctx.reply(content = f"``🌷{ctx.author.name}님의 데이터가 없습니다.``")  
   
 Seagami.run(Token)
