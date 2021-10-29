@@ -2,6 +2,7 @@ import discord
 import asyncio
 import pickle
 import random
+import os
 import Seagami_
 import Seagami_notice
 import Seagami_character
