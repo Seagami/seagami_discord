@@ -368,10 +368,10 @@ async def cat__c(ctx: ComponentContext):
     samples = random.choices([A,B,C,D,E,F,G,H,I,J], weights=[25.19, 21.41, 17.63, 13.86, 10.07, 6.30, 2.52, 1.26, 1.00, 0.76])
     choice_s = random.choice(samples)
     choice_c = random.choice(choice_s)
-    cc_ = {'f_count' : 0, 'count' : 0, 'num' : choice_c}
+    data_n = {'f_count' : 0, 'count' : 0, 'num' : choice_c}
     try:
         with open(f'user/{ctx.author.id}.bin', 'wb') as f:
-            pickle.dump(cc_, f)
+            pickle.dump(data_n, f)
         components_new = [create_button(label = "업그레이드", style = 1, custom_id = 'cat__u', disabled = False),
         create_button(label = "자랑하기", style = 3, custom_id = 'cat_u_a'),
         create_button(label = "초기화", style = 4, custom_id = 'cat_u_del')]
@@ -392,6 +392,15 @@ async def cat_u_a(ctx: ComponentContext, edit_origin = True):
 
 @Slash.component_callback()
 async def cat__u(ctx: ComponentContext):
+    await ctx.defer(edit_origin = True)
+    components_new = [create_button(label = "1회", style = 1, custom_id = 'cat__1', disabled = False),
+    create_button(label = "100회", style = 1, custom_id = 'cat__100'),
+    create_button(label = "1000회", style = 1, custom_id = 'cat__1000')]
+    action_row = create_actionrow(*components_new)
+    await ctx.edit_origin(content = f"``🌷{ctx.author.name}님, 시행 횟수를 선택 해 주세요.``", components = [action_row])        
+        
+@Slash.component_callback()
+async def cat__1(ctx: ComponentContext):
     await ctx.defer(edit_origin = True)
     A = [0,1,2,3,4,5,6,7,8,9,10]
     B = [11,12,13,14,15,16,17,18,19,20]
@@ -432,7 +441,101 @@ async def cat__u(ctx: ComponentContext):
             with open(f'user/{ctx.author.id}.bin', 'wb') as f: 
                 pickle.dump(data_a_f, f)
     except:
-        await ctx.reply(content = f"``🌷{ctx.author.name}님의 데이터가 없습니다.``")
+        pass
+
+@Slash.component_callback()
+async def cat__100(ctx: ComponentContext):
+    await ctx.defer(edit_origin = True)
+    A = [0,1,2,3,4,5,6,7,8,9,10]
+    B = [11,12,13,14,15,16,17,18,19,20]
+    C = [21,22,23,24,25,26,27,28,29,30]
+    D = [31,32,33,34,35,36,37,38,39,40]
+    E = [41,42,43,44,45,46,47,48,49,50]
+    F = [51,52,53,54,55,56,57,58,59,60]
+    G = [61,62,63,64,65,66,67,68,69,70]
+    H = [71,72,73,74,75,76,77,78,79,80]
+    I = [81,82,83,84,85,86,87,88,89,90]
+    J = [91,92,93,94,95,96,97,98,99,100]
+    with open(f'user/{ctx.author.id}.bin', 'rb') as f:
+        data_ = pickle.load(f)
+    try:
+        s = 0
+        while s < 100:
+            s = s + 1
+            samples = random.choices([A,B,C,D,E,F,G,H,I,J], weights=[25.19, 21.41, 17.63, 13.86, 10.07, 6.30, 2.52, 1.26, 1.00, 0.76])
+            choice_s = random.choice(samples)
+            choice_ = random.choice(choice_s)
+            if data_['num'] < choice_:
+                print('시행 횟수', s)
+                print('업그레이드 품질', choice_)
+                print('기존 품질', data_['num'])
+                components_new = [create_button(label = "업그레이드", style = 1, custom_id = 'cat__u', disabled = False),
+                create_button(label = "자랑하기", style = 3, custom_id = 'cat_u_a'),
+                create_button(label = "초기화", style = 4, custom_id = 'cat_u_del')]
+                action_row = create_actionrow(*components_new)
+                await ctx.edit_origin(content = f'``🌷업그레이드 성공!({s}회) 품질 {data_["num"]} -> {choice_}``', components = [action_row])
+                data_a = {'f_count' : 0, 'count' : data_["count"] + s, 'num' : choice_}
+                with open(f'user/{ctx.author.id}.bin', 'wb') as f: 
+                    pickle.dump(data_a, f)
+                break
+        if s == 100:
+            components_new = [create_button(label = "업그레이드", style = 1, custom_id = 'cat__u', disabled = False),
+            create_button(label = "자랑하기", style = 3, custom_id = 'cat_u_a'),
+            create_button(label = "초기화", style = 4, custom_id = 'cat_u_del')]
+            action_row = create_actionrow(*components_new)
+            await ctx.edit_origin(content = f'``🌷업그레이드 실패({data_["f_count"] + s}회).. 현재 품질 -> {data_["num"]}``', components = [action_row])
+            data_f = {'f_count' : data_['f_count'] + s, 'count' : data_['count'] + s, 'num': data_["num"]}
+            with open(f'user/{ctx.author.id}.bin', 'wb') as f: 
+                pickle.dump(data_f, f)
+    except:
+        pass
+
+@Slash.component_callback()
+async def cat__1000(ctx: ComponentContext):
+    await ctx.defer(edit_origin = True)
+    A = [0,1,2,3,4,5,6,7,8,9,10]
+    B = [11,12,13,14,15,16,17,18,19,20]
+    C = [21,22,23,24,25,26,27,28,29,30]
+    D = [31,32,33,34,35,36,37,38,39,40]
+    E = [41,42,43,44,45,46,47,48,49,50]
+    F = [51,52,53,54,55,56,57,58,59,60]
+    G = [61,62,63,64,65,66,67,68,69,70]
+    H = [71,72,73,74,75,76,77,78,79,80]
+    I = [81,82,83,84,85,86,87,88,89,90]
+    J = [91,92,93,94,95,96,97,98,99,100]
+    with open(f'user/{ctx.author.id}.bin', 'rb') as f:
+        data_ = pickle.load(f)
+    try:
+        s = 0
+        while s < 1000:
+            s = s + 1
+            samples = random.choices([A,B,C,D,E,F,G,H,I,J], weights=[25.19, 21.41, 17.63, 13.86, 10.07, 6.30, 2.52, 1.26, 1.00, 0.76])
+            choice_s = random.choice(samples)
+            choice_ = random.choice(choice_s)
+            if data_['num'] < choice_:
+                print('시행 횟수', s)
+                print('업그레이드 품질', choice_)
+                print('기존 품질', data_['num'])
+                components_new = [create_button(label = "업그레이드", style = 1, custom_id = 'cat__u', disabled = False),
+                create_button(label = "자랑하기", style = 3, custom_id = 'cat_u_a'),
+                create_button(label = "초기화", style = 4, custom_id = 'cat_u_del')]
+                action_row = create_actionrow(*components_new)
+                await ctx.edit_origin(content = f'``🌷업그레이드 성공!({s}회) 품질 {data_["num"]} -> {choice_}``', components = [action_row])
+                data_a = {'f_count' : 0, 'count' : data_["count"] + s, 'num' : choice_}
+                with open(f'user/{ctx.author.id}.bin', 'wb') as f: 
+                    pickle.dump(data_a, f)
+                break
+        if s == 1000:
+            components_new = [create_button(label = "업그레이드", style = 1, custom_id = 'cat__u', disabled = False),
+            create_button(label = "자랑하기", style = 3, custom_id = 'cat_u_a'),
+            create_button(label = "초기화", style = 4, custom_id = 'cat_u_del')]
+            action_row = create_actionrow(*components_new)
+            await ctx.edit_origin(content = f'``🌷업그레이드 실패({data_["f_count"] + s}회).. 현재 품질 -> {data_["num"]}``', components = [action_row])
+            data_f = {'f_count' : data_['f_count'] + s, 'count' : data_['count'] + s, 'num': data_["num"]}
+            with open(f'user/{ctx.author.id}.bin', 'wb') as f: 
+                pickle.dump(data_f, f)
+    except:
+        pass
 
 @Slash.component_callback()
 async def cat_u_del(ctx: ComponentContext):
