@@ -542,7 +542,9 @@ async def cat_u_del(ctx: ComponentContext):
     await ctx.defer(edit_origin = True)
     try:
         os.remove(f'user/{ctx.author.id}.bin')
-        await ctx.edit_origin(content = '``🌷품질 초기화가 완료되었습니다.``')
+        components_new = [create_button(label = "다시 시작하기", style = 1, custom_id = 'cat__c', disabled = False)]
+        action_row = create_actionrow(*components_new)
+        await ctx.edit_origin(content = '``🌷{ctx.author.name}님, 품질 초기화가 완료되었습니다.``', components = [action_row])
     except:
         await ctx.reply(content = f"``🌷{ctx.author.name}님의 데이터가 없습니다.``")  
   
