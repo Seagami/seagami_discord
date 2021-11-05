@@ -234,23 +234,23 @@ async def content_(ctx: SlashContext, 군단장):
     if ctx.channel.id in channel_c:
         if 군단장 == '발탄 노말':
             embed_1 = discord.Embed(color = 0x2F3136)
-            embed_1.add_field(name = f"``🌷발탄 노말 1관문``", value = f"``클리어 골드 : 800골드`` \n ``기본 보상 : 마수의 뼈 1개, 마수의 힘줄 2개`` \n ``더보기 보상 : 마수의 뼈 1개, 마수의 힘줄 2개``", inline = False)
-            embed_1.add_field(name = f"``🌷발탄 노말 2관문``", value = f"``클리어 골드 : 2500골드`` \n ``기본 보상 : 마수의 뼈 2개, 마수의 힘줄 3개`` \n ``더보기 보상 : 마수의 뼈 1개, 마수의 힘줄 3개``", inline = False)
+            embed_1.add_field(name = f"``🌷발탄 노말 1관문``", value = f"``클리어 골드 : 800골드`` \n ``기본 보상 : 마수의 뼈 1개, 마수의 힘줄 3개`` \n ``더보기 보상 : 마수의 뼈 1개, 마수의 힘줄 3개``", inline = False)
+            embed_1.add_field(name = f"``🌷발탄 노말 2관문``", value = f"``클리어 골드 : 2500골드`` \n ``기본 보상 : 마수의 뼈 1개, 마수의 힘줄 3개`` \n ``더보기 보상 : 마수의 뼈 2개, 마수의 힘줄 3개``", inline = False)
             await ctx.reply(embed = embed_1)
         elif 군단장 == '발탄 하드':
             embed_2 = discord.Embed(color = 0x2F3136)
-            embed_2.add_field(name = f"``🌷발탄 하드 1관문``", value = f"``클리어 골드 : 1000골드`` \n ``기본 보상 : 마수의 뼈 2개`` \n ``더보기 보상 : 마수의 뼈 2개``", inline = False)
+            embed_2.add_field(name = f"``🌷발탄 하드 1관문``", value = f"``클리어 골드 : 1000골드`` \n ``기본 보상 : 마수의 뼈 3개`` \n ``더보기 보상 : 마수의 뼈 3개``", inline = False)
             embed_2.add_field(name = f"``🌷발탄 하드 2관문``", value = f"``클리어 골드 : 3500골드`` \n ``기본 보상 : 마수의 뼈 3개`` \n ``더보기 보상 : 마수의 뼈 3개``", inline = False)
             await ctx.reply(embed = embed_2)
         elif 군단장 == '비아키스 노말' or 군단장 == '비아 노말':
             embed_3 = discord.Embed(color = 0x2F3136)
-            embed_3.add_field(name = f"``💕비아키스 노말 1관문``", value = f"``클리어 골드 : 500골드`` \n ``기본 보상 : 욕망의 송곳니 1개`` \n ``더보기 보상 : 욕망의 송곳니 1개``", inline = False)
-            embed_3.add_field(name = f"``💕비아키스 노말 2관문``", value = f"``클리어 골드 : 600골드`` \n ``기본 보상 : 욕망의 날개 1개, 욕망의 송곳니 1개`` \n ``더보기 보상 : 욕망의 날개 1개, 욕망의 송곳니 1개``", inline = False)
-            embed_3.add_field(name = f"``💕비아키스 노말 3관문``", value = f"``클리어 골드 : 2200골드`` \n ``기본 보상 : 욕망의 날개 2개, 욕망의 송곳니 3개`` \n ``더보기 보상 : 욕망의 날개 1개, 욕망의 송곳니 3개``", inline = False)
+            embed_3.add_field(name = f"``💕비아키스 노말 1관문``", value = f"``클리어 골드 : 500골드`` \n ``기본 보상 : 욕말의 날개 1개, 욕망의 송곳니 2개`` \n ``더보기 보상 : 욕망의 날개 1개, 욕망의 송곳니 2개``", inline = False)
+            embed_3.add_field(name = f"``💕비아키스 노말 2관문``", value = f"``클리어 골드 : 600골드`` \n ``기본 보상 : 욕망의 날개 1개, 욕망의 송곳니 2개`` \n ``더보기 보상 : 욕망의 날개 1개, 욕망의 송곳니 2개``", inline = False)
+            embed_3.add_field(name = f"``💕비아키스 노말 3관문``", value = f"``클리어 골드 : 2200골드`` \n ``기본 보상 : 욕망의 날개 1개, 욕망의 송곳니 2개`` \n ``더보기 보상 : 욕망의 날개 1개, 욕망의 송곳니 2개``", inline = False)
             await ctx.reply(embed = embed_3)
         elif 군단장 == '비아키스 하드' or 군단장 == '비아 하드':
             embed_4 = discord.Embed(color = 0x2F3136)
-            embed_4.add_field(name = f"``💕비아키스 하드 1관문``", value = f"``클리어 골드 : 500골드`` \n ``기본 보상 : 욕망의 날개 1개`` \n ``더보기 보상 : 욕망의 날개 1개``", inline = False)
+            embed_4.add_field(name = f"``💕비아키스 하드 1관문``", value = f"``클리어 골드 : 500골드`` \n ``기본 보상 : 욕망의 날개 2개`` \n ``더보기 보상 : 욕망의 날개 2개``", inline = False)
             embed_4.add_field(name = f"``💕비아키스 하드 2관문``", value = f"``클리어 골드 : 1000골드`` \n ``기본 보상 : 욕망의 날개 2개`` \n ``더보기 보상 : 욕망의 날개 2개``", inline = False)
             embed_4.add_field(name = f"``💕비아키스 하드 3관문``", value = f"``클리어 골드 : 3000골드`` \n ``기본 보상 : 욕망의 날개 2개`` \n ``더보기 보상 : 욕망의 날개 2개``", inline = False)
             await ctx.reply(embed = embed_4)
