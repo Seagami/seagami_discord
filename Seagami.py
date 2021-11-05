@@ -53,13 +53,13 @@ async def random_select(ctx: SlashContext):
     await ctx.defer(hidden = False)
     number_select = random.randrange(1,8)
     if number_select == 7:
-        Seagami_random = await ctx.reply('``🌷주사위를 던져 숫자 7이(가) 나왔어요!!!``')
+        Seagami_random = await ctx.reply('``🌷주사위를 던져 숫자 7이(가) 나왔습니다.``')
         await asyncio.sleep(2)
         await Seagami_random.edit(content = '``🌷헤헷...``')
     else:
-        await ctx.reply('``🌷주사위를 던져 숫자 {}이(가) 나왔어요!!!``'.format(number_select))        
+        await ctx.reply('``🌷주사위를 던져 숫자 {}이(가) 나왔습니다.``'.format(number_select))        
 
-@Slash.slash(name="검색", description="새가미가 캐릭터 정보를 검색 해드려요!")
+@Slash.slash(name="검색", description="새가미가 캐릭터 정보를 검색 해드립니다.")
 async def search_(ctx: SlashContext, 캐릭터명):
     await ctx.defer(hidden = False)
     with open('data_channel_c.bin', 'rb') as f:
@@ -72,19 +72,19 @@ async def search_(ctx: SlashContext, 캐릭터명):
             embed.add_field(name = "```📕캐릭터 레벨```", value = f"``Lv. {Seagami_.Level_['Level'][8:]}``", inline = True)
             embed.add_field(name = "```📕원정대 레벨```", value = f"``Lv. {Seagami_.expedition_Level['expedition'][9:]}``", inline = True)
             embed.add_field(name = "```📕아이템 레벨```", value = f"``Lv. {Seagami_.item_Level['item_Level'][12:]}``", inline = True)
-            embed.add_field(name = "> ```🔯특성```", value = "> ``🔯펫 효과가 적용 된 특성이에요.``", inline = False)
+            embed.add_field(name = "> ```🔯특성```", value = "> ``🔯펫 효과가 적용 된 특성입니다.``", inline = False)
             embed.add_field(name = "```🔯치명```", value = f"``{Seagami_.ability_battle['ability_battle1']}``", inline = True)
             embed.add_field(name = "```🔯특화```", value = f"``{Seagami_.ability_battle['ability_battle3']}``", inline = True)
             embed.add_field(name = "```🔯제압```", value = f"``{Seagami_.ability_battle['ability_battle5']}``", inline = True)
             embed.add_field(name = "```🔯신속```", value = f"``{Seagami_.ability_battle['ability_battle7']}``", inline = True)
             embed.add_field(name = "```🔯인내```", value = f"``{Seagami_.ability_battle['ability_battle9']}``", inline = True)
             embed.add_field(name = "```🔯숙련```", value = f"``{Seagami_.ability_battle['ability_battle11']}``", inline = True)
-            embed.add_field(name = "> ```👑각인```", value = "> ``👑현재 사용중인 각인이에요.``", inline = False)
+            embed.add_field(name = "> ```👑각인```", value = "> ``👑현재 사용중인 각인입니다.``", inline = False)
             for count in range(10):
                 try:
                     embed.add_field(name = "```👑각인```", value = f"``{Seagami_.ability_engrave[f'ability_engrave{count}']}``", inline = True)
                 except Exception:
-                    continue
+                    break
             components_ = [create_button(label = "바로가기", style = 5, url = f'https://lostark.game.onstove.com/Profile/Character/{캐릭터명}')]
             action_row = create_actionrow(*components_)
             await ctx.reply(embed = embed, components = [action_row])
@@ -92,38 +92,38 @@ async def search_(ctx: SlashContext, 캐릭터명):
                 try:
                     del Seagami_.ability_engrave[f'ability_engrave{count_1}']
                 except Exception:
-                    continue
+                    break
             for count_2 in range(12):
                 try:
                     del Seagami_.ability_battle[f'ability_battle{count_2}']
                 except Exception:
-                    continue
+                    break
             del Seagami_.class_info['class']
             del Seagami_.Level_['Level']
             del Seagami_.expedition_Level['expedition']
             del Seagami_.item_Level['item_Level']
             del Seagami_.name_['name']
         else:
-            await ctx.reply('``🌷현재 로스트아크가 점검중 인 것 같아요..``')
+            await ctx.reply('``🌷현재 로스트아크 혹은 새가미가 점검 중 입니다.``')
             for count_1 in range(8):
                 try:
                     del Seagami_.ability_engrave[f'ability_engrave{count_1}']
                 except Exception:
-                    continue
+                    break
             for count_2 in range(12):
                 try:
                     del Seagami_.ability_battle[f'ability_battle{count_2}']
                 except Exception:
-                    continue
+                    break
             del Seagami_.class_info['class']
             del Seagami_.Level_['Level']
             del Seagami_.expedition_Level['expedition']
             del Seagami_.item_Level['item_Level']
             del Seagami_.name_['name']
     else:
-        await ctx.reply(content = '``🌷해당 명령어는 이 채널에서 작동하지 않거나, 명령어 채널을 설정해 주셔야 해요.``')
+        await ctx.reply(content = '``🌷해당 명령어는 이 채널에서 작동하지 않거나, 명령어 채널을 설정해 주셔야 합니다.``')
         
-@Slash.slash(name="수집품", description="새가미가 캐릭터의 수집품 정보를 검색 해드려요!")
+@Slash.slash(name="수집품", description="새가미가 캐릭터의 수집품 정보를 검색 해드립니다.")
 async def search_c(ctx: SlashContext, 캐릭터명):
     await ctx.defer(hidden = False)
     with open('data_channel_c.bin', 'rb') as f:
@@ -132,7 +132,7 @@ async def search_c(ctx: SlashContext, 캐릭터명):
         await Seagami_collection.search_c_info.info_c(ctx, 캐릭터명)
         if Seagami_.code['code'] == '200':
             embed = discord.Embed(color = 0x2F3136)
-            embed.add_field(name = f"> ```🌷{캐릭터명}```", value = f"> ``🌷해당 캐릭터의 수집품 검색 결과에요!``", inline = False)
+            embed.add_field(name = f"> ```🌷{캐릭터명}```", value = f"> ``🌷해당 캐릭터의 수집품 검색 결과입니다.``", inline = False)
             embed.add_field(name = "```🌷섬의 마음```", value = f"``{Seagami_.heart_counts['heart_'][9:]} / 94개``", inline = True)
             embed.add_field(name = "```🌷오르페우스의 별```", value = f"``{Seagami_.star_counts['count'][12:]} / 7개``", inline = True)
             embed.add_field(name = "```🌷거인의 심장```", value = f"``{Seagami_.heart_1_counts['count'][10:]} / 15개``", inline = True)
@@ -157,7 +157,7 @@ async def search_c(ctx: SlashContext, 캐릭터명):
             except:
                 pass
         else:
-            await ctx.reply('``🌷현재 로스트아크가 점검중 인 것 같아요..``')
+            await ctx.reply('``🌷현재 로스트아크 혹은 새가미가 점검 중 입니다.``')
             try:
                 del Seagami_.heart_counts['heart_']
                 del Seagami_.star_counts['count']
@@ -170,9 +170,9 @@ async def search_c(ctx: SlashContext, 캐릭터명):
             except:
                 pass
     else:
-        await ctx.reply(content = '``🌷해당 명령어는 이 채널에서 작동하지 않거나, 명령어 채널을 설정해 주셔야 해요.``')
+        await ctx.reply(content = '``🌷해당 명령어는 이 채널에서 작동하지 않거나, 명령어 채널을 설정해 주셔야 합니다.``')
 
-@Slash.slash(name="도움말", description="새가미의 도움말을 볼 수 있어요!")
+@Slash.slash(name="도움말", description="새가미의 도움말과 로스트아크 공지사항 알림을 설정할 수 있습니다.")
 async def help_(ctx: SlashContext):
     await ctx.defer(hidden=False)
     number = []
@@ -183,8 +183,7 @@ async def help_(ctx: SlashContext):
     embed.add_field(name = f"> ``🌷새가미 봇 개발자``", value = f"> ``🌷유나#2863``", inline = True)
     embed.add_field(name = "> ``🌷함께 하는 서버``", value = f"> ``🌷{server}개``", inline = True)
     embed.add_field(name = "> ``🌷사용 가능 명령어``", value = "> ``🌷 / 를 입력하세요.``", inline = True)
-    embed.add_field(name = "``🌷새가미 봇은 지속적으로 천천히 업데이트 될 예정이에요.``", value = "``🌷버그나 문의 사항은 봇 개발자에게 연락주세요.``", inline = False)
-    embed.add_field(name = "``🌷로스트아크 공지사항 알림 설정``", value = "``🌷원하는 채널에서 /도움말 사용 후 아래의 버튼을 눌러서 설정할 수 있어요.``", inline = False)
+    embed.add_field(name = "``🌷로스트아크 공지사항 알림 설정``", value = "``🌷원하는 채널에서 /도움말 사용 후 아래의 버튼을 눌러서 설정할 수 있습니다.``", inline = False)
     components_new = [create_button(label = "알림 채널설정", style = 1, custom_id = 'cat_', disabled = False), create_button(label = "알림 채널변경", style = 4, custom_id = 'cat_del')]
     action_row = create_actionrow(*components_new)
     await ctx.reply(embed = embed, components = [action_row])
@@ -203,15 +202,15 @@ async def cat_(ctx: ComponentContext):
             if ctx.channel.id not in text_channels:
                 with open('data_channel.bin', 'a') as f:
                     pickle.dump(ctx.channel.id, f)
-                await ctx.reply(content = "``🌷알림 채널설정이 완료되었어요!``")
+                await ctx.reply(content = "``🌷알림 채널설정이 완료되었습니다.``")
             else:
-                await ctx.reply(content = '``🌷이미 알림 채널로 설정되어있어요!``')
+                await ctx.reply(content = '``🌷이미 알림 채널로 설정되어있습니다.``')
         except:
             with open('data_channel.bin', 'wb') as f:
                 pickle.dump(Seagami_.text_channel, f)
-            await ctx.reply(content = "``🌷알림 채널설정이 완료되었어요!``")
+            await ctx.reply(content = "``🌷알림 채널설정이 완료되었습니다.``")
     else:
-        await ctx.reply(content = '``🌷이미 알림 채널로 설정되어있어요!``')
+        await ctx.reply(content = '``🌷이미 알림 채널로 설정되어있습니다.``')
 
 @Slash.component_callback()
 async def cat_del(ctx: ComponentContext):
@@ -223,11 +222,11 @@ async def cat_del(ctx: ComponentContext):
         Seagami_.text_channel.remove(ctx.channel.id)
         with open('data_channel.bin', 'wb') as f:
             pickle.dump(Seagami_.text_channel, f)
-        await ctx.reply(content = "``🌷알림 채널에서 제외되었어요!``")
+        await ctx.reply(content = "``🌷알림 채널에서 제외되었습니다.``")
     except:
-        await ctx.reply(content = "``🌷알림 채널로 설정되어 있지 않아요!``")  
+        await ctx.reply(content = "``🌷알림 채널로 설정되어 있지 않습니다.``")  
   
-@Slash.slash(name="군단장", description="새가미가 군단장 컨텐츠의 보상을 검색 해드려요! (예시 : 발탄 노말)")
+@Slash.slash(name="군단장", description="새가미가 군단장 컨텐츠의 보상을 검색 해드립니다. (예시 : 발탄 노말)")
 async def content_(ctx: SlashContext, 군단장):
     await ctx.defer(hidden = False)
     with open('data_channel_c.bin', 'rb') as f:
@@ -274,9 +273,9 @@ async def content_(ctx: SlashContext, 군단장):
             embed_7.add_field(name = f"``🔯아브렐슈드 하드 5~6관문``", value = f"``정확한 보상 목록이 뜨면 업데이트 될 예정입니다.``", inline = False)
             await ctx.reply(embed = embed_7)
     else:
-        await ctx.reply(content = '``🌷해당 명령어는 이 채널에서 작동하지 않거나, 명령어 채널을 설정해 주셔야 해요.``')
+        await ctx.reply(content = '``🌷해당 명령어는 이 채널에서 작동하지 않거나, 명령어 채널을 설정해 주셔야 합니다.``')
 
-@Slash.slash(name="명령어", description="새가미 봇이 명령어를 사용할 수 있는 채널을 지정할 수 있어요!")
+@Slash.slash(name="명령어", description="새가미 봇이 명령어를 사용할 수 있는 채널을 지정해줄 수 있습니다.")
 async def help_(ctx: SlashContext):
     await ctx.defer(hidden=False)
     number = []
@@ -287,8 +286,7 @@ async def help_(ctx: SlashContext):
     embed.add_field(name = f"> ``🌷새가미 봇 개발자``", value = "> ``🌷유나#2863``", inline = True)
     embed.add_field(name = "> ``🌷함께 하는 서버``", value = f"> ``🌷{server}개``", inline = True)
     embed.add_field(name = "> ``🌷사용 가능 명령어``", value = "> ``🌷 / 를 입력하세요.``", inline = True)
-    embed.add_field(name = "``🌷새가미 봇은 지속적으로 천천히 업데이트 될 예정이에요.``", value = "``🌷버그나 문의 사항은 봇 개발자에게 연락주세요.``", inline = False)
-    embed.add_field(name = "``🌷명령어 채널 설정``", value = "``🌷원하는 채널에서 /명령어 사용 후 아래의 버튼을 눌러서 설정할 수 있어요.``", inline = False)
+    embed.add_field(name = "``🌷명령어 채널 설정``", value = "``🌷원하는 채널에서 /명령어 사용 후 아래의 버튼을 눌러서 설정할 수 있습니다.``", inline = False)
     components_new = [create_button(label = "명령어 채널설정", style = 1, custom_id = 'cat_c', disabled = False), create_button(label = "명령어 채널변경", style = 4, custom_id = 'cat_c_del')]
     action_row = create_actionrow(*components_new)
     await ctx.reply(embed = embed, components = [action_row])
@@ -307,15 +305,15 @@ async def cat_c(ctx: ComponentContext):
             if ctx.channel.id not in text_channels_:
                 with open('data_channel_c.bin', 'a') as f:
                     pickle.dump(ctx.channel.id, f)
-                await ctx.reply(content = "``🌷명령어 채널설정이 완료되었어요!``")
+                await ctx.reply(content = "``🌷명령어 채널설정이 완료되었습니다.``")
             else:
-                await ctx.reply(content = '``🌷이미 명령어 채널로 설정되어있어요!``')
+                await ctx.reply(content = '``🌷이미 명령어 채널로 설정되어있습니다.``')
         except:
             with open('data_channel_c.bin', 'wb') as f:
                 pickle.dump(Seagami_.text_channel_c, f)
-            await ctx.reply(content = "``🌷명령어 채널설정이 완료되었어요!``")
+            await ctx.reply(content = "``🌷명령어 채널설정이 완료되었습니다.``")
     else:
-        await ctx.reply(content = '``🌷이미 명령어 채널로 설정되어있어요!``')
+        await ctx.reply(content = '``🌷이미 명령어 채널로 설정되어있습니다.``')
 
 @Slash.component_callback()
 async def cat_c_del(ctx: ComponentContext):
@@ -327,11 +325,11 @@ async def cat_c_del(ctx: ComponentContext):
         Seagami_.text_channel_c.remove(ctx.channel.id)
         with open('data_channel_c.bin', 'wb') as f:
             pickle.dump(Seagami_.text_channel_c, f)
-        await ctx.reply(content = "``🌷명령어 채널에서 제외되었어요!``")
+        await ctx.reply(content = "``🌷명령어 채널에서 제외되었습니다.``")
     except:
-        await ctx.reply(content = "``🌷명령어 채널로 설정되어 있지 않아요!``")            
+        await ctx.reply(content = "``🌷명령어 채널로 설정되어 있지 않습니다.``")            
         
-@Slash.slash(name="품질", description="품질 업그레이드를 진행할 수 있어요!")
+@Slash.slash(name="품질", description="공개된 확률에 따라 품질 업그레이드를 진행해 볼 수 있습니다.")
 async def data_u(ctx: SlashContext):
     await ctx.defer(hidden = True)
     with open('data_channel_c.bin', 'rb') as f:
@@ -350,7 +348,7 @@ async def data_u(ctx: SlashContext):
             action_row = create_actionrow(*components_new)
             await ctx.reply(content = f"``🌷{ctx.author.name}님, 품질 업그레이드를 하시려면 아래의 버튼을 눌러주세요.``", components = [action_row])
     else:
-        await ctx.reply(content = '``🌷해당 명령어는 이 채널에서 작동하지 않거나, 명령어 채널을 설정해 주셔야 해요.``')        
+        await ctx.reply(content = '``🌷해당 명령어는 이 채널에서 작동하지 않거나, 명령어 채널을 설정해 주셔야 합니다.``')        
         
 @Slash.component_callback()
 async def cat__c(ctx: ComponentContext):
@@ -386,7 +384,7 @@ async def cat_u_a(ctx: ComponentContext, edit_origin = True):
     try:
         with open(f'user/{ctx.author.id}.bin', 'rb') as f:
             data_ = pickle.load(f)
-        await ctx.reply(content = f"``🌷{ctx.author.name}님이 품질 {data_['num']}을 {data_['count']}번 시도하여 달성하셨습니다!! 모두 축하해 주세요!!``")
+        await ctx.reply(content = f"``🌷{ctx.author.name}님이 품질 {data_['num']}을 {data_['count']}번 시도하여 달성하셨습니다. 모두 축하해 주세요!``")
     except:
         await ctx.reply(content = f"``🌷{ctx.author.name}님의 데이터가 없습니다.``")
 
