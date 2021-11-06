@@ -35,9 +35,9 @@ async def on_ready():
                 pass
             else:
                 with open('data_channel.bin', 'rb') as f:
-                    text_channels_ = pickle.load(f)
+                    dataChannel = pickle.load(f)
                 try:
-                    for channels in text_channels_:
+                    for channels in dataChannel:
                         embed = discord.Embed(color = 0x2F3136)
                         embed.add_field(name = "```🌷로스트아크 공지사항```", value = "``🌷로스트아크 점검 시, 새가미의 일부 기능을 사용할 수 없어요.``", inline = False)
                         embed.add_field(name = f"```👑{noticeData['title']}```", value = '``📕추가 정보를 확인하려면 아래의 바로가기 버튼을 눌러주세요.``', inline = False)
