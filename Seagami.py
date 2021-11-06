@@ -15,7 +15,7 @@ from discord_slash.utils.manage_components import *
 
 
 # import 
-token = m.token
+token = m.main_token
 Seagami = commands.Bot(command_prefix='/', intents = Intents.all())
 Slash = SlashCommand(Seagami, sync_commands = True)
 
@@ -77,9 +77,9 @@ async def commandNotice(ctx: ComponentContext):
     channelData = []
     channelData.clear()
     with open('data_channel.bin', 'rb') as f:
-        channelData.channel = pickle.load(f)
-    if ctx.channel.id not in channelData.channel:
-        channelData.channel.append(ctx.channel.id)
+        channelData = pickle.load(f)
+    if ctx.channel.id not in channelData:
+        channelData.append(ctx.channel.id)
         try:
             with open('data_channel.bin', 'rb') as f:
                 dataChannel = pickle.load(f)
@@ -91,7 +91,7 @@ async def commandNotice(ctx: ComponentContext):
                 await ctx.reply(content = '``🌷이미 알림 채널로 설정되어있습니다.``')
         except:
             with open('data_channel.bin', 'wb') as f:
-                pickle.dump(channelData.channel, f)
+                pickle.dump(channelData, f)
             await ctx.reply(content = "``🌷알림 채널설정이 완료되었습니다.``")
     else:
         await ctx.reply(content = '``🌷이미 알림 채널로 설정되어있습니다.``')
@@ -103,10 +103,10 @@ async def commandNotice_n(ctx: ComponentContext):
     channelData.clear()
     try:
         with open('data_channel.bin', 'rb') as f:
-            channelData.channel = pickle.load(f)
-        channelData.channel.remove(ctx.channel.id)
+            channelData = pickle.load(f)
+        channelData.remove(ctx.channel.id)
         with open('data_channel.bin', 'wb') as f:
-            pickle.dump(channelData.channel, f)
+            pickle.dump(channelData, f)
         await ctx.reply(content = "``🌷알림 채널에서 제외되었습니다.``")
     except:
         await ctx.reply(content = "``🌷알림 채널로 설정되어 있지 않습니다.``")   
@@ -133,9 +133,9 @@ async def commandCommands(ctx: ComponentContext):
     channelData = []
     channelData.clear()
     with open('command_channel.bin', 'rb') as f:
-        channelData.channel = pickle.load(f)
-    if ctx.channel.id not in channelData.channel:
-        channelData.channel.append(ctx.channel.id)
+        channelData = pickle.load(f)
+    if ctx.channel.id not in channelData:
+        channelData.append(ctx.channel.id)
         try:
             with open('command_channel.bin', 'rb') as f:
                 dataChannel = pickle.load(f)
@@ -147,7 +147,7 @@ async def commandCommands(ctx: ComponentContext):
                 await ctx.reply(content = '``🌷이미 명령어 채널로 설정되어있습니다.``')
         except:
             with open('command_channel.bin', 'wb') as f:
-                pickle.dump(channelData.channel, f)
+                pickle.dump(channelData, f)
             await ctx.reply(content = "``🌷명령어 채널설정이 완료되었습니다.``")
     else:
         await ctx.reply(content = '``🌷이미 명령어 채널로 설정되어있습니다.``')
@@ -159,14 +159,14 @@ async def commandCommands_n(ctx: ComponentContext):
     channelData.clear()
     try:
         with open('command_channel.bin', 'rb') as f:
-            channelData.channel = pickle.load(f)
-        channelData.channel.remove(ctx.channel.id)
+            channelData = pickle.load(f)
+        channelData.remove(ctx.channel.id)
         with open('command_channel.bin', 'wb') as f:
-            pickle.dump(channelData.channel, f)
+            pickle.dump(channelData, f)
         await ctx.reply(content = "``🌷명령어 채널에서 제외되었습니다.``")
     except:
         await ctx.reply(content = "``🌷명령어 채널로 설정되어 있지 않습니다.``")       
-        
+
 
 # requests.get userData 
 @Slash.slash(name="검색", description="새가미가 캐릭터 정보를 검색 해드립니다.")
@@ -175,32 +175,35 @@ async def commandSearch(ctx: SlashContext, 캐릭터명):
     with open('command_channel.bin', 'rb') as f:
         command_channel = pickle.load(f)
     if ctx.channel.id in command_channel:
-        resource = requests.get(f'https://lostark.game.onstove.com/Profile/Character/{캐릭터명}')
-        source = resource.text
-        soup = BeautifulSoup(source, 'lxml')
-        embed = discord.Embed(color = 0x2F3136)
-        embed.add_field(name = f"> ```🌷{캐릭터명}```", value = f"> ``🌷{soup.find('img', class_ = 'profile-character-info__img').attrs['alt']}``", inline = False)
-        embed.add_field(name = "```📕캐릭터 레벨```", value = f"``Lv. {soup.find('div', class_='level-info__item').text[8:]}``", inline = True)
-        embed.add_field(name = "```📕원정대 레벨```", value = f"``Lv. {soup.find('div', class_='level-info__expedition').text[9:]}``", inline = True)
-        embed.add_field(name = "```📕아이템 레벨```", value = f"``Lv. {soup.find('div', class_='level-info2__expedition').text[12:]}``", inline = True)
-        embed.add_field(name = "> ```🔯특성```", value = "> ``🔯펫 효과가 적용 된 특성입니다.``", inline = False)
-        embed.add_field(name = "```🔯치명```", value = f"``{soup.find('div', class_ = 'profile-ability-battle').select('span')[1].text}``", inline = True)
-        embed.add_field(name = "```🔯특화```", value = f"``{soup.find('div', class_ = 'profile-ability-battle').select('span')[3].text}``", inline = True)
-        embed.add_field(name = "```🔯제압```", value = f"``{soup.find('div', class_ = 'profile-ability-battle').select('span')[5].text}``", inline = True)
-        embed.add_field(name = "```🔯신속```", value = f"``{soup.find('div', class_ = 'profile-ability-battle').select('span')[7].text}``", inline = True)
-        embed.add_field(name = "```🔯인내```", value = f"``{soup.find('div', class_ = 'profile-ability-battle').select('span')[9].text}``", inline = True)
-        embed.add_field(name = "```🔯숙련```", value = f"``{soup.find('div', class_ = 'profile-ability-battle').select('span')[11].text}``", inline = True)
-        embed.add_field(name = "> ```👑각인```", value = "> ``👑현재 사용중인 각인입니다.``", inline = False)
-        for n in range(10):
-            try:
-                embed.add_field(name = "```👑각인```", value = f"``{soup.find('div', class_ = 'profile-ability-engrave').select('span')[n].text}``", inline = True)
-            except Exception:
-                break
-        components = [
-            create_button(label = "바로가기", style = 5, url = f'https://lostark.game.onstove.com/Profile/Character/{캐릭터명}')
-            ]
-        row = create_actionrow(*components)
-        await ctx.reply(embed = embed, components = [row])
+        try: 
+            resource = requests.get(f'https://lostark.game.onstove.com/Profile/Character/{캐릭터명}')
+            source = resource.text
+            soup = BeautifulSoup(source, 'lxml')
+            embed = discord.Embed(color = 0x2F3136)
+            embed.add_field(name = f"> ```🌷{캐릭터명}```", value = f"> ``🌷{soup.find('img', class_ = 'profile-character-info__img').attrs['alt']}``", inline = False)
+            embed.add_field(name = "```📕캐릭터 레벨```", value = f"``Lv. {soup.find('div', class_='level-info__item').text[8:]}``", inline = True)
+            embed.add_field(name = "```📕원정대 레벨```", value = f"``Lv. {soup.find('div', class_='level-info__expedition').text[9:]}``", inline = True)
+            embed.add_field(name = "```📕아이템 레벨```", value = f"``Lv. {soup.find('div', class_='level-info2__expedition').text[12:]}``", inline = True)
+            embed.add_field(name = "> ```🔯특성```", value = "> ``🔯펫 효과가 적용 된 특성입니다.``", inline = False)
+            embed.add_field(name = "```🔯치명```", value = f"``{soup.find('div', class_ = 'profile-ability-battle').select('span')[1].text}``", inline = True)
+            embed.add_field(name = "```🔯특화```", value = f"``{soup.find('div', class_ = 'profile-ability-battle').select('span')[3].text}``", inline = True)
+            embed.add_field(name = "```🔯제압```", value = f"``{soup.find('div', class_ = 'profile-ability-battle').select('span')[5].text}``", inline = True)
+            embed.add_field(name = "```🔯신속```", value = f"``{soup.find('div', class_ = 'profile-ability-battle').select('span')[7].text}``", inline = True)
+            embed.add_field(name = "```🔯인내```", value = f"``{soup.find('div', class_ = 'profile-ability-battle').select('span')[9].text}``", inline = True)
+            embed.add_field(name = "```🔯숙련```", value = f"``{soup.find('div', class_ = 'profile-ability-battle').select('span')[11].text}``", inline = True)
+            embed.add_field(name = "> ```👑각인```", value = "> ``👑현재 사용중인 각인입니다.``", inline = False)
+            for n in range(10):
+                try:
+                    embed.add_field(name = "```👑각인```", value = f"``{soup.find('div', class_ = 'profile-ability-engrave').select('span')[n].text}``", inline = True)
+                except Exception:
+                    break
+            components = [
+                create_button(label = "바로가기", style = 5, url = f'https://lostark.game.onstove.com/Profile/Character/{캐릭터명}')
+                ]
+            row = create_actionrow(*components)
+            await ctx.reply(embed = embed, components = [row])
+        except Exception:
+            await ctx.reply(content = '``🌷캐릭터 정보를 찾을 수 없습니다.``')
     else:
         await ctx.reply(content = '``🌷해당 명령어는 이 채널에서 작동하지 않거나, 명령어 채널을 설정해 주셔야 합니다.``')
         
@@ -212,38 +215,41 @@ async def commandSearch_n(ctx: SlashContext, 캐릭터명):
     with open('command_channel.bin', 'rb') as f:
         command_channel = pickle.load(f)
     if ctx.channel.id in command_channel:
-        resource = requests.get(f'https://lostark.game.onstove.com/Profile/Character/{캐릭터명}')
-        source = resource.text
+        try:
+            resource = requests.get(f'https://lostark.game.onstove.com/Profile/Character/{캐릭터명}')
+            source = resource.text
+        
+            matched_1 = re.search(r'memberNo = (.*?);', source)
+            matched_2 = re.search(r'pcId = (.*?);', source)
+            matched_3 = re.search(r'worldNo = (.*?);', source)
 
-        matched_1 = re.search(r'memberNo = (.*?);', source)
-        matched_2 = re.search(r'pcId = (.*?);', source)
-        matched_3 = re.search(r'worldNo = (.*?);', source)
+            memberNo = matched_1.group(0)[12:-2]
+            pcId = matched_2.group(0)[8:-2]
+            worldNo = matched_3.group(0)[11:-2]
 
-        memberNo = matched_1.group(0)[12:-2]
-        pcId = matched_2.group(0)[8:-2]
-        worldNo = matched_3.group(0)[11:-2]
+            data = {'memberNo': memberNo, 'worldNo': worldNo, 'pcId': pcId}
+            resource_callback = requests.post('https://lostark.game.onstove.com/Profile/GetCollection', data)
+            source_callback = resource_callback.content
+            soup = BeautifulSoup(source_callback, 'lxml')
 
-        data = {'memberNo': memberNo, 'worldNo': worldNo, 'pcId': pcId}
-        resource_callback = requests.post('https://lostark.game.onstove.com/Profile/GetCollection', data)
-        source_callback = resource_callback.content
-        soup = BeautifulSoup(source_callback, 'lxml')
-
-        embed = discord.Embed(color = 0x2F3136)
-        embed.add_field(name = f"> ```🌷{캐릭터명}```", value = f"> ``🌷해당 캐릭터의 수집품 검색 결과입니다.``", inline = False)
-        embed.add_field(name = "```🌷섬의 마음```", value = f"``{soup.find('div', id = 'lui-tab1-1').attrs('h4')[9:]} / 94개``", inline = True)
-        embed.add_field(name = "```🌷오르페우스의 별```", value = f"``{soup.find('div', id = 'lui-tab1-2').attrs('h4')[12:]} / 7개``", inline = True)
-        embed.add_field(name = "```🌷거인의 심장```", value = f"``{soup.find('div', id = 'lui-tab1-3').attrs('h4')[10:]} / 15개``", inline = True)
-        embed.add_field(name = "```🌷위대한 미술품```", value = f"``{soup.find('div', id = 'lui-tab1-4').attrs('h4')[11:]} / 54개``", inline = True)
-        embed.add_field(name = "```🌷모코코 씨앗```", value = f"``{soup.find('div', id = 'lui-tab1-5').attrs('h4')[10:]} / 1,238개``", inline = True)
-        embed.add_field(name = "```🌷항해 모험물```", value = f"``{soup.find('div', id = 'lui-tab1-6').attrs('h4')[10:]} / 47개``", inline = True)
-        embed.add_field(name = "```🌷세계수의 잎```", value = f"``{soup.find('div', id = 'lui-tab1-7').attrs('h4')[10:]} / 61개``", inline = True)
-        embed.add_field(name = "```🌷이그네아의 징표```", value = f"``{soup.find('div', id = 'lui-tab1-8').attrs('h4')[12:]} / 14개``", inline = True)
-        embed.add_field(name = "⠀", value = "⠀", inline = True)
-        components = [
-            create_button(label = "바로가기", style = 5, url = f'https://lostark.game.onstove.com/Profile/Character/{캐릭터명}')
-            ]
-        row = create_actionrow(*components)
-        await ctx.reply(embed = embed, components = [row])
+            embed = discord.Embed(color = 0x2F3136)
+            embed.add_field(name = f"> ```🌷{캐릭터명}```", value = f"> ``🌷해당 캐릭터의 수집품 검색 결과입니다.``", inline = False)
+            embed.add_field(name = "```🌷섬의 마음```", value = f"``{soup.find('div', id = 'lui-tab1-1').find('span', class_ = 'count').text} / 94개``", inline = True)
+            embed.add_field(name = "```🌷오르페우스의 별```", value = f"``{soup.find('div', id = 'lui-tab1-2').find('span', class_ = 'count').text} / 7개``", inline = True)
+            embed.add_field(name = "```🌷거인의 심장```", value = f"``{soup.find('div', id = 'lui-tab1-3').find('span', class_ = 'count').text} / 15개``", inline = True)
+            embed.add_field(name = "```🌷위대한 미술품```", value = f"``{soup.find('div', id = 'lui-tab1-4').find('span', class_ = 'count').text} / 54개``", inline = True)
+            embed.add_field(name = "```🌷모코코 씨앗```", value = f"``{soup.find('div', id = 'lui-tab1-5').find('span', class_ = 'count').text} / 1,238개``", inline = True)
+            embed.add_field(name = "```🌷항해 모험물```", value = f"``{soup.find('div', id = 'lui-tab1-6').find('span', class_ = 'count').text} / 47개``", inline = True)
+            embed.add_field(name = "```🌷세계수의 잎```", value = f"``{soup.find('div', id = 'lui-tab1-7').find('span', class_ = 'count').text} / 61개``", inline = True)
+            embed.add_field(name = "```🌷이그네아의 징표```", value = f"``{soup.find('div', id = 'lui-tab1-8').find('span', class_ = 'count').text} / 14개``", inline = True)
+            embed.add_field(name = "⠀", value = "⠀", inline = True)
+            components = [
+                create_button(label = "바로가기", style = 5, url = f'https://lostark.game.onstove.com/Profile/Character/{캐릭터명}')
+                ]
+            row = create_actionrow(*components)
+            await ctx.reply(embed = embed, components = [row])
+        except Exception:
+            await ctx.reply(content = '``🌷캐릭터 정보를 찾을 수 없습니다.``')
     else:
         await ctx.reply(content = '``🌷해당 명령어는 이 채널에서 작동하지 않거나, 명령어 채널을 설정해 주셔야 합니다.``')
 
@@ -291,9 +297,9 @@ async def commandContent(ctx: SlashContext, 군단장):
             await ctx.reply(embed = embed_6)
         elif 군단장 == '아브렐슈드 하드' or 군단장 == '아브 하드':
             embed_7 = discord.Embed(color = 0x2F3136)
-            embed_7.add_field(name = f"``🔯아브렐슈드 하드 1~2관문``", value = f"``정확한 보상 목록이 뜨면 업데이트 될 예정입니다.``", inline = False)
-            embed_7.add_field(name = f"``🔯아브렐슈드 하드 3~4관문``", value = f"``정확한 보상 목록이 뜨면 업데이트 될 예정입니다.``", inline = False)
-            embed_7.add_field(name = f"``🔯아브렐슈드 하드 5~6관문``", value = f"``정확한 보상 목록이 뜨면 업데이트 될 예정입니다.``", inline = False)
+            embed_7.add_field(name = f"``🔯아브렐슈드 하드 1~2관문``", value = f"``클리어 골드 : 5500골드`` \n ``기본 보상 : 몽환의 사념 7개`` \n ``더보기 보상 : 몽환의 사념 7개``", inline = False)
+            embed_7.add_field(name = f"``🔯아브렐슈드 하드 3~4관문``", value = f"``클리어 골드 : 2000골드`` \n ``기본 보상 : 몽환의 사념 7개`` \n ``더보기 보상 : 몽환의 사념 7개``", inline = False)
+            embed_7.add_field(name = f"``🔯아브렐슈드 하드 5~6관문``", value = f"``클리어 골드 : 2000골드`` \n ``기본 보상 : 몽환의 사념 8개, 에스더의 기운`` \n ``더보기 보상 : 몽환의 사념 8개``", inline = False)
             await ctx.reply(embed = embed_7)
     else:
         await ctx.reply(content = '``🌷해당 명령어는 이 채널에서 작동하지 않거나, 명령어 채널을 설정해 주셔야 합니다.``')
