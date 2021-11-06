@@ -15,7 +15,7 @@ from discord_slash.utils.manage_components import *
 
 
 # import 
-token = m.token
+token = m.main_token
 Seagami = commands.Bot(command_prefix='/', intents = Intents.all())
 Slash = SlashCommand(Seagami, sync_commands = True)
 
