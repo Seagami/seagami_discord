@@ -5,7 +5,7 @@ import pickle
 from bs4 import BeautifulSoup
 
 def thread_():
-    data_notice = {}
+    noticeData = {}
     try:
         resource = requests.get('https://lostark.game.onstove.com/News/Notice/List')
         if resource.status_code == 200:
@@ -14,10 +14,10 @@ def thread_():
             X = soup.find("div", class_="list list--default").find_all("li")[3] 
             A = soup.find_all('span', class_='list__title')[3] 
             B = ("https://lostark.game.onstove.com/" + X.find("a")["href"])
-            data_notice['title'] = A.text
-            data_notice['Link'] = B
+            noticeData['title'] = A.text
+            noticeData['Link'] = B
             with open('noticeData.bin', 'wb') as f:
-                pickle.dump(data_notice, f)
+                pickle.dump(noticeData, f)
     except:
         pass
 
