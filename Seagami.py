@@ -15,7 +15,7 @@ from discord_slash.utils.manage_components import *
 
 
 # import 
-token = m.main_token
+token = m.token
 Seagami = commands.Bot(command_prefix='/', intents = Intents.all())
 Slash = SlashCommand(Seagami, sync_commands = True)
 
@@ -35,9 +35,9 @@ async def on_ready():
                 pass
             else:
                 with open('data_channel.bin', 'rb') as f:
-                    dataChannel = pickle.load(f)
+                    text_channels_ = pickle.load(f)
                 try:
-                    for channels in dataChannel:
+                    for channels in text_channels_:
                         embed = discord.Embed(color = 0x2F3136)
                         embed.add_field(name = "```🌷로스트아크 공지사항```", value = "``🌷로스트아크 점검 시, 새가미의 일부 기능을 사용할 수 없어요.``", inline = False)
                         embed.add_field(name = f"```👑{noticeData['title']}```", value = '``📕추가 정보를 확인하려면 아래의 바로가기 버튼을 눌러주세요.``', inline = False)
@@ -74,30 +74,42 @@ async def command_help(ctx: SlashContext):
 @Slash.component_callback()
 async def commandNotice(ctx: ComponentContext):
     await ctx.defer(hidden=False)
-    try:
-        with open('command_channel.bin', 'rb') as f:
-            command_channel = pickle.load(f)
-        if ctx.channel.id not in command_channel:
-            with open('command_channel.bin', 'a') as f:
-                pickle.dump(ctx.channel.id, f)
+    channelData = []
+    channelData.clear()
+    with open('data_channel.bin', 'rb') as f:
+        channelData.channel = pickle.load(f)
+    if ctx.channel.id not in channelData.channel:
+        channelData.channel.append(ctx.channel.id)
+        try:
+            with open('data_channel.bin', 'rb') as f:
+                dataChannel = pickle.load(f)
+            if ctx.channel.id not in dataChannel:
+                with open('data_channel.bin', 'a') as f:
+                    pickle.dump(ctx.channel.id, f)
+                await ctx.reply(content = "``🌷알림 채널설정이 완료되었습니다.``")
+            else:
+                await ctx.reply(content = '``🌷이미 알림 채널로 설정되어있습니다.``')
+        except:
+            with open('data_channel.bin', 'wb') as f:
+                pickle.dump(channelData.channel, f)
             await ctx.reply(content = "``🌷알림 채널설정이 완료되었습니다.``")
-        else:
-            await ctx.reply(content = '``🌷이미 알림 채널로 설정되어있습니다.``')
-    except:
-        await ctx.reply(content = "``🌷오류가 발생하였습니다.``")
+    else:
+        await ctx.reply(content = '``🌷이미 알림 채널로 설정되어있습니다.``')
 
 @Slash.component_callback()
 async def commandNotice_n(ctx: ComponentContext):
     await ctx.defer(hidden=False)
+    channelData = []
+    channelData.clear()
     try:
-        with open('command_channel.bin', 'rb') as f:
-            command_channel = pickle.load(f)
-        command_channel.remove(ctx.channel.id)
+        with open('data_channel.bin', 'rb') as f:
+            channelData.channel = pickle.load(f)
+        channelData.channel.remove(ctx.channel.id)
         with open('data_channel.bin', 'wb') as f:
-            pickle.dump(command_channel, f)
+            pickle.dump(channelData.channel, f)
         await ctx.reply(content = "``🌷알림 채널에서 제외되었습니다.``")
     except:
-        await ctx.reply(content = "``🌷알림 채널로 설정되어 있지 않습니다.``")  
+        await ctx.reply(content = "``🌷알림 채널로 설정되어 있지 않습니다.``")   
 
 
 @Slash.slash(name="명령어", description="새가미 봇이 명령어를 사용할 수 있는 채널을 지정해줄 수 있습니다.")
@@ -118,31 +130,43 @@ async def help_(ctx: SlashContext):
 @Slash.component_callback()
 async def commandCommands(ctx: ComponentContext):
     await ctx.defer(hidden=False)
-    try:
-        with open('command_channel.bin', 'rb') as f:
-            command_channel = pickle.load(f)
-        if ctx.channel.id not in command_channel:
-            with open('command_channel.bin', 'a') as f:
-                pickle.dump(ctx.channel.id, f)
+    channelData = []
+    channelData.clear()
+    with open('command_channel.bin', 'rb') as f:
+        channelData.channel = pickle.load(f)
+    if ctx.channel.id not in channelData.channel:
+        channelData.channel.append(ctx.channel.id)
+        try:
+            with open('command_channel.bin', 'rb') as f:
+                dataChannel = pickle.load(f)
+            if ctx.channel.id not in dataChannel:
+                with open('command_channel.bin', 'a') as f:
+                    pickle.dump(ctx.channel.id, f)
+                await ctx.reply(content = "``🌷명령어 채널설정이 완료되었습니다.``")
+            else:
+                await ctx.reply(content = '``🌷이미 명령어 채널로 설정되어있습니다.``')
+        except:
+            with open('command_channel.bin', 'wb') as f:
+                pickle.dump(channelData.channel, f)
             await ctx.reply(content = "``🌷명령어 채널설정이 완료되었습니다.``")
-        else:
-            await ctx.reply(content = '``🌷이미 명령어 채널로 설정되어있습니다.``')
-    except:
-        await ctx.reply(content = "``🌷오류가 발생하였습니다.``")
+    else:
+        await ctx.reply(content = '``🌷이미 명령어 채널로 설정되어있습니다.``')
 
 @Slash.component_callback()
 async def commandCommands_n(ctx: ComponentContext):
     await ctx.defer(hidden=False)
+    channelData = []
+    channelData.clear()
     try:
         with open('command_channel.bin', 'rb') as f:
-            command_channel = pickle.load(f)
-        command_channel.remove(ctx.channel.id)
+            channelData.channel = pickle.load(f)
+        channelData.channel.remove(ctx.channel.id)
         with open('command_channel.bin', 'wb') as f:
-            pickle.dump(command_channel, f)
+            pickle.dump(channelData.channel, f)
         await ctx.reply(content = "``🌷명령어 채널에서 제외되었습니다.``")
     except:
-        await ctx.reply(content = "``🌷명령어 채널로 설정되어 있지 않습니다.``")               
-
+        await ctx.reply(content = "``🌷명령어 채널로 설정되어 있지 않습니다.``")       
+        
 
 # requests.get userData 
 @Slash.slash(name="검색", description="새가미가 캐릭터 정보를 검색 해드립니다.")
