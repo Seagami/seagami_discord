@@ -110,7 +110,7 @@ async def commandNotice_n(ctx: ComponentContext):
         await ctx.reply(content = "``🌷알림 채널로 설정되어 있지 않습니다.``")   
 
 
-@Slash.slash(name="명령어", description="새가미 명령어를 사용할 수 있는 채널을 지정해줄 수 있습니다.")
+@Slash.slash(name="명령어", description="새가미의 명령어를 사용할 수 있는 채널을 지정해줄 수 있습니다.")
 async def help_(ctx: SlashContext):
     await ctx.defer(hidden=False)
     embed = discord.Embed(color = 0x2F3136)
