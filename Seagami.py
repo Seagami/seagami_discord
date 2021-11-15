@@ -238,8 +238,8 @@ async def commandSearch_n(ctx: SlashContext, 캐릭터명):
             embed.add_field(name = "```🌷위대한 미술품```", value = f"``{soup.find('div', id = 'lui-tab1-4').find('span', class_ = 'count').text} / 54개``", inline = True)
             embed.add_field(name = "```🌷모코코 씨앗```", value = f"``{soup.find('div', id = 'lui-tab1-5').find('span', class_ = 'count').text} / 1,238개``", inline = True)
             embed.add_field(name = "```🌷항해 모험물```", value = f"``{soup.find('div', id = 'lui-tab1-6').find('span', class_ = 'count').text} / 47개``", inline = True)
-            embed.add_field(name = "```🌷세계수의 잎```", value = f"``{soup.find('div', id = 'lui-tab1-7').find('span', class_ = 'count').text} / 61개``", inline = True)
-            embed.add_field(name = "```🌷이그네아의 징표```", value = f"``{soup.find('div', id = 'lui-tab1-8').find('span', class_ = 'count').text} / 14개``", inline = True)
+            embed.add_field(name = "```🌷세계수의 잎```", value = f"``{soup.find('div', id = 'lui-tab1-8').find('span', class_ = 'count').text} / 61개``", inline = True)
+            embed.add_field(name = "```🌷이그네아의 징표```", value = f"``{soup.find('div', id = 'lui-tab1-7').find('span', class_ = 'count').text} / 14개``", inline = True)
             embed.add_field(name = "⠀", value = "⠀", inline = True)
             components = [
                 create_button(label = "바로가기", style = 5, url = f'https://lostark.game.onstove.com/Profile/Character/{캐릭터명}')
@@ -299,6 +299,8 @@ async def commandContent(ctx: SlashContext, 군단장):
             embed_7.add_field(name = f"``🔯아브렐슈드 하드 3~4관문``", value = f"``클리어 골드 : 2000골드`` \n ``기본 보상 : 몽환의 사념 7개`` \n ``더보기 보상 : 몽환의 사념 7개``", inline = False)
             embed_7.add_field(name = f"``🔯아브렐슈드 하드 5~6관문``", value = f"``클리어 골드 : 2000골드`` \n ``기본 보상 : 몽환의 사념 8개, 에스더의 기운`` \n ``더보기 보상 : 몽환의 사념 8개``", inline = False)
             await ctx.reply(embed = embed_7)
+        else:
+            await ctx.reply(content = '``🌷군단장 정보를 찾을 수 없습니다. 다시 입력 해주세요.``')
     else:
         await ctx.reply(content = '``🌷해당 명령어는 이 채널에서 작동하지 않거나, 명령어 채널을 설정해 주셔야 합니다.``')
 
