@@ -27,7 +27,6 @@ async def add_roles_(ctx: SlashContext):
     
 @Slash.slash(name="입장", description="음성채널로 이동합니다.", guild_ids=[870543165004849152])
 async def in_voice(ctx: SlashCommand):
-    if ctx.author.id == 493097612526747710:
         try:
             global VoiceChannel
             VoiceChannel = await ctx.author.voice.channel.connect()
@@ -36,12 +35,9 @@ async def in_voice(ctx: SlashCommand):
                 await VoiceChannel.move_to(ctx.author.voice.channel)
             except:
                 return None
-    else:
-        pass
 
 @Slash.slash(name="노래방", description="노래를 반복 재생할 수 있습니다.", guild_ids=[870543165004849152])
 async def replay_voice(ctx: SlashCommand, 링크):
-    if ctx.author.id == 493097612526747710:
         try:
             global number
             if ctx.author.bot:
@@ -50,8 +46,6 @@ async def replay_voice(ctx: SlashCommand, 링크):
             Listening_function.again(ctx, 링크)
         except:
             pass
-    else:
-        pass
 
 class Listening_function():
     def again(ctx, 링크):
@@ -68,14 +62,11 @@ class Listening_function():
 
 @Slash.slash(name="그만듣기", description="재생을 종료합니다.", guild_ids=[870543165004849152])
 async def button_stop(ctx):
-    if ctx.author.id == 493097612526747710:
         global number
         if VoiceChannel.is_playing():
             VoiceChannel.stop()
             number = 0
         else:
-            return None
-    else:
-        pass    
+            return None  
 
 Seagami.run(m.sub_token)
