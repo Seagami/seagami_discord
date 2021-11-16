@@ -39,7 +39,7 @@ async def on_ready():
                             pass
                         else:
                             embed = discord.Embed(color = 0x2F3136)
-                            embed.add_field(name = "```🌷로스트아크 공지사항```", value = "``🌷로스트아크 점검 시, 새가미의 일부 기능을 사용할 수 없어요.``", inline = False)
+                            embed.add_field(name = "```🌷로스트아크 공지사항```", value = "``🌷로스트아크 점검 시, 츄니의 일부 기능을 사용할 수 없어요.``", inline = False)
                             embed.add_field(name = f"```👑{noticeData['title']}```", value = '``📕추가 정보를 확인하려면 아래의 바로가기 버튼을 눌러주세요.``', inline = False)
                             components_notice = [create_button(label = "바로가기", style = 5, url = f"{noticeData['Link']}")]
                             action_row = create_actionrow(*components_notice)
@@ -54,11 +54,11 @@ async def on_ready():
 
 
 # help, command commands
-@Slash.slash(name="도움말", description="새가미의 도움말과 로스트아크 공지사항 알림을 설정할 수 있습니다.")
+@Slash.slash(name="도움말", description="츄니의 도움말과 로스트아크 공지사항 알림을 설정할 수 있습니다.")
 async def command_help(ctx: SlashContext):
     await ctx.defer(hidden=False)
     embed = discord.Embed(color = 0x2F3136)
-    embed.add_field(name = f"> ``🌷새가미 봇 개발자``", value = f"> ``🌷유나#2863``", inline = True)
+    embed.add_field(name = f"> ``🌷츄니 봇 개발자``", value = f"> ``🌷유나#2863``", inline = True)
     embed.add_field(name = "> ``🌷함께 하는 서버``", value = f"> ``🌷{len(Seagami.guilds)}개``", inline = True)
     embed.add_field(name = "> ``🌷사용 가능 명령어``", value = "> ``🌷 / 를 입력하세요.``", inline = True)
     embed.add_field(name = "``🌷로스트아크 공지사항 알림 설정``", value = "``🌷원하는 채널에서 /도움말 사용 후 아래의 버튼을 눌러서 설정할 수 있습니다.``", inline = False)
@@ -110,11 +110,11 @@ async def commandNotice_n(ctx: ComponentContext):
         await ctx.reply(content = "``🌷알림 채널로 설정되어 있지 않습니다.``")   
 
 
-@Slash.slash(name="명령어", description="새가미의 명령어를 사용할 수 있는 채널을 지정해줄 수 있습니다.")
+@Slash.slash(name="명령어", description="츄니의 명령어를 사용할 수 있는 채널을 지정해줄 수 있습니다.")
 async def help_(ctx: SlashContext):
     await ctx.defer(hidden=False)
     embed = discord.Embed(color = 0x2F3136)
-    embed.add_field(name = f"> ``🌷새가미 봇 개발자``", value = "> ``🌷유나#2863``", inline = True)
+    embed.add_field(name = f"> ``🌷츄니 봇 개발자``", value = "> ``🌷유나#2863``", inline = True)
     embed.add_field(name = "> ``🌷함께 하는 서버``", value = f"> ``🌷{len(Seagami.guilds)}개``", inline = True)
     embed.add_field(name = "> ``🌷사용 가능 명령어``", value = "> ``🌷 / 를 입력하세요.``", inline = True)
     embed.add_field(name = "``🌷명령어 채널 설정``", value = "``🌷원하는 채널에서 /명령어 사용 후 아래의 버튼을 눌러서 설정할 수 있습니다.``", inline = False)
@@ -167,7 +167,7 @@ async def commandCommands_n(ctx: ComponentContext):
 
 
 # requests.get userData 
-@Slash.slash(name="검색", description="새가미가 캐릭터 정보를 검색 해드립니다.")
+@Slash.slash(name="검색", description="츄니가 캐릭터 정보를 검색 해드립니다.")
 async def commandSearch(ctx: SlashContext, 캐릭터명):
     await ctx.defer(hidden = False)
     with open('command_channel.bin', 'rb') as f:
@@ -207,7 +207,7 @@ async def commandSearch(ctx: SlashContext, 캐릭터명):
         
 
 # requests.get userData         
-@Slash.slash(name="수집품", description="새가미가 캐릭터의 수집품 정보를 검색 해드립니다.")
+@Slash.slash(name="수집품", description="츄니가 캐릭터의 수집품 정보를 검색 해드립니다.")
 async def commandSearch_n(ctx: SlashContext, 캐릭터명):
     await ctx.defer(hidden = False)
     with open('command_channel.bin', 'rb') as f:
@@ -253,7 +253,7 @@ async def commandSearch_n(ctx: SlashContext, 캐릭터명):
 
 
 # commanders command  
-@Slash.slash(name="군단장", description="새가미가 군단장 컨텐츠의 보상을 검색 해드립니다. (예시 : 발탄 노말)")
+@Slash.slash(name="군단장", description="츄니가 군단장 컨텐츠의 보상을 검색 해드립니다. (예시 : 발탄 노말)")
 async def commandContent(ctx: SlashContext, 군단장):
     await ctx.defer(hidden = False)
     with open('command_channel.bin', 'rb') as f:
@@ -509,7 +509,7 @@ async def commandData_n(ctx: ComponentContext):
   
 
 # random select number 
-@Slash.slash(name="주사위", description="새가미가 주사위를 던져서 결과를 알려드립니다.")
+@Slash.slash(name="주사위", description="츄니가 주사위를 던져서 결과를 알려드립니다.")
 async def random_select(ctx: SlashContext):
     await ctx.defer(hidden = False)
     num = random.randrange(1,8)
