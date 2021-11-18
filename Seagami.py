@@ -40,7 +40,7 @@ async def on_ready():
                         else:
                             embed = discord.Embed(color = 0x2F3136)
                             embed.add_field(name = "```🌷로스트아크 공지사항```", value = "``🌷로스트아크 점검 시, 츄니의 일부 기능을 사용할 수 없어요.``", inline = False)
-                            embed.add_field(name = f"```👑{noticeData['title']}```", value = '``📕추가 정보를 확인하려면 아래의 바로가기 버튼을 눌러주세요.``', inline = False)
+                            embed.add_field(name = f"```{noticeData['title']}```", value = '``추가 정보를 확인하려면 아래의 바로가기 버튼을 눌러주세요.``', inline = False)
                             components_notice = [create_button(label = "바로가기", style = 5, url = f"{noticeData['Link']}")]
                             action_row = create_actionrow(*components_notice)
                             await Seagami.get_channel(channels).send(embed = embed, components = [action_row])
@@ -58,10 +58,10 @@ async def on_ready():
 async def command_help(ctx: SlashContext):
     await ctx.defer(hidden=False)
     embed = discord.Embed(color = 0x2F3136)
-    embed.add_field(name = f"> ``🌷츄니 봇 개발자``", value = f"> ``유나#2863``", inline = True)
+    embed.add_field(name = f"> ``🌷츄니 봇 개발자``", value = f"> ``츄니#2863``", inline = True)
     embed.add_field(name = "> ``🌷함께 하는 서버``", value = f"> ``{len(Seagami.guilds)}개``", inline = True)
     embed.add_field(name = "> ``🌷사용 가능 명령어``", value = "> `` / 를 입력하세요.``", inline = True)
-    embed.add_field(name = "``🌷로스트아크 공지사항 알림 설정``", value = "``원하는 채널에서 /도움말 사용 후 아래의 버튼을 눌러서 설정할 수 있습니다.``", inline = False)
+    embed.add_field(name = "``🌷로스트아크 공지사항 알림 설정``", value = "``채널에서 /도움말 사용 후 아래의 버튼을 눌러서 설정할 수 있습니다.``", inline = False)
     components = [
         create_button(label = "알림 채널설정", style = 1, custom_id = 'commandNotice', disabled = False), 
         create_button(label = "알림 채널변경", style = 4, custom_id = 'commandNotice_n')
@@ -114,10 +114,10 @@ async def commandNotice_n(ctx: ComponentContext):
 async def help_(ctx: SlashContext):
     await ctx.defer(hidden=False)
     embed = discord.Embed(color = 0x2F3136)
-    embed.add_field(name = f"> ``🌷츄니 봇 개발자``", value = "> ``유나#2863``", inline = True)
+    embed.add_field(name = f"> ``🌷츄니 봇 개발자``", value = "> ``츄니#2863``", inline = True)
     embed.add_field(name = "> ``🌷함께 하는 서버``", value = f"> ``{len(Seagami.guilds)}개``", inline = True)
     embed.add_field(name = "> ``🌷사용 가능 명령어``", value = "> `` / 를 입력하세요.``", inline = True)
-    embed.add_field(name = "``🌷명령어 채널 설정``", value = "``원하는 채널에서 /명령어 사용 후 아래의 버튼을 눌러서 설정할 수 있습니다.``", inline = False)
+    embed.add_field(name = "``🌷명령어 채널 설정``", value = "``채널에서 /명령어 사용 후 아래의 버튼을 눌러서 설정할 수 있습니다.``", inline = False)
     components = [
         create_button(label = "명령어 채널설정", style = 1, custom_id = 'commandCommands', disabled = False), 
         create_button(label = "명령어 채널변경", style = 4, custom_id = 'commandCommands_n')
