@@ -174,32 +174,39 @@ async def commandSearch(ctx: SlashContext, 캐릭터명):
         command_channel = pickle.load(f)
     if ctx.channel.id in command_channel:
         try: 
-            resource = requests.get(f'https://lostark.game.onstove.com/Profile/Character/{캐릭터명}')
-            source = resource.text
-            soup = BeautifulSoup(source, 'lxml')
-            embed = discord.Embed(color = 0x2F3136)
-            embed.add_field(name = f"> ```🌷{캐릭터명}```", value = f"> ``🌷{soup.find('img', class_ = 'profile-character-info__img').attrs['alt']}``", inline = False)
-            embed.add_field(name = "```📕캐릭터 레벨```", value = f"``Lv. {soup.find('div', class_='level-info__item').text[8:]}``", inline = True)
-            embed.add_field(name = "```📕원정대 레벨```", value = f"``Lv. {soup.find('div', class_='level-info__expedition').text[9:]}``", inline = True)
-            embed.add_field(name = "```📕아이템 레벨```", value = f"``Lv. {soup.find('div', class_='level-info2__expedition').text[12:]}``", inline = True)
-            embed.add_field(name = "> ```🔯특성```", value = "> ``🔯펫 효과가 적용 된 특성입니다.``", inline = False)
-            embed.add_field(name = "```🔯치명```", value = f"``{soup.find('div', class_ = 'profile-ability-battle').select('span')[1].text}``", inline = True)
-            embed.add_field(name = "```🔯특화```", value = f"``{soup.find('div', class_ = 'profile-ability-battle').select('span')[3].text}``", inline = True)
-            embed.add_field(name = "```🔯제압```", value = f"``{soup.find('div', class_ = 'profile-ability-battle').select('span')[5].text}``", inline = True)
-            embed.add_field(name = "```🔯신속```", value = f"``{soup.find('div', class_ = 'profile-ability-battle').select('span')[7].text}``", inline = True)
-            embed.add_field(name = "```🔯인내```", value = f"``{soup.find('div', class_ = 'profile-ability-battle').select('span')[9].text}``", inline = True)
-            embed.add_field(name = "```🔯숙련```", value = f"``{soup.find('div', class_ = 'profile-ability-battle').select('span')[11].text}``", inline = True)
-            embed.add_field(name = "> ```👑각인```", value = "> ``👑현재 사용중인 각인입니다.``", inline = False)
-            for n in range(10):
-                try:
-                    embed.add_field(name = "```👑각인```", value = f"``{soup.find('div', class_ = 'profile-ability-engrave').select('span')[n].text}``", inline = True)
-                except Exception:
-                    break
-            components = [
-                create_button(label = "바로가기", style = 5, url = f'https://lostark.game.onstove.com/Profile/Character/{캐릭터명}')
-                ]
-            row = create_actionrow(*components)
-            await ctx.reply(embed = embed, components = [row])
+            for e in 캐릭터명.split(sep = ','):
+                resource = requests.get(f'https://lostark.game.onstove.com/Profile/Character/{e}')
+                source = resource.text
+                soup = BeautifulSoup(source, 'lxml')
+                embed = discord.Embed(color = 0x2F3136)
+                embed.add_field(name = f"> ```🌷{e}```", value = f"> ``🌷{soup.find('img', class_ = 'profile-character-info__img').attrs['alt']}``", inline = True)
+                embed.add_field(name = f"> ```📕아이템 레벨```", value = f"> ``📕Lv. {soup.find('div', class_='level-info2__expedition').text[12:]}``", inline = True)
+                embed.add_field(name = f"> ```📕무기 강화```", value = f"> ``📕단계 : 준비중입니다.``", inline = True)
+                if int(soup.find('div', class_ = 'profile-ability-battle').select('span')[1].text) >= 300:
+                    embed.add_field(name = "```🔯치명```", value = f"``{soup.find('div', class_ = 'profile-ability-battle').select('span')[1].text}``", inline = True)
+                if int(soup.find('div', class_ = 'profile-ability-battle').select('span')[3].text) >= 300:
+                    embed.add_field(name = "```🔯특화```", value = f"``{soup.find('div', class_ = 'profile-ability-battle').select('span')[3].text}``", inline = True)
+                if int(soup.find('div', class_ = 'profile-ability-battle').select('span')[5].text) >= 300:
+                    embed.add_field(name = "```🔯제압```", value = f"``{soup.find('div', class_ = 'profile-ability-battle').select('span')[5].text}``", inline = True)
+                if int(soup.find('div', class_ = 'profile-ability-battle').select('span')[7].text) >= 300:
+                    embed.add_field(name = "```🔯신속```", value = f"``{soup.find('div', class_ = 'profile-ability-battle').select('span')[7].text}``", inline = True)
+                if int(soup.find('div', class_ = 'profile-ability-battle').select('span')[9].text) >= 300:
+                    embed.add_field(name = "```🔯인내```", value = f"``{soup.find('div', class_ = 'profile-ability-battle').select('span')[9].text}``", inline = True)
+                if int(soup.find('div', class_ = 'profile-ability-battle').select('span')[11].text) >= 300:
+                    embed.add_field(name = "```🔯숙련```", value = f"``{soup.find('div', class_ = 'profile-ability-battle').select('span')[11].text}``", inline = True)
+                embed.add_field(name = "⠀", value = f"⠀", inline = True)
+                for n in range(10):
+                    try:
+                        embed.add_field(name = "```👑각인```", value = f"``{soup.find('div', class_ = 'profile-ability-engrave').select('span')[n].text}``", inline = True)
+                    except Exception:
+                        if n == 5 or n == 10:
+                            embed.add_field(name = "⠀", value = f"⠀", inline = True)
+                            break
+                    components = [
+                    create_button(label = "바로가기", style = 5, url = f'https://lostark.game.onstove.com/Profile/Character/{e}')
+                    ]
+                row = create_actionrow(*components)
+                await ctx.reply(embed = embed, components = [row])
         except Exception:
             await ctx.reply(content = '``🌷캐릭터 정보를 찾을 수 없습니다.``')
     else:
