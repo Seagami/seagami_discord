@@ -219,7 +219,7 @@ async def commandSearch(ctx: SlashContext, 캐릭터명):
                     row = create_actionrow(*components)
                     await ctx.reply(embed = embed, components = [row])
                 except Exception:
-                    await ctx.reply(content = f'``🌷캐릭터 : [{e}]의 정보를 찾을 수 없습니다. 올바르게 입력했는지 확인 해주세요.``')
+                    await ctx.reply(content = f'``🌷캐릭터[{e}]의 정보를 찾을 수 없습니다. 올바르게 입력했는지 확인 해주세요.``')
                     continue
     else:
         await ctx.reply(content = '``🌷해당 명령어는 이 채널에서 작동하지 않거나, 명령어 채널을 설정해 주셔야 합니다.``')
