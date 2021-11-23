@@ -174,10 +174,11 @@ async def commandSearch(ctx: SlashContext, 캐릭터명):
         command_channel = pickle.load(f)
     if ctx.channel.id in command_channel:
         if len(캐릭터명.split(sep = ',')) >= 9:
-            await ctx.reply(content = '``🌷최대 8캐릭만 검색 가능 합니다.``')
+            await ctx.reply(content = '``🌷최대 8캐릭터만 검색 가능 합니다.``')
         else:
             try: 
                 for e in 캐릭터명.split(sep = ','):
+                    count = []
                     resource = requests.get(f'https://lostark.game.onstove.com/Profile/Character/{e}')
                     source = resource.text
                     soup = BeautifulSoup(source, 'lxml')
@@ -185,19 +186,25 @@ async def commandSearch(ctx: SlashContext, 캐릭터명):
                     embed.add_field(name = f"> ```🌷{e}```", value = f"> ``🌷{soup.find('img', class_ = 'profile-character-info__img').attrs['alt']}``", inline = True)
                     embed.add_field(name = f"> ```📕아이템 레벨```", value = f"> ``📕Lv. {soup.find('div', class_='level-info2__expedition').text[12:]}``", inline = True)
                     embed.add_field(name = f"> ```📕무기 강화```", value = f"> ``📕단계 : 준비중입니다.``", inline = True)
-                    if int(soup.find('div', class_ = 'profile-ability-battle').select('span')[1].text) >= 400:
-                        embed.add_field(name = "```🔯치명```", value = f"``{soup.find('div', class_ = 'profile-ability-battle').select('span')[1].text}``", inline = True)
-                    if int(soup.find('div', class_ = 'profile-ability-battle').select('span')[3].text) >= 400:
-                        embed.add_field(name = "```🔯특화```", value = f"``{soup.find('div', class_ = 'profile-ability-battle').select('span')[3].text}``", inline = True)
-                    if int(soup.find('div', class_ = 'profile-ability-battle').select('span')[5].text) >= 400:
-                        embed.add_field(name = "```🔯제압```", value = f"``{soup.find('div', class_ = 'profile-ability-battle').select('span')[5].text}``", inline = True)
-                    if int(soup.find('div', class_ = 'profile-ability-battle').select('span')[7].text) >= 400:
-                        embed.add_field(name = "```🔯신속```", value = f"``{soup.find('div', class_ = 'profile-ability-battle').select('span')[7].text}``", inline = True)
-                    if int(soup.find('div', class_ = 'profile-ability-battle').select('span')[9].text) >= 400:
-                        embed.add_field(name = "```🔯인내```", value = f"``{soup.find('div', class_ = 'profile-ability-battle').select('span')[9].text}``", inline = True)
-                    if int(soup.find('div', class_ = 'profile-ability-battle').select('span')[11].text) >= 400:
-                        embed.add_field(name = "```🔯숙련```", value = f"``{soup.find('div', class_ = 'profile-ability-battle').select('span')[11].text}``", inline = True)
-                    embed.add_field(name = "⠀", value = f"⠀", inline = True)
+                    for x in [1, 3, 5, 7, 9, 11]:
+                        if int(soup.find('div', class_ = 'profile-ability-battle').select('span')[x].text) >= 150:
+                            count.append(x)
+                            if x == 1:
+                                embed.add_field(name = '```🔯치명```', value = f"``{soup.find('div', class_ = 'profile-ability-battle').select('span')[x].text}``")
+                            elif x == 3:
+                                embed.add_field(name = '```🔯특화```', value = f"``{soup.find('div', class_ = 'profile-ability-battle').select('span')[x].text}``")
+                            elif x == 5:
+                                embed.add_field(name = '```🔯제압```', value = f"``{soup.find('div', class_ = 'profile-ability-battle').select('span')[x].text}``")
+                            elif x == 7:
+                                embed.add_field(name = '```🔯신속```', value = f"``{soup.find('div', class_ = 'profile-ability-battle').select('span')[x].text}``")
+                            elif x == 9:
+                                embed.add_field(name = '```🔯인내```', value = f"``{soup.find('div', class_ = 'profile-ability-battle').select('span')[x].text}``")
+                            elif x == 11:
+                                embed.add_field(name = '```🔯숙련```', value = f"``{soup.find('div', class_ = 'profile-ability-battle').select('span')[x].text}``")
+                        else:
+                            continue
+                    if len(count) == 2 or len(count) == 5:
+                        embed.add_field(name = "⠀", value = f"⠀", inline = True)
                     for n in range(10):
                         try:
                             embed.add_field(name = "```👑각인```", value = f"``{soup.find('div', class_ = 'profile-ability-engrave').select('span')[n].text}``", inline = True)
