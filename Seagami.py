@@ -181,11 +181,12 @@ async def commandSearch(ctx: SlashContext, 캐릭터명):
                     count = []
                     resource = requests.get(f'https://lostark.game.onstove.com/Profile/Character/{e}')
                     source = resource.text
+                    k = re.findall(r'"value": "<P ALIGN=\'CENTER\'><FONT COLOR=\'#FA5D00\'>(.+?)</FONT></P>"', source, re.S)
                     soup = BeautifulSoup(source, 'lxml')
                     embed = discord.Embed(color = 0x2F3136)
-                    embed.add_field(name = f"> ```🌷{e}```", value = f"> ``🌷{soup.find('img', class_ = 'profile-character-info__img').attrs['alt']}``", inline = True)
-                    embed.add_field(name = f"> ```📕아이템 레벨```", value = f"> ``📕Lv. {soup.find('div', class_='level-info2__expedition').text[12:]}``", inline = True)
-                    embed.add_field(name = f"> ```📕무기 강화```", value = f"> ``📕단계 : 준비중입니다.``", inline = True)
+                    embed.add_field(name = f"> ```🌷{e}```", value = f"> ``{soup.find('img', class_ = 'profile-character-info__img').attrs['alt']}``", inline = True)
+                    embed.add_field(name = f"> ```📕아이템 레벨```", value = f"> ``Lv. {soup.find('div', class_='level-info2__expedition').text[12:]}``", inline = True)
+                    embed.add_field(name = f"> ```📕무기 강화```", value = f"> ``{k[0]}``", inline = True)
                     for x in [1, 3, 5, 7, 9, 11]:
                         if int(soup.find('div', class_ = 'profile-ability-battle').select('span')[x].text) >= 150:
                             count.append(x)
