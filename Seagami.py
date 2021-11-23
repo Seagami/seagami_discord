@@ -181,12 +181,25 @@ async def commandSearch(ctx: SlashContext, 캐릭터명):
                     count = []
                     resource = requests.get(f'https://lostark.game.onstove.com/Profile/Character/{e}')
                     source = resource.text
-                    k = re.findall(r'"value": "<P ALIGN=\'CENTER\'><FONT COLOR=\'#FA5D00\'>(.+?)</FONT></P>"', source, re.S)
                     soup = BeautifulSoup(source, 'lxml')
                     embed = discord.Embed(color = 0x2F3136)
                     embed.add_field(name = f"> ```🌷{e}```", value = f"> ``{soup.find('img', class_ = 'profile-character-info__img').attrs['alt']}``", inline = True)
                     embed.add_field(name = f"> ```📕아이템 레벨```", value = f"> ``Lv. {soup.find('div', class_='level-info2__expedition').text[12:]}``", inline = True)
-                    embed.add_field(name = f"> ```📕무기 강화```", value = f"> ``{k[0]}``", inline = True)
+                    try:
+                        if int(soup.find('div', class_ = 'slot6').attrs['data-grade']) == 6:
+                            k = re.findall(r'"value": "<P ALIGN=\'CENTER\'><FONT COLOR=\'#E3C7A1\'>(.+?)</FONT></P>"', source, re.S)
+                            embed.add_field(name = f"> ```📕무기 강화```", value = f"> ``{k[0]}``", inline = True)
+                        elif int(soup.find('div', class_ = 'slot6').attrs['data-grade']) == 5:
+                            k_1 = re.findall(r'"value": "<P ALIGN=\'CENTER\'><FONT COLOR=\'#FA5D00\'>(.+?)</FONT></P>"', source, re.S)
+                            embed.add_field(name = f"> ```📕무기 강화```", value = f"> ``{k_1[0]}``", inline = True)
+                        elif int(soup.find('div', class_ = 'slot6').attrs['data-grade']) == 4:
+                            k_2 = re.findall(r'"value": "<P ALIGN=\'CENTER\'><FONT COLOR=\'#F99200\'>(.+?)</FONT></P>"', source, re.S)
+                            embed.add_field(name = f"> ```📕무기 강화```", value = f"> ``{k_2[0]}``", inline = True)
+                        elif int(soup.find('div', class_ = 'slot6').attrs['data-grade']) == 3:
+                            k_3 = re.findall(r'"value": "<P ALIGN=\'CENTER\'><FONT COLOR=\'#ce43fc\'>(.+?)</FONT></P>"', source, re.S)
+                            embed.add_field(name = f"> ```📕무기 강화```", value = f"> ``{k_3[0]}``", inline = True)
+                    except:
+                        pass
                     for x in [1, 3, 5, 7, 9, 11]:
                         if int(soup.find('div', class_ = 'profile-ability-battle').select('span')[x].text) >= 150:
                             count.append(x)
@@ -219,7 +232,7 @@ async def commandSearch(ctx: SlashContext, 캐릭터명):
                     row = create_actionrow(*components)
                     await ctx.reply(embed = embed, components = [row])
                 except Exception:
-                    await ctx.reply(content = f'``🌷캐릭터[{e}]의 정보를 찾을 수 없습니다. 올바르게 입력했는지 확인 해주세요.``')
+                    await ctx.reply(content = f'``🌷캐릭터 : [{e}]의 정보를 찾을 수 없습니다. 올바르게 입력했는지 확인 해주세요.``')
                     continue
     else:
         await ctx.reply(content = '``🌷해당 명령어는 이 채널에서 작동하지 않거나, 명령어 채널을 설정해 주셔야 합니다.``')
