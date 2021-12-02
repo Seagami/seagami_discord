@@ -186,56 +186,56 @@ async def commandSearch(ctx: SlashContext, 캐릭터명):
                     embed.add_field(name = f"> ```🌷{e}```", value = f"> ``{soup.find('img', class_ = 'profile-character-info__img').attrs['alt']}``", inline = True)
                     embed.add_field(name = f"> ```📕아이템 레벨```", value = f"> ``Lv. {soup.find('div', class_='level-info2__expedition').text[12:]}``", inline = True)
                     if int(soup.find('div', class_ = 'slot6').attrs['data-grade']) == 6:
-                            k = re.findall(r'"value": "<P ALIGN=\'CENTER\'><FONT COLOR=\'#E3C7A1\'>(.+?)</FONT></P>"', source, re.S)
-                            for m in k:
-                                if '+' in m:
-                                    v = []
-                                    v.append(m)
-                                    embed.add_field(name = f"> ```📕무기 강화```", value = f"> ``{v[0]}``", inline = True)
-                                    break
-                                else:
-                                    continue
-                        elif int(soup.find('div', class_ = 'slot6').attrs['data-grade']) == 5:
-                            k_1 = re.findall(r'"value": "<P ALIGN=\'CENTER\'><FONT COLOR=\'#FA5D00\'>(.+?)</FONT></P>"', source, re.S)
-                            for m in k_1:
-                                if '+' in m:
-                                    v = []
-                                    v.append(m)
-                                    embed.add_field(name = f"> ```📕무기 강화```", value = f"> ``{v[0]}``", inline = True)
-                                    break
-                                else:
-                                    continue
-                        elif int(soup.find('div', class_ = 'slot6').attrs['data-grade']) == 4:
-                            k_2 = re.findall(r'"value": "<P ALIGN=\'CENTER\'><FONT COLOR=\'#F99200\'>(.+?)</FONT></P>"', source, re.S)
-                            for m in k_2:
-                                if '+' in m:
-                                    v = []
-                                    v.append(m)
-                                    embed.add_field(name = f"> ```📕무기 강화```", value = f"> ``{v[0]}``", inline = True)
-                                    break
-                                else:
-                                    continue
-                        elif int(soup.find('div', class_ = 'slot6').attrs['data-grade']) == 3:
-                            k_3 = re.findall(r'"value": "<P ALIGN=\'CENTER\'><FONT COLOR=\'#ce43fc\'>(.+?)</FONT></P>"', source, re.S)
-                            for m in k_3:
-                                if '+' in m:
-                                    v = []
-                                    v.append(m)
-                                    embed.add_field(name = f"> ```📕무기 강화```", value = f"> ``{v[0]}``", inline = True)
-                                    break
-                                else:
-                                    continue
-                        elif int(soup.find('div', class_ = 'slot6').attrs['data-grade']) == 2:
-                            k_4 = re.findall(r'"value": "<P ALIGN=\'CENTER\'><FONT COLOR=\'#00B0FA\'>(.+?)</FONT></P>"', source, re.S)
-                            for m in k_4:
-                                if '+' in m:
-                                    v = []
-                                    v.append(m)
-                                    embed.add_field(name = f"> ```📕무기 강화```", value = f"> ``{v[0]}``", inline = True)
-                                    break
-                                else:
-                                    continue
-                    except:
+                        k = re.findall(r'"value": "<P ALIGN=\'CENTER\'><FONT COLOR=\'#E3C7A1\'>(.+?)</FONT></P>"', source, re.S)
+                        for m in k:
+                            if '+' in m:
+                                v = []
+                                v.append(m)
+                                embed.add_field(name = f"> ```📕무기 강화```", value = f"> ``{v[0]}``", inline = True)
+                                break
+                            else:
+                                continue
+                    elif int(soup.find('div', class_ = 'slot6').attrs['data-grade']) == 5:
+                        k_1 = re.findall(r'"value": "<P ALIGN=\'CENTER\'><FONT COLOR=\'#FA5D00\'>(.+?)</FONT></P>"', source, re.S)
+                        for m in k_1:
+                            if '+' in m:
+                                v = []
+                                v.append(m)
+                                embed.add_field(name = f"> ```📕무기 강화```", value = f"> ``{v[0]}``", inline = True)
+                                break
+                            else:
+                                continue
+                    elif int(soup.find('div', class_ = 'slot6').attrs['data-grade']) == 4:
+                        k_2 = re.findall(r'"value": "<P ALIGN=\'CENTER\'><FONT COLOR=\'#F99200\'>(.+?)</FONT></P>"', source, re.S)
+                        for m in k_2:
+                            if '+' in m:
+                                v = []
+                                v.append(m)
+                                embed.add_field(name = f"> ```📕무기 강화```", value = f"> ``{v[0]}``", inline = True)
+                                break
+                            else:
+                                continue
+                    elif int(soup.find('div', class_ = 'slot6').attrs['data-grade']) == 3:
+                        k_3 = re.findall(r'"value": "<P ALIGN=\'CENTER\'><FONT COLOR=\'#ce43fc\'>(.+?)</FONT></P>"', source, re.S)
+                        for m in k_3:
+                            if '+' in m:
+                                v = []
+                                v.append(m)
+                                embed.add_field(name = f"> ```📕무기 강화```", value = f"> ``{v[0]}``", inline = True)
+                                break
+                            else:
+                                continue
+                    elif int(soup.find('div', class_ = 'slot6').attrs['data-grade']) == 2:
+                        k_4 = re.findall(r'"value": "<P ALIGN=\'CENTER\'><FONT COLOR=\'#00B0FA\'>(.+?)</FONT></P>"', source, re.S)
+                        for m in k_4:
+                            if '+' in m:
+                                v = []
+                                v.append(m)
+                                embed.add_field(name = f"> ```📕무기 강화```", value = f"> ``{v[0]}``", inline = True)
+                                break
+                            else:
+                                continue
+                    else:
                         embed.add_field(name = f"> ```📕무기 강화```", value = f"> ``데이터가 없습니다.``", inline = True)
                     for x in [1, 3, 5, 7, 9, 11]:
                         if int(soup.find('div', class_ = 'profile-ability-battle').select('span')[x].text) >= 150:
