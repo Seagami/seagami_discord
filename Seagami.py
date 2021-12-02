@@ -174,7 +174,7 @@ async def commandSearch(ctx: SlashContext, 캐릭터명):
         command_channel = pickle.load(f)
     if ctx.channel.id in command_channel:
         if len(캐릭터명.split(sep = ',')) >= 9:
-            await ctx.reply(content = '``🌷최대 8캐릭터만 검색 가능 합니다.``')
+            await ctx.reply(content = '``🌷한번에 최대 8캐릭터까지 검색 가능 합니다.``')
         else: 
             for e in 캐릭터명.split(sep = ','):
                 try:
@@ -185,22 +185,56 @@ async def commandSearch(ctx: SlashContext, 캐릭터명):
                     embed = discord.Embed(color = 0x2F3136)
                     embed.add_field(name = f"> ```🌷{e}```", value = f"> ``{soup.find('img', class_ = 'profile-character-info__img').attrs['alt']}``", inline = True)
                     embed.add_field(name = f"> ```📕아이템 레벨```", value = f"> ``Lv. {soup.find('div', class_='level-info2__expedition').text[12:]}``", inline = True)
-                    try:
-                        if int(soup.find('div', class_ = 'slot6').attrs['data-grade']) == 6:
+                    if int(soup.find('div', class_ = 'slot6').attrs['data-grade']) == 6:
                             k = re.findall(r'"value": "<P ALIGN=\'CENTER\'><FONT COLOR=\'#E3C7A1\'>(.+?)</FONT></P>"', source, re.S)
-                            embed.add_field(name = f"> ```📕무기 강화```", value = f"> ``{k[0]}``", inline = True)
+                            for m in k:
+                                if '+' in m:
+                                    v = []
+                                    v.append(m)
+                                    embed.add_field(name = f"> ```📕무기 강화```", value = f"> ``{v[0]}``", inline = True)
+                                    break
+                                else:
+                                    continue
                         elif int(soup.find('div', class_ = 'slot6').attrs['data-grade']) == 5:
                             k_1 = re.findall(r'"value": "<P ALIGN=\'CENTER\'><FONT COLOR=\'#FA5D00\'>(.+?)</FONT></P>"', source, re.S)
-                            embed.add_field(name = f"> ```📕무기 강화```", value = f"> ``{k_1[0]}``", inline = True)
+                            for m in k_1:
+                                if '+' in m:
+                                    v = []
+                                    v.append(m)
+                                    embed.add_field(name = f"> ```📕무기 강화```", value = f"> ``{v[0]}``", inline = True)
+                                    break
+                                else:
+                                    continue
                         elif int(soup.find('div', class_ = 'slot6').attrs['data-grade']) == 4:
                             k_2 = re.findall(r'"value": "<P ALIGN=\'CENTER\'><FONT COLOR=\'#F99200\'>(.+?)</FONT></P>"', source, re.S)
-                            embed.add_field(name = f"> ```📕무기 강화```", value = f"> ``{k_2[0]}``", inline = True)
+                            for m in k_2:
+                                if '+' in m:
+                                    v = []
+                                    v.append(m)
+                                    embed.add_field(name = f"> ```📕무기 강화```", value = f"> ``{v[0]}``", inline = True)
+                                    break
+                                else:
+                                    continue
                         elif int(soup.find('div', class_ = 'slot6').attrs['data-grade']) == 3:
                             k_3 = re.findall(r'"value": "<P ALIGN=\'CENTER\'><FONT COLOR=\'#ce43fc\'>(.+?)</FONT></P>"', source, re.S)
-                            embed.add_field(name = f"> ```📕무기 강화```", value = f"> ``{k_3[0]}``", inline = True)
+                            for m in k_3:
+                                if '+' in m:
+                                    v = []
+                                    v.append(m)
+                                    embed.add_field(name = f"> ```📕무기 강화```", value = f"> ``{v[0]}``", inline = True)
+                                    break
+                                else:
+                                    continue
                         elif int(soup.find('div', class_ = 'slot6').attrs['data-grade']) == 2:
                             k_4 = re.findall(r'"value": "<P ALIGN=\'CENTER\'><FONT COLOR=\'#00B0FA\'>(.+?)</FONT></P>"', source, re.S)
-                            embed.add_field(name = f"> ```📕무기 강화```", value = f"> ``{k_4[0]}``", inline = True)
+                            for m in k_4:
+                                if '+' in m:
+                                    v = []
+                                    v.append(m)
+                                    embed.add_field(name = f"> ```📕무기 강화```", value = f"> ``{v[0]}``", inline = True)
+                                    break
+                                else:
+                                    continue
                     except:
                         embed.add_field(name = f"> ```📕무기 강화```", value = f"> ``데이터가 없습니다.``", inline = True)
                     for x in [1, 3, 5, 7, 9, 11]:
@@ -420,6 +454,13 @@ async def commandSelect_m(ctx: ComponentContext):
     try:
         with open(f'userData/{ctx.author.id}.bin', 'rb') as f:
             userData = pickle.load(f)
+        if userData['num'] == 100:
+            components = [
+            create_button(label = "자랑하기", style = 3, custom_id = 'commandData'),
+            create_button(label = "초기화", style = 4, custom_id = 'commandData_n')
+            ]
+            row_m = create_actionrow(*components)
+            await ctx.edit_origin(content = '``🌷현재 품질이 이미 최고 단계 입니다.``', components = [row_m])
         if userData['num'] < z_1:
             userData['count'] = userData['count'] + 1
             components = [
@@ -454,9 +495,16 @@ async def commandSelect_mm(ctx: ComponentContext):
     await ctx.defer(edit_origin = True)
     with open(f'userData/{ctx.author.id}.bin', 'rb') as f:
         userData = pickle.load(f)
+    if userData['num'] == 100:
+        components = [
+        create_button(label = "자랑하기", style = 3, custom_id = 'commandData'),
+        create_button(label = "초기화", style = 4, custom_id = 'commandData_n')
+        ]
+        row_m = create_actionrow(*components)
+        await ctx.edit_origin(content = '``🌷현재 품질이 이미 최고 단계 입니다.``', components = [row_m])
     try:
         n = 0
-        while n < 100:
+        while n <= 100:
             n = n + 1
             z = random.choices(
                 [m.a, m.a_1, m.a_2, m.a_3, m.a_4, m.a_5, m.a_6, m.a_7, m.a_8, m.a_9], 
@@ -475,15 +523,15 @@ async def commandSelect_mm(ctx: ComponentContext):
                 with open(f'userData/{ctx.author.id}.bin', 'wb') as f: 
                     pickle.dump(userData_a, f)
                 break
-        if n == 100:
+        if n == 101:
             components_new = [
             create_button(label = "업그레이드", style = 1, custom_id = 'commandUser_n'),
             create_button(label = "자랑하기", style = 3, custom_id = 'commandData'),
             create_button(label = "초기화", style = 4, custom_id = 'commandData_n')
             ]
             row_new = create_actionrow(*components_new)
-            await ctx.edit_origin(content = f'``🌷업그레이드 실패({userData["f_count"] + n}회) 현재 품질 -> {userData["num"]}``', components = [row_new])
-            userData_e = {'f_count' : userData['f_count'] + n, 'count' : userData['count'] + n, 'num': userData["num"]}
+            await ctx.edit_origin(content = f'``🌷업그레이드 실패({userData["f_count"] + n-1}회) 현재 품질 -> {userData["num"]}``', components = [row_new])
+            userData_e = {'f_count' : userData['f_count'] + n-1, 'count' : userData['count'] + n-1, 'num': userData["num"]}
             with open(f'userData/{ctx.author.id}.bin', 'wb') as f: 
                 pickle.dump(userData_e, f)
     except:
@@ -494,9 +542,16 @@ async def commandSelect_mmm(ctx: ComponentContext):
     await ctx.defer(edit_origin = True)
     with open(f'userData/{ctx.author.id}.bin', 'rb') as f:
         userData = pickle.load(f)
+    if userData['num'] == 100:
+        components = [
+        create_button(label = "자랑하기", style = 3, custom_id = 'commandData'),
+        create_button(label = "초기화", style = 4, custom_id = 'commandData_n')
+        ]
+        row_m = create_actionrow(*components)
+        await ctx.edit_origin(content = '``🌷현재 품질이 이미 최고 단계 입니다.``', components = [row_m])
     try:
         n = 0
-        while n < 1000:
+        while n <= 1000:
             n = n + 1
             z = random.choices(
                 [m.a, m.a_1, m.a_2, m.a_3, m.a_4, m.a_5, m.a_6, m.a_7, m.a_8, m.a_9], 
@@ -515,15 +570,15 @@ async def commandSelect_mmm(ctx: ComponentContext):
                 with open(f'userData/{ctx.author.id}.bin', 'wb') as f: 
                     pickle.dump(userData_a, f)
                 break
-        if n == 1000:
+        if n == 1001:
             components_new = [
             create_button(label = "업그레이드", style = 1, custom_id = 'commandUser_n'),
             create_button(label = "자랑하기", style = 3, custom_id = 'commandData'),
             create_button(label = "초기화", style = 4, custom_id = 'commandData_n')
             ]
             row_new = create_actionrow(*components_new)
-            await ctx.edit_origin(content = f'``🌷업그레이드 실패({userData["f_count"] + n}회) 현재 품질 -> {userData["num"]}``', components = [row_new])
-            userData_e = {'f_count' : userData['f_count'] + n, 'count' : userData['count'] + n, 'num': userData["num"]}
+            await ctx.edit_origin(content = f'``🌷업그레이드 실패({userData["f_count"] + n-1}회) 현재 품질 -> {userData["num"]}``', components = [row_new])
+            userData_e = {'f_count' : userData['f_count'] + n-1, 'count' : userData['count'] + n-1, 'num': userData["num"]}
             with open(f'userData/{ctx.author.id}.bin', 'wb') as f: 
                 pickle.dump(userData_e, f)
     except:
