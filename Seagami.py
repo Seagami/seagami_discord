@@ -279,7 +279,7 @@ async def commandSearch(ctx: SlashContext, 캐릭터명):
                     row = create_actionrow(*components)
                     await ctx.reply(embed = embed, components = [row])
                 except Exception:
-                    await ctx.reply(content = f'``🌷[{e}]의 정보를 찾을 수 없습니다. 올바르게 입력했는지 확인 해주세요.``')
+                    await ctx.reply(content = f'``🌷{e}의 정보를 찾을 수 없습니다. 올바르게 입력했는지 확인 해주세요.``')
                     continue
     else:
         await ctx.reply(content = '``🌷해당 명령어는 이 채널에서 작동하지 않거나, 명령어 채널을 설정해 주셔야 합니다.``')
@@ -620,4 +620,1158 @@ async def random_select(ctx: SlashContext):
     else:
         await ctx.reply('``🌷주사위를 던져 숫자 {}이(가) 나왔습니다.``'.format(num)) 
 
+
+@Slash.slash(name="등록", description="원정대에 있는 캐릭터의 닉네임을 이용해 모든 캐릭터를 등록합니다.", guild_ids = [885816410616520746])
+async def test(ctx: SlashContext, 캐릭터명):
+    await ctx.defer(hidden = True)
+    try:
+        user = requests.get(f'https://lostark.game.onstove.com/Profile/Character/{캐릭터명}')
+        soup = BeautifulSoup(user.text, 'lxml')
+        user_Data = soup.find_all('ul', 'profile-character-list__char')
+        userName = re.findall(r'<span>(.+?)</span>', str(user_Data))
+    except:
+        await ctx.reply('``🌷캐릭터를 찾을 수 없습니다.``')
+    
+    if os.path.isdir(f'{ctx.author.id}') is True:
+        pass
+    else:
+        os.makedirs(f'{ctx.author.id}')
+    for name in userName:
+        try:
+            userData = {
+                '캐릭터명' : f'{name}',
+                '가디언 토벌' : '기록 없음',
+                '카오스 던전' : '기록 없음',
+                '발탄' : '기록 없음',
+                '비아키스' : '기록 없음',
+                '쿠크세이튼' : '기록 없음',
+                '아브렐슈드' : '기록 없음',
+                '아르고스' : '기록 없음',
+                '도전 어비스 던전' : '기록 없음',
+                '도전 가디언 토벌' : '기록 없음'
+                }
+            with open(f'{ctx.author.id}/{name}.bin', 'wb') as f:
+                pickle.dump(userData, f)
+            with open(f'{ctx.author.id}/980113.bin', 'wb') as f:
+                pickle.dump(f)
+        except:
+            continue
+    await ctx.reply(content = '``🌷원정대 등록이 완료되었습니다. 잘못 등록하셨을 경우, 삭제 명령어를 이용해주세요.``')
+
+
+@Slash.slash(name="삭제", description="등록된 원정대의 모든 캐릭터를 삭제합니다.", guild_ids = [885816410616520746])
+async def test_1234124(ctx: SlashContext):
+    await ctx.defer(hidden = True)
+    try:
+        dir = f'{ctx.author.id}'
+        dirName = os.listdir(dir)
+        for item in dirName:
+            if item.endswith('.bin'):
+                os.remove(os.path.join(dir, item))
+        await ctx.reply(content = '``🌷등록된 원정대가 정상적으로 삭제 되었습니다.``')
+    except:
+        await ctx.reply(content = '``🌷오류가 발생하였습니다. 등록이 되지 않은 원정대 입니다.``')
+
+
+@Slash.slash(name="컨텐츠", description="등록된 원정대의 모든 캐릭터의 컨텐츠를 관리 할 수 있습니다.", guild_ids = [885816410616520746])
+async def test_test(ctx: SlashContext):
+    await ctx.defer(hidden = True)
+    try:
+        userDataList = os.listdir(f'{ctx.author.id}')
+        userDataList.remove('980113.bin')
+        select = create_select(
+            options = [
+                create_select_option("defult", value = "defult")
+                ], 
+                placeholder="캐릭터를 선택하세요.",
+                custom_id = 'check_user'
+                )
+        for n in userDataList:
+            try:
+                select['options'].append((create_select_option(f"{n[:-4]}", value = f"{n[:-4]}", description = f'등록된 캐릭터 입니다.')))
+            except:
+                continue
+        del select['options'][0]
+        row = create_actionrow(select)
+        await ctx.reply(content = '``🌷캐릭터를 선택 해주세요.``', components = [row])
+    except:
+        await ctx.reply('``🌷등록되지 않은 원정대 입니다. 이용하시려면 등록 명령어로 등록을 진행 해주세요.``')
+
+
+@Slash.component_callback()
+async def check_user(ctx: SlashContext):
+    await ctx.defer(edit_origin = True)
+    resource = requests.get(f'https://lostark.game.onstove.com/Profile/Character/{ctx.selected_options[0]}')
+    source = resource.text
+    soup = BeautifulSoup(source, 'lxml')
+    components = [
+        create_button(label= '일일', style = 3, custom_id = 'user_date'),
+        create_button(label = '주간', style = 1, custom_id = 'user_week'),
+        create_button(label = '변경', style = 2, custom_id = 'user_change'),
+        create_button(label = '초기화', style = 4, custom_id = 'user_reset')
+        ]
+    row = create_actionrow(*components)
+    with open(f'{ctx.author.id}/{ctx.selected_options[0]}.bin', 'rb') as f:
+        userData = pickle.load(f)
+    embed = discord.Embed(color = 0x2F3136)
+    embed.add_field(name = f"> ``🌷{ctx.selected_options[0]}``", value = f"> ``{soup.find('img', class_ = 'profile-character-info__img').attrs['alt']}``", inline = True)
+    embed.add_field(name = f"> ``📕가디언 토벌``", value = f"> ``{userData['가디언 토벌']}``", inline = True)
+    embed.add_field(name = f"> ``📕카오스 던전``", value = f"> ``{userData['카오스 던전']}``", inline = True)
+    embed.add_field(name = f"``🔯발탄``", value = f"``{userData['발탄']}``", inline = True)
+    embed.add_field(name = f"``🔯비아키스``", value = f"``{userData['비아키스']}``", inline = True)
+    embed.add_field(name = f"``🔯쿠크세이튼``", value = f"``{userData['쿠크세이튼']}``", inline = True)
+    embed.add_field(name = f"``🔯아브렐슈드``", value = f"``{userData['아브렐슈드']}``", inline = True)
+    embed.add_field(name = f"``🔯아르고스``", value = f"``{userData['아르고스']}``", inline = True)
+    embed.add_field(name = f"⠀", value = f"⠀", inline = True)
+    embed.add_field(name = f"``👑도전 어비스 던전``", value = f"``{userData['도전 어비스 던전']}``", inline = True)
+    embed.add_field(name = f"``👑도전 가디언 토벌``", value = f"``{userData['도전 가디언 토벌']}``", inline = True)
+    await ctx.edit_origin(content = '``🌷해당 캐릭터의 컨텐츠 진행 정보입니다.``', embed = embed, components = [row])
+    useropen = {
+        '마지막으로 저장된 캐릭터' : f'{ctx.selected_options[0]}'
+        }
+    with open(f'{ctx.author.id}/980113.bin', 'wb') as f:
+        pickle.dump(useropen, f)
+
+
+@Slash.component_callback()
+async def user_change(ctx: SlashContext):
+    await ctx.defer(edit_origin = True)
+    try:
+        userDataList = os.listdir(f'{ctx.author.id}')
+        userDataList.remove('980113.bin')
+        select = create_select(
+            options = [
+                create_select_option("defult", value = "defult")
+                ], 
+                placeholder="캐릭터를 선택하세요.",
+                custom_id = 'check_user'
+                )
+        for n in userDataList:
+            try:
+                select['options'].append((create_select_option(f"{n[:-4]}", value = f"{n[:-4]}", description = f'등록된 캐릭터 입니다.')))
+            except:
+                continue
+        del select['options'][0]
+        row = create_actionrow(select)
+        await ctx.edit_origin(content = '``🌷변경을 원하는 캐릭터를 선택 해주세요.``', components = [row])
+    except:
+        await ctx.edit_origin(content = '``🌷오류가 발생하였습니다.``')
+
+
+@Slash.component_callback()
+async def user_reset(ctx: SlashContext):
+    await ctx.defer(edit_origin = True)
+    try:
+        userDataList = os.listdir(f'{ctx.author.id}')
+        userDataList.remove('980113.bin')
+        select = create_select(
+            options = [
+                create_select_option("defult", value = "defult")
+                ], 
+                placeholder = "초기화 할 캐릭터를 선택하세요.",
+                min_values = 1,
+                custom_id = 'user_selectDel'
+                )
+        for n in userDataList:
+            try:
+                select['options'].append((create_select_option(f"{n[:-4]}", value = f"{n[:-4]}", description = f'등록된 캐릭터 입니다.')))
+            except:
+                continue
+        del select['options'][0]
+        row = create_actionrow(select)
+        await ctx.edit_origin(content = '``🌷초기화를 원하는 캐릭터를 선택 해주세요.``', components = [row])
+    except:
+        await ctx.edit_origin(content = '``🌷오류가 발생하였습니다.``')
+
+
+@Slash.component_callback()
+async def user_selectDel(ctx: SlashContext):
+    await ctx.defer(edit_origin = True)
+    try:
+        components = [
+            create_button(label= '일일', style = 4, custom_id = 'del_date'),
+            create_button(label = '주간', style = 4, custom_id = 'del_week'),
+            create_button(label = '모두', style = 4, custom_id = 'del_all'),
+            create_button(label = '취소', style = 4, custom_id = 'del_cancle')
+            ]
+        row = create_actionrow(*components)
+        useropen = {
+            '마지막으로 저장된 캐릭터' : f'{ctx.selected_options[0]}'
+            }
+        with open(f'{ctx.author.id}/980113.bin', 'wb') as f:
+            pickle.dump(useropen, f)
+        await ctx.edit_origin(content = '``🌷초기화를 원하시는 컨텐츠를 선택 해주세요.``', components = [row])
+    except:
+        await ctx.edit_origin(content = '``🌷오류가 발생하였습니다.``')
+
+
+@Slash.component_callback()
+async def del_cancle(ctx: SlashContext):
+    await ctx.defer(edit_origin = True)
+    components = [
+        create_button(label= '일일', style = 3, custom_id = 'user_date'),
+        create_button(label = '주간', style = 1, custom_id = 'user_week'),
+        create_button(label = '변경', style = 2, custom_id = 'user_change'),
+        create_button(label = '초기화', style = 4, custom_id = 'user_reset')
+        ]
+    row = create_actionrow(*components)
+    await ctx.edit_origin(content = '``🌷해당 캐릭터의 컨텐츠 초기화를 취소 하였습니다.``', components = [row])
+
+
+@Slash.component_callback()
+async def del_week(ctx: SlashContext):
+    await ctx.defer(edit_origin = True)
+    with open(f'{ctx.author.id}/980113.bin', 'rb') as f:
+        user = pickle.load(f)
+    resource = requests.get(f'https://lostark.game.onstove.com/Profile/Character/{user["마지막으로 저장된 캐릭터"]}')
+    source = resource.text
+    soup = BeautifulSoup(source, 'lxml')
+    with open(f'{ctx.author.id}/{user["마지막으로 저장된 캐릭터"]}.bin', 'rb') as f:
+        userData_change = pickle.load(f)
+    userData_change['발탄'] = '기록 없음'
+    userData_change['비아키스'] = '기록 없음'
+    userData_change['쿠크세이튼'] = '기록 없음'
+    userData_change['아브렐슈드'] = '기록 없음'
+    userData_change['아르고스'] = '기록 없음'
+    userData_change['도전 어비스 던전'] = '기록 없음'
+    userData_change['도전 가디언 토벌'] = '기록 없음'
+    try:
+        with open(f'{ctx.author.id}/{user["마지막으로 저장된 캐릭터"]}.bin', 'wb') as f:
+            pickle.dump(userData_change, f)
+        with open(f'{ctx.author.id}/{user["마지막으로 저장된 캐릭터"]}.bin', 'rb') as f:
+            userData = pickle.load(f)
+        components = [
+        create_button(label= '일일', style = 3, custom_id = 'user_date'),
+        create_button(label = '주간', style = 1, custom_id = 'user_week'),
+        create_button(label = '변경', style = 2, custom_id = 'user_change'),
+        create_button(label = '초기화', style = 4, custom_id = 'user_reset')
+        ]
+        row = create_actionrow(*components)
+        embed = discord.Embed(color = 0x2F3136)
+        embed.add_field(name = f"> ``🌷{user['마지막으로 저장된 캐릭터']}``", value = f"> ``{soup.find('img', class_ = 'profile-character-info__img').attrs['alt']}``", inline = True)
+        embed.add_field(name = f"> ``📕가디언 토벌``", value = f"> ``{userData['가디언 토벌']}``", inline = True)
+        embed.add_field(name = f"> ``📕카오스 던전``", value = f"> ``{userData['카오스 던전']}``", inline = True)
+        embed.add_field(name = f"``🔯발탄``", value = f"``{userData['발탄']}``", inline = True)
+        embed.add_field(name = f"``🔯비아키스``", value = f"``{userData['비아키스']}``", inline = True)
+        embed.add_field(name = f"``🔯쿠크세이튼``", value = f"``{userData['쿠크세이튼']}``", inline = True)
+        embed.add_field(name = f"``🔯아브렐슈드``", value = f"``{userData['아브렐슈드']}``", inline = True)
+        embed.add_field(name = f"``🔯아르고스``", value = f"``{userData['아르고스']}``", inline = True)
+        embed.add_field(name = f"⠀", value = f"⠀", inline = True)
+        embed.add_field(name = f"``👑도전 어비스 던전``", value = f"``{userData['도전 어비스 던전']}``", inline = True)
+        embed.add_field(name = f"``👑도전 가디언 토벌``", value = f"``{userData['도전 가디언 토벌']}``", inline = True)
+        await ctx.edit_origin(content = '``🌷해당 캐릭터의 컨텐츠 전체 초기화가 완료되었습니다.``', embed = embed, components = [row])
+    except:
+        await ctx.edit_origin(content = '``🌷오류가 발생하였습니다.``')
+
+
+@Slash.component_callback()
+async def del_date(ctx: SlashContext):
+    await ctx.defer(edit_origin = True)
+    with open(f'{ctx.author.id}/980113.bin', 'rb') as f:
+        user = pickle.load(f)
+    resource = requests.get(f'https://lostark.game.onstove.com/Profile/Character/{user["마지막으로 저장된 캐릭터"]}')
+    source = resource.text
+    soup = BeautifulSoup(source, 'lxml')
+    with open(f'{ctx.author.id}/{user["마지막으로 저장된 캐릭터"]}.bin', 'rb') as f:
+        userData_change = pickle.load(f)
+    userData_change['가디언 토벌'] = '진행 가능'
+    userData_change['카오스 던전'] = '진행 가능'
+    try:
+        with open(f'{ctx.author.id}/{user["마지막으로 저장된 캐릭터"]}.bin', 'wb') as f:
+            pickle.dump(userData_change, f)
+        with open(f'{ctx.author.id}/{user["마지막으로 저장된 캐릭터"]}.bin', 'rb') as f:
+            userData = pickle.load(f)
+        components = [
+        create_button(label= '일일', style = 3, custom_id = 'user_date'),
+        create_button(label = '주간', style = 1, custom_id = 'user_week'),
+        create_button(label = '변경', style = 2, custom_id = 'user_change'),
+        create_button(label = '초기화', style = 4, custom_id = 'user_reset')
+        ]
+        row = create_actionrow(*components)
+        embed = discord.Embed(color = 0x2F3136)
+        embed.add_field(name = f"> ``🌷{user['마지막으로 저장된 캐릭터']}``", value = f"> ``{soup.find('img', class_ = 'profile-character-info__img').attrs['alt']}``", inline = True)
+        embed.add_field(name = f"> ``📕가디언 토벌``", value = f"> ``{userData['가디언 토벌']}``", inline = True)
+        embed.add_field(name = f"> ``📕카오스 던전``", value = f"> ``{userData['카오스 던전']}``", inline = True)
+        embed.add_field(name = f"``🔯발탄``", value = f"``{userData['발탄']}``", inline = True)
+        embed.add_field(name = f"``🔯비아키스``", value = f"``{userData['비아키스']}``", inline = True)
+        embed.add_field(name = f"``🔯쿠크세이튼``", value = f"``{userData['쿠크세이튼']}``", inline = True)
+        embed.add_field(name = f"``🔯아브렐슈드``", value = f"``{userData['아브렐슈드']}``", inline = True)
+        embed.add_field(name = f"``🔯아르고스``", value = f"``{userData['아르고스']}``", inline = True)
+        embed.add_field(name = f"⠀", value = f"⠀", inline = True)
+        embed.add_field(name = f"``👑도전 어비스 던전``", value = f"``{userData['도전 어비스 던전']}``", inline = True)
+        embed.add_field(name = f"``👑도전 가디언 토벌``", value = f"``{userData['도전 가디언 토벌']}``", inline = True)
+        await ctx.edit_origin(content = '``🌷해당 캐릭터의 일일 컨텐츠 초기화가 완료되었습니다.``', embed = embed, components = [row])
+    except:
+        await ctx.edit_origin(content = '``🌷오류가 발생하였습니다.``')
+
+
+@Slash.component_callback()
+async def del_all(ctx: SlashContext):
+    await ctx.defer(edit_origin = True)
+    with open(f'{ctx.author.id}/980113.bin', 'rb') as f:
+        user = pickle.load(f)
+    resource = requests.get(f'https://lostark.game.onstove.com/Profile/Character/{user["마지막으로 저장된 캐릭터"]}')
+    source = resource.text
+    soup = BeautifulSoup(source, 'lxml')
+    userData = {
+                '캐릭터명' : f'{user["마지막으로 저장된 캐릭터"]}',
+                '가디언 토벌' : '진행 가능',
+                '카오스 던전' : '진행 가능',
+                '발탄' : '0관문',
+                '비아키스' : '0관문',
+                '쿠크세이튼' : '0관문',
+                '아브렐슈드' : '0관문',
+                '아르고스' : '0관문',
+                '도전 어비스 던전' : '진행 가능',
+                '도전 가디언 토벌' : '진행 가능'
+                }
+    try:
+        with open(f'{ctx.author.id}/{user["마지막으로 저장된 캐릭터"]}.bin', 'wb') as f:
+            pickle.dump(userData, f)
+        with open(f'{ctx.author.id}/{user["마지막으로 저장된 캐릭터"]}.bin', 'rb') as f:
+            userData = pickle.load(f)
+        components = [
+        create_button(label= '일일', style = 3, custom_id = 'user_date'),
+        create_button(label = '주간', style = 1, custom_id = 'user_week'),
+        create_button(label = '변경', style = 2, custom_id = 'user_change'),
+        create_button(label = '초기화', style = 4, custom_id = 'user_reset')
+        ]
+        row = create_actionrow(*components)
+        embed = discord.Embed(color = 0x2F3136)
+        embed.add_field(name = f"> ``🌷{user['마지막으로 저장된 캐릭터']}``", value = f"> ``{soup.find('img', class_ = 'profile-character-info__img').attrs['alt']}``", inline = True)
+        embed.add_field(name = f"> ``📕가디언 토벌``", value = f"> ``{userData['가디언 토벌']}``", inline = True)
+        embed.add_field(name = f"> ``📕카오스 던전``", value = f"> ``{userData['카오스 던전']}``", inline = True)
+        embed.add_field(name = f"``🔯발탄``", value = f"``{userData['발탄']}``", inline = True)
+        embed.add_field(name = f"``🔯비아키스``", value = f"``{userData['비아키스']}``", inline = True)
+        embed.add_field(name = f"``🔯쿠크세이튼``", value = f"``{userData['쿠크세이튼']}``", inline = True)
+        embed.add_field(name = f"``🔯아브렐슈드``", value = f"``{userData['아브렐슈드']}``", inline = True)
+        embed.add_field(name = f"``🔯아르고스``", value = f"``{userData['아르고스']}``", inline = True)
+        embed.add_field(name = f"⠀", value = f"⠀", inline = True)
+        embed.add_field(name = f"``👑도전 어비스 던전``", value = f"``{userData['도전 어비스 던전']}``", inline = True)
+        embed.add_field(name = f"``👑도전 가디언 토벌``", value = f"``{userData['도전 가디언 토벌']}``", inline = True)
+        await ctx.edit_origin(content = '``🌷해당 캐릭터의 컨텐츠 전체 초기화가 완료되었습니다.``', embed = embed, components = [row])
+    except:
+        await ctx.edit_origin(content = '``🌷오류가 발생하였습니다.``')
+
+
+@Slash.component_callback()
+async def user_date(ctx: SlashContext):
+    await ctx.defer(edit_origin = True)
+    components = [
+        create_button(label= '가디언 토벌', style = 3, custom_id = 'user_date_1'),
+        create_button(label = '카오스 던전', style = 3, custom_id = 'user_date_2'),
+        create_button(label = '취소', style = 2, custom_id = 'user_back')
+        ]
+    row = create_actionrow(*components)
+    await ctx.edit_origin(content = '``🌷완료한 일일 컨텐츠를 선택 해주세요.``', components = [row])
+
+
+@Slash.component_callback()
+async def user_back(ctx: SlashContext):
+    await ctx.defer(edit_origin = True)
+    components = [
+        create_button(label= '일일', style = 3, custom_id = 'user_date'),
+        create_button(label = '주간', style = 1, custom_id = 'user_week'),
+        create_button(label = '변경', style = 2, custom_id = 'user_change'),
+        create_button(label = '초기화', style = 4, custom_id = 'user_reset')
+        ]
+    row = create_actionrow(*components)
+    await ctx.edit_origin(content = '``🌷선택을 취소했습니다.``', components = [row])
+
+
+@Slash.component_callback()
+async def user_date_1(ctx: SlashContext):
+    await ctx.defer(edit_origin = True)
+    with open(f'{ctx.author.id}/980113.bin', 'rb') as f:
+        user = pickle.load(f)
+    resource = requests.get(f'https://lostark.game.onstove.com/Profile/Character/{user["마지막으로 저장된 캐릭터"]}')
+    source = resource.text
+    soup = BeautifulSoup(source, 'lxml')
+    components = [
+        create_button(label= '일일', style = 3, custom_id = 'user_date'),
+        create_button(label = '주간', style = 1, custom_id = 'user_week'),
+        create_button(label = '변경', style = 2, custom_id = 'user_change'),
+        create_button(label = '초기화', style = 4, custom_id = 'user_reset')
+        ]
+    row = create_actionrow(*components)
+    with open(f'{ctx.author.id}/{user["마지막으로 저장된 캐릭터"]}.bin', 'rb') as f:
+        userData = pickle.load(f)
+    userData['가디언 토벌'] = '완료'
+    with open(f'{ctx.author.id}/{user["마지막으로 저장된 캐릭터"]}.bin', 'wb') as f:
+        pickle.dump(userData, f)
+    embed = discord.Embed(color = 0x2F3136)
+    embed.add_field(name = f"> ``🌷{user['마지막으로 저장된 캐릭터']}``", value = f"> ``{soup.find('img', class_ = 'profile-character-info__img').attrs['alt']}``", inline = True)
+    embed.add_field(name = f"> ``📕가디언 토벌``", value = f"> ``{userData['가디언 토벌']}``", inline = True)
+    embed.add_field(name = f"> ``📕카오스 던전``", value = f"> ``{userData['카오스 던전']}``", inline = True)
+    embed.add_field(name = f"``🔯발탄``", value = f"``{userData['발탄']}``", inline = True)
+    embed.add_field(name = f"``🔯비아키스``", value = f"``{userData['비아키스']}``", inline = True)
+    embed.add_field(name = f"``🔯쿠크세이튼``", value = f"``{userData['쿠크세이튼']}``", inline = True)
+    embed.add_field(name = f"``🔯아브렐슈드``", value = f"``{userData['아브렐슈드']}``", inline = True)
+    embed.add_field(name = f"``🔯아르고스``", value = f"``{userData['아르고스']}``", inline = True)
+    embed.add_field(name = f"⠀", value = f"⠀", inline = True)
+    embed.add_field(name = f"``👑도전 어비스 던전``", value = f"``{userData['도전 어비스 던전']}``", inline = True)
+    embed.add_field(name = f"``👑도전 가디언 토벌``", value = f"``{userData['도전 가디언 토벌']}``", inline = True)
+    await ctx.edit_origin(content = '``🌷해당 캐릭터의 컨텐츠 진행 정보입니다.``', embed = embed, components = [row])
+
+
+@Slash.component_callback()
+async def user_date_2(ctx: SlashContext):
+    await ctx.defer(edit_origin = True)
+    with open(f'{ctx.author.id}/980113.bin', 'rb') as f:
+        user = pickle.load(f)
+    resource = requests.get(f'https://lostark.game.onstove.com/Profile/Character/{user["마지막으로 저장된 캐릭터"]}')
+    source = resource.text
+    soup = BeautifulSoup(source, 'lxml')
+    components = [
+        create_button(label= '일일', style = 3, custom_id = 'user_date'),
+        create_button(label = '주간', style = 1, custom_id = 'user_week'),
+        create_button(label = '변경', style = 2, custom_id = 'user_change'),
+        create_button(label = '초기화', style = 4, custom_id = 'user_reset')
+        ]
+    row = create_actionrow(*components)
+    with open(f'{ctx.author.id}/{user["마지막으로 저장된 캐릭터"]}.bin', 'rb') as f:
+        userData = pickle.load(f)
+    userData['카오스 던전'] = '완료'
+    with open(f'{ctx.author.id}/{user["마지막으로 저장된 캐릭터"]}.bin', 'wb') as f:
+        pickle.dump(userData, f)
+    embed = discord.Embed(color = 0x2F3136)
+    embed.add_field(name = f"> ``🌷{user['마지막으로 저장된 캐릭터']}``", value = f"> ``{soup.find('img', class_ = 'profile-character-info__img').attrs['alt']}``", inline = True)
+    embed.add_field(name = f"> ``📕가디언 토벌``", value = f"> ``{userData['가디언 토벌']}``", inline = True)
+    embed.add_field(name = f"> ``📕카오스 던전``", value = f"> ``{userData['카오스 던전']}``", inline = True)
+    embed.add_field(name = f"``🔯발탄``", value = f"``{userData['발탄']}``", inline = True)
+    embed.add_field(name = f"``🔯비아키스``", value = f"``{userData['비아키스']}``", inline = True)
+    embed.add_field(name = f"``🔯쿠크세이튼``", value = f"``{userData['쿠크세이튼']}``", inline = True)
+    embed.add_field(name = f"``🔯아브렐슈드``", value = f"``{userData['아브렐슈드']}``", inline = True)
+    embed.add_field(name = f"``🔯아르고스``", value = f"``{userData['아르고스']}``", inline = True)
+    embed.add_field(name = f"⠀", value = f"⠀", inline = True)
+    embed.add_field(name = f"``👑도전 어비스 던전``", value = f"``{userData['도전 어비스 던전']}``", inline = True)
+    embed.add_field(name = f"``👑도전 가디언 토벌``", value = f"``{userData['도전 가디언 토벌']}``", inline = True)
+    await ctx.edit_origin(content = '``🌷해당 캐릭터의 컨텐츠 진행 정보입니다.``', embed = embed, components = [row])
+
+
+@Slash.component_callback()
+async def user_week(ctx: SlashContext):
+    await ctx.defer(edit_origin = True)
+    components = [
+        create_button(label= '군단장 레이드', style = 1, custom_id = 'user_week_1'),
+        create_button(label = '도전 레이드', style = 1, custom_id = 'user_week_2'),
+        create_button(label = '취소', style = 2, custom_id = 'user_back')
+        ]
+    row = create_actionrow(*components)
+    await ctx.edit_origin(content = '``🌷완료하신 주간 컨텐츠를 선택 해주세요.``', components = [row])
+
+
+@Slash.component_callback()
+async def user_week_1(ctx: SlashContext):
+    await ctx.defer(edit_origin = True)
+    select = create_select(
+            options = [
+                create_select_option("발탄", value = "발탄", description = '마수군단장 발탄'),
+                create_select_option("비아키스", value = "비아키스", description = '욕망군단장 비아키스'),
+                create_select_option("쿠크세이튼", value = "쿠크세이튼", description = '광기군단장 쿠크세이튼'),
+                create_select_option("아브렐슈드", value = "아브렐슈드", description = '몽환군단장 아브렐슈드'),
+                create_select_option("아르고스", value = "아르고스", description = '어비스 레이드 아르고스'),
+                create_select_option("취소", value = "취소", description = '선택을 취소하고 뒤로 돌아가기')
+                ], 
+                placeholder="완료하신 컨텐츠를 선택 해주세요.",
+                custom_id = 'check_week'
+                )
+    row = create_actionrow(select)
+    await ctx.edit_origin(content = '``🌷완료하신 주간 컨텐츠를 선택 해주세요.``', components = [row])
+
+
+@Slash.component_callback()
+async def check_week(ctx: SlashContext):
+    await ctx.defer(edit_origin = True)
+    try:
+        if ctx.selected_options[0] == '취소':
+            components = [
+            create_button(label= '군단장 레이드', style = 1, custom_id = 'user_week_1'),
+            create_button(label = '도전 레이드', style = 1, custom_id = 'user_week_2'),
+            create_button(label = '취소', style = 2, custom_id = 'user_back')
+            ]
+            row = create_actionrow(*components)
+            await ctx.edit_origin(content = '``🌷선택을 취소했습니다.``', components = [row])
+        else:
+            if ctx.selected_options[0] == '발탄':
+                select = create_select(
+                options = [
+                create_select_option("1관문 클리어", value = "1관문 클리어", description = '마수군단장 발탄 1관문 클리어'),
+                create_select_option("2관문 클리어", value = "2관문 클리어", description = '마수군단장 발탄 2관문 클리어'),
+                create_select_option("취소", value = "취소", description = '선택을 취소하고 뒤로 돌아가기')
+                ], 
+                placeholder="완료하신 관문을 선택 해주세요.",
+                custom_id = 'check_commander_1'
+                )
+                row = create_actionrow(select)
+                await ctx.edit_origin(content = '``🌷클리어하신 관문을 선택 해주세요.``', components = [row])
+            elif ctx.selected_options[0] == '비아키스':
+                select = create_select(
+                options = [
+                create_select_option("1관문 클리어", value = "1관문 클리어", description = '욕망군단장 비아키스 1관문 클리어'),
+                create_select_option("2관문 클리어", value = "2관문 클리어", description = '욕망군단장 비아키스 2관문 클리어'),
+                create_select_option("3관문 클리어", value = "3관문 클리어", description = '욕망군단장 비아키스 3관문 클리어'),
+                create_select_option("취소", value = "취소", description = '선택을 취소하고 뒤로 돌아가기')
+                ], 
+                placeholder="완료하신 관문을 선택 해주세요.",
+                custom_id = 'check_commander_2'
+                )
+                row = create_actionrow(select)
+                await ctx.edit_origin(content = '``🌷클리어하신 관문을 선택 해주세요.``', components = [row])
+            elif ctx.selected_options[0] == '쿠크세이튼':
+                select = create_select(
+                options = [
+                create_select_option("1관문 클리어", value = "1관문 클리어", description = '광기군단장 쿠크세이튼 1관문 클리어'),
+                create_select_option("2관문 클리어", value = "2관문 클리어", description = '광기군단장 쿠크세이튼 2관문 클리어'),
+                create_select_option("3관문 클리어", value = "3관문 클리어", description = '광기군단장 쿠크세이튼 3관문 클리어'),
+                create_select_option("취소", value = "취소", description = '선택을 취소하고 뒤로 돌아가기')
+                ], 
+                placeholder="완료하신 관문을 선택 해주세요.",
+                custom_id = 'check_commander_3'
+                )
+                row = create_actionrow(select)
+                await ctx.edit_origin(content = '``🌷클리어하신 관문을 선택 해주세요.``', components = [row])
+            elif ctx.selected_options[0] == '아브렐슈드':
+                select = create_select(
+                options = [
+                create_select_option("1~2관문 클리어", value = "1~2관문 클리어", description = '몽환군단장 아브렐슈드 1~2관문 클리어'),
+                create_select_option("3~4관문 클리어", value = "3~4관문 클리어", description = '몽환군단장 아브렐슈드 3~4관문 클리어'),
+                create_select_option("5~6관문 클리어", value = "5~6관문 클리어", description = '몽환군단장 아브렐슈드 5~6관문 클리어'),
+                create_select_option("취소", value = "취소", description = '선택을 취소하고 뒤로 돌아가기')
+                ], 
+                placeholder="완료하신 관문을 선택 해주세요.",
+                custom_id = 'check_commander_4'
+                )
+                row = create_actionrow(select)
+                await ctx.edit_origin(content = '``🌷클리어하신 관문을 선택 해주세요.``', components = [row])
+            elif ctx.selected_options[0] == '아르고스':
+                select = create_select(
+                options = [
+                create_select_option("1페이즈 클리어", value = "1페이즈 클리어", description = '어비스 레이드 아르고스 1페이즈 클리어'),
+                create_select_option("2페이즈 클리어", value = "2페이즈 클리어", description = '어비스 레이드 아르고스 2페이즈 클리어'),
+                create_select_option("3페이즈 클리어", value = "3페이즈 클리어", description = '어비스 레이드 아르고스 3페이즈 클리어'),
+                create_select_option("취소", value = "취소", description = '선택을 취소하고 뒤로 돌아가기')
+                ], 
+                placeholder="완료하신 페이즈를 선택 해주세요.",
+                custom_id = 'check_abyss_1'
+                )
+                row = create_actionrow(select)
+                await ctx.edit_origin(content = '``🌷클리어하신 페이즈를 선택 해주세요.``', components = [row])
+    except:
+        components = [
+        create_button(label= '일일', style = 3, custom_id = 'user_date'),
+        create_button(label = '주간', style = 1, custom_id = 'user_week'),
+        create_button(label = '변경', style = 2, custom_id = 'user_change'),
+        create_button(label = '초기화', style = 4, custom_id = 'user_reset')
+        ]
+        row = create_actionrow(*components)
+        await ctx.edit_origin(content = '``🌷오류가 발생하였습니다.``', components = [row])
+
+
+@Slash.component_callback()
+async def user_week_2(ctx: SlashContext):
+    await ctx.defer(edit_origin = True)
+    select = create_select(
+            options = [
+                create_select_option("도전 어비스 던전", value = "도전 어비스 던전", description = '도전 어비스 던전 클리어'),
+                create_select_option("도전 가디언 토벌", value = "도전 가디언 토벌", description = '도전 가디언 토벌 클리어'),
+                create_select_option("취소", value = "취소", description = '선택을 취소하고 뒤로 돌아가기')
+                ], 
+                placeholder="완료하신 컨텐츠를 선택 해주세요.",
+                custom_id = 'check_weeker'
+                )
+    row = create_actionrow(select)
+    await ctx.edit_origin(content = '``🌷완료하신 주간 컨텐츠를 선택 해주세요.``', components = [row])
+
+
+@Slash.component_callback()
+async def check_weeker(ctx: SlashContext):
+    await ctx.defer(edit_origin = True)
+    with open(f'{ctx.author.id}/980113.bin', 'rb') as f:
+        user = pickle.load(f)
+    resource = requests.get(f'https://lostark.game.onstove.com/Profile/Character/{user["마지막으로 저장된 캐릭터"]}')
+    source = resource.text
+    soup = BeautifulSoup(source, 'lxml')
+    try:
+        if ctx.selected_options[0] == '취소':
+            components = [
+            create_button(label= '군단장 레이드', style = 1, custom_id = 'user_week_1'),
+            create_button(label = '도전 레이드', style = 1, custom_id = 'user_week_2'),
+            create_button(label = '취소', style = 2, custom_id = 'user_back')
+            ]
+            row = create_actionrow(*components)
+            await ctx.edit_origin(content = '``🌷선택을 취소했습니다.``', components = [row])
+        else:
+            if ctx.selected_options[0] == '도전 어비스 던전':
+                with open(f'{ctx.author.id}/{user["마지막으로 저장된 캐릭터"]}.bin', 'rb') as f:
+                    userData = pickle.load(f)
+                userData['도전 어비스 던전'] = '완료'
+                with open(f'{ctx.author.id}/{user["마지막으로 저장된 캐릭터"]}.bin', 'wb') as f:
+                    pickle.dump(userData, f)
+                components = [
+                create_button(label= '일일', style = 3, custom_id = 'user_date'),
+                create_button(label = '주간', style = 1, custom_id = 'user_week'),
+                create_button(label = '변경', style = 2, custom_id = 'user_change'),
+                create_button(label = '초기화', style = 4, custom_id = 'user_reset')
+                ]
+                row = create_actionrow(*components)
+                embed = discord.Embed(color = 0x2F3136)
+                embed.add_field(name = f"> ``🌷{user['마지막으로 저장된 캐릭터']}``", value = f"> ``{soup.find('img', class_ = 'profile-character-info__img').attrs['alt']}``", inline = True)
+                embed.add_field(name = f"> ``📕가디언 토벌``", value = f"> ``{userData['가디언 토벌']}``", inline = True)
+                embed.add_field(name = f"> ``📕카오스 던전``", value = f"> ``{userData['카오스 던전']}``", inline = True)
+                embed.add_field(name = f"``🔯발탄``", value = f"``{userData['발탄']}``", inline = True)
+                embed.add_field(name = f"``🔯비아키스``", value = f"``{userData['비아키스']}``", inline = True)
+                embed.add_field(name = f"``🔯쿠크세이튼``", value = f"``{userData['쿠크세이튼']}``", inline = True)
+                embed.add_field(name = f"``🔯아브렐슈드``", value = f"``{userData['아브렐슈드']}``", inline = True)
+                embed.add_field(name = f"``🔯아르고스``", value = f"``{userData['아르고스']}``", inline = True)
+                embed.add_field(name = f"⠀", value = f"⠀", inline = True)
+                embed.add_field(name = f"``👑도전 어비스 던전``", value = f"``{userData['도전 어비스 던전']}``", inline = True)
+                embed.add_field(name = f"``👑도전 가디언 토벌``", value = f"``{userData['도전 가디언 토벌']}``", inline = True)
+                await ctx.edit_origin(content = '``🌷해당 캐릭터의 컨텐츠 진행 정보입니다.``', embed = embed, components = [row])
+            elif ctx.selected_options[0] == '도전 가디언 토벌':
+                with open(f'{ctx.author.id}/{user["마지막으로 저장된 캐릭터"]}.bin', 'rb') as f:
+                    userData = pickle.load(f)
+                userData['도전 가디언 토벌'] = '완료'
+                with open(f'{ctx.author.id}/{user["마지막으로 저장된 캐릭터"]}.bin', 'wb') as f:
+                    pickle.dump(userData, f)
+                components = [
+                create_button(label= '일일', style = 3, custom_id = 'user_date'),
+                create_button(label = '주간', style = 1, custom_id = 'user_week'),
+                create_button(label = '변경', style = 2, custom_id = 'user_change'),
+                create_button(label = '초기화', style = 4, custom_id = 'user_reset')
+                ]
+                row = create_actionrow(*components)
+                embed = discord.Embed(color = 0x2F3136)
+                embed.add_field(name = f"> ``🌷{user['마지막으로 저장된 캐릭터']}``", value = f"> ``{soup.find('img', class_ = 'profile-character-info__img').attrs['alt']}``", inline = True)
+                embed.add_field(name = f"> ``📕가디언 토벌``", value = f"> ``{userData['가디언 토벌']}``", inline = True)
+                embed.add_field(name = f"> ``📕카오스 던전``", value = f"> ``{userData['카오스 던전']}``", inline = True)
+                embed.add_field(name = f"``🔯발탄``", value = f"``{userData['발탄']}``", inline = True)
+                embed.add_field(name = f"``🔯비아키스``", value = f"``{userData['비아키스']}``", inline = True)
+                embed.add_field(name = f"``🔯쿠크세이튼``", value = f"``{userData['쿠크세이튼']}``", inline = True)
+                embed.add_field(name = f"``🔯아브렐슈드``", value = f"``{userData['아브렐슈드']}``", inline = True)
+                embed.add_field(name = f"``🔯아르고스``", value = f"``{userData['아르고스']}``", inline = True)
+                embed.add_field(name = f"⠀", value = f"⠀", inline = True)
+                embed.add_field(name = f"``👑도전 어비스 던전``", value = f"``{userData['도전 어비스 던전']}``", inline = True)
+                embed.add_field(name = f"``👑도전 가디언 토벌``", value = f"``{userData['도전 가디언 토벌']}``", inline = True)
+                await ctx.edit_origin(content = '``🌷해당 캐릭터의 컨텐츠 진행 정보입니다.``', embed = embed, components = [row])
+    except:
+        components = [
+        create_button(label= '일일', style = 3, custom_id = 'user_date'),
+        create_button(label = '주간', style = 1, custom_id = 'user_week'),
+        create_button(label = '변경', style = 2, custom_id = 'user_change'),
+        create_button(label = '초기화', style = 4, custom_id = 'user_reset')
+        ]
+        row = create_actionrow(*components)
+        await ctx.edit_origin(content = '``🌷오류가 발생하였습니다.``', components = [row])
+
+
+@Slash.component_callback()
+async def check_commander_1(ctx: SlashContext):
+    await ctx.defer(edit_origin = True)
+    with open(f'{ctx.author.id}/980113.bin', 'rb') as f:
+        user = pickle.load(f)
+    resource = requests.get(f'https://lostark.game.onstove.com/Profile/Character/{user["마지막으로 저장된 캐릭터"]}')
+    source = resource.text
+    soup = BeautifulSoup(source, 'lxml')
+    try:
+        if ctx.selected_options[0] == '취소':
+            components = [
+            create_button(label= '군단장 레이드', style = 1, custom_id = 'user_week_1'),
+            create_button(label = '도전 레이드', style = 1, custom_id = 'user_week_2'),
+            create_button(label = '취소', style = 2, custom_id = 'user_back')
+            ]
+            row = create_actionrow(*components)
+            await ctx.edit_origin(content = '``🌷선택을 취소했습니다.``', components = [row])
+        else:
+            if ctx.selected_options[0] == '1관문 클리어':
+                with open(f'{ctx.author.id}/{user["마지막으로 저장된 캐릭터"]}.bin', 'rb') as f:
+                    userData = pickle.load(f)
+                userData['발탄'] = '1관문 클리어'
+                with open(f'{ctx.author.id}/{user["마지막으로 저장된 캐릭터"]}.bin', 'wb') as f:
+                    pickle.dump(userData, f)
+                components = [
+                create_button(label= '일일', style = 3, custom_id = 'user_date'),
+                create_button(label = '주간', style = 1, custom_id = 'user_week'),
+                create_button(label = '변경', style = 2, custom_id = 'user_change'),
+                create_button(label = '초기화', style = 4, custom_id = 'user_reset')
+                ]
+                row = create_actionrow(*components)
+                embed = discord.Embed(color = 0x2F3136)
+                embed.add_field(name = f"> ``🌷{user['마지막으로 저장된 캐릭터']}``", value = f"> ``{soup.find('img', class_ = 'profile-character-info__img').attrs['alt']}``", inline = True)
+                embed.add_field(name = f"> ``📕가디언 토벌``", value = f"> ``{userData['가디언 토벌']}``", inline = True)
+                embed.add_field(name = f"> ``📕카오스 던전``", value = f"> ``{userData['카오스 던전']}``", inline = True)
+                embed.add_field(name = f"``🔯발탄``", value = f"``{userData['발탄']}``", inline = True)
+                embed.add_field(name = f"``🔯비아키스``", value = f"``{userData['비아키스']}``", inline = True)
+                embed.add_field(name = f"``🔯쿠크세이튼``", value = f"``{userData['쿠크세이튼']}``", inline = True)
+                embed.add_field(name = f"``🔯아브렐슈드``", value = f"``{userData['아브렐슈드']}``", inline = True)
+                embed.add_field(name = f"``🔯아르고스``", value = f"``{userData['아르고스']}``", inline = True)
+                embed.add_field(name = f"⠀", value = f"⠀", inline = True)
+                embed.add_field(name = f"``👑도전 어비스 던전``", value = f"``{userData['도전 어비스 던전']}``", inline = True)
+                embed.add_field(name = f"``👑도전 가디언 토벌``", value = f"``{userData['도전 가디언 토벌']}``", inline = True)
+                await ctx.edit_origin(content = '``🌷해당 캐릭터의 컨텐츠 진행 정보입니다.``', embed = embed, components = [row])
+            elif ctx.selected_options[0] == '2관문 클리어':
+                with open(f'{ctx.author.id}/{user["마지막으로 저장된 캐릭터"]}.bin', 'rb') as f:
+                    userData = pickle.load(f)
+                userData['발탄'] = '2관문 클리어'
+                with open(f'{ctx.author.id}/{user["마지막으로 저장된 캐릭터"]}.bin', 'wb') as f:
+                    pickle.dump(userData, f)
+                components = [
+                create_button(label= '일일', style = 3, custom_id = 'user_date'),
+                create_button(label = '주간', style = 1, custom_id = 'user_week'),
+                create_button(label = '변경', style = 2, custom_id = 'user_change'),
+                create_button(label = '초기화', style = 4, custom_id = 'user_reset')
+                ]
+                row = create_actionrow(*components)
+                embed = discord.Embed(color = 0x2F3136)
+                embed.add_field(name = f"> ``🌷{user['마지막으로 저장된 캐릭터']}``", value = f"> ``{soup.find('img', class_ = 'profile-character-info__img').attrs['alt']}``", inline = True)
+                embed.add_field(name = f"> ``📕가디언 토벌``", value = f"> ``{userData['가디언 토벌']}``", inline = True)
+                embed.add_field(name = f"> ``📕카오스 던전``", value = f"> ``{userData['카오스 던전']}``", inline = True)
+                embed.add_field(name = f"``🔯발탄``", value = f"``{userData['발탄']}``", inline = True)
+                embed.add_field(name = f"``🔯비아키스``", value = f"``{userData['비아키스']}``", inline = True)
+                embed.add_field(name = f"``🔯쿠크세이튼``", value = f"``{userData['쿠크세이튼']}``", inline = True)
+                embed.add_field(name = f"``🔯아브렐슈드``", value = f"``{userData['아브렐슈드']}``", inline = True)
+                embed.add_field(name = f"``🔯아르고스``", value = f"``{userData['아르고스']}``", inline = True)
+                embed.add_field(name = f"⠀", value = f"⠀", inline = True)
+                embed.add_field(name = f"``👑도전 어비스 던전``", value = f"``{userData['도전 어비스 던전']}``", inline = True)
+                embed.add_field(name = f"``👑도전 가디언 토벌``", value = f"``{userData['도전 가디언 토벌']}``", inline = True)
+                await ctx.edit_origin(content = '``🌷해당 캐릭터의 컨텐츠 진행 정보입니다.``', embed = embed, components = [row])
+    except:
+        components = [
+        create_button(label= '일일', style = 3, custom_id = 'user_date'),
+        create_button(label = '주간', style = 1, custom_id = 'user_week'),
+        create_button(label = '변경', style = 2, custom_id = 'user_change'),
+        create_button(label = '초기화', style = 4, custom_id = 'user_reset')
+        ]
+        row = create_actionrow(*components)
+        await ctx.edit_origin(content = '``🌷오류가 발생하였습니다.``', components = [row])
+
+
+@Slash.component_callback()
+async def check_commander_2(ctx: SlashContext):
+    await ctx.defer(edit_origin = True)
+    with open(f'{ctx.author.id}/980113.bin', 'rb') as f:
+        user = pickle.load(f)
+    resource = requests.get(f'https://lostark.game.onstove.com/Profile/Character/{user["마지막으로 저장된 캐릭터"]}')
+    source = resource.text
+    soup = BeautifulSoup(source, 'lxml')
+    try:
+        if ctx.selected_options[0] == '취소':
+            components = [
+            create_button(label= '군단장 레이드', style = 1, custom_id = 'user_week_1'),
+            create_button(label = '도전 레이드', style = 1, custom_id = 'user_week_2'),
+            create_button(label = '취소', style = 2, custom_id = 'user_back')
+            ]
+            row = create_actionrow(*components)
+            await ctx.edit_origin(content = '``🌷선택을 취소했습니다.``', components = [row])
+        else:
+            if ctx.selected_options[0] == '1관문 클리어':
+                with open(f'{ctx.author.id}/{user["마지막으로 저장된 캐릭터"]}.bin', 'rb') as f:
+                    userData = pickle.load(f)
+                userData['비아키스'] = '1관문 클리어'
+                with open(f'{ctx.author.id}/{user["마지막으로 저장된 캐릭터"]}.bin', 'wb') as f:
+                    pickle.dump(userData, f)
+                components = [
+                create_button(label= '일일', style = 3, custom_id = 'user_date'),
+                create_button(label = '주간', style = 1, custom_id = 'user_week'),
+                create_button(label = '변경', style = 2, custom_id = 'user_change'),
+                create_button(label = '초기화', style = 4, custom_id = 'user_reset')
+                ]
+                row = create_actionrow(*components)
+                embed = discord.Embed(color = 0x2F3136)
+                embed.add_field(name = f"> ``🌷{user['마지막으로 저장된 캐릭터']}``", value = f"> ``{soup.find('img', class_ = 'profile-character-info__img').attrs['alt']}``", inline = True)
+                embed.add_field(name = f"> ``📕가디언 토벌``", value = f"> ``{userData['가디언 토벌']}``", inline = True)
+                embed.add_field(name = f"> ``📕카오스 던전``", value = f"> ``{userData['카오스 던전']}``", inline = True)
+                embed.add_field(name = f"``🔯발탄``", value = f"``{userData['발탄']}``", inline = True)
+                embed.add_field(name = f"``🔯비아키스``", value = f"``{userData['비아키스']}``", inline = True)
+                embed.add_field(name = f"``🔯쿠크세이튼``", value = f"``{userData['쿠크세이튼']}``", inline = True)
+                embed.add_field(name = f"``🔯아브렐슈드``", value = f"``{userData['아브렐슈드']}``", inline = True)
+                embed.add_field(name = f"``🔯아르고스``", value = f"``{userData['아르고스']}``", inline = True)
+                embed.add_field(name = f"⠀", value = f"⠀", inline = True)
+                embed.add_field(name = f"``👑도전 어비스 던전``", value = f"``{userData['도전 어비스 던전']}``", inline = True)
+                embed.add_field(name = f"``👑도전 가디언 토벌``", value = f"``{userData['도전 가디언 토벌']}``", inline = True)
+                await ctx.edit_origin(content = '``🌷해당 캐릭터의 컨텐츠 진행 정보입니다.``', embed = embed, components = [row])
+            elif ctx.selected_options[0] == '2관문 클리어':
+                with open(f'{ctx.author.id}/{user["마지막으로 저장된 캐릭터"]}.bin', 'rb') as f:
+                    userData = pickle.load(f)
+                userData['비아키스'] = '2관문 클리어'
+                with open(f'{ctx.author.id}/{user["마지막으로 저장된 캐릭터"]}.bin', 'wb') as f:
+                    pickle.dump(userData, f)
+                components = [
+                create_button(label= '일일', style = 3, custom_id = 'user_date'),
+                create_button(label = '주간', style = 1, custom_id = 'user_week'),
+                create_button(label = '변경', style = 2, custom_id = 'user_change'),
+                create_button(label = '초기화', style = 4, custom_id = 'user_reset')
+                ]
+                row = create_actionrow(*components)
+                embed = discord.Embed(color = 0x2F3136)
+                embed.add_field(name = f"> ``🌷{user['마지막으로 저장된 캐릭터']}``", value = f"> ``{soup.find('img', class_ = 'profile-character-info__img').attrs['alt']}``", inline = True)
+                embed.add_field(name = f"> ``📕가디언 토벌``", value = f"> ``{userData['가디언 토벌']}``", inline = True)
+                embed.add_field(name = f"> ``📕카오스 던전``", value = f"> ``{userData['카오스 던전']}``", inline = True)
+                embed.add_field(name = f"``🔯발탄``", value = f"``{userData['발탄']}``", inline = True)
+                embed.add_field(name = f"``🔯비아키스``", value = f"``{userData['비아키스']}``", inline = True)
+                embed.add_field(name = f"``🔯쿠크세이튼``", value = f"``{userData['쿠크세이튼']}``", inline = True)
+                embed.add_field(name = f"``🔯아브렐슈드``", value = f"``{userData['아브렐슈드']}``", inline = True)
+                embed.add_field(name = f"``🔯아르고스``", value = f"``{userData['아르고스']}``", inline = True)
+                embed.add_field(name = f"⠀", value = f"⠀", inline = True)
+                embed.add_field(name = f"``👑도전 어비스 던전``", value = f"``{userData['도전 어비스 던전']}``", inline = True)
+                embed.add_field(name = f"``👑도전 가디언 토벌``", value = f"``{userData['도전 가디언 토벌']}``", inline = True)
+                await ctx.edit_origin(content = '``🌷해당 캐릭터의 컨텐츠 진행 정보입니다.``', embed = embed, components = [row])
+            elif ctx.selected_options[0] == '3관문 클리어':
+                with open(f'{ctx.author.id}/{user["마지막으로 저장된 캐릭터"]}.bin', 'rb') as f:
+                    userData = pickle.load(f)
+                userData['비아키스'] = '3관문 클리어'
+                with open(f'{ctx.author.id}/{user["마지막으로 저장된 캐릭터"]}.bin', 'wb') as f:
+                    pickle.dump(userData, f)
+                components = [
+                create_button(label= '일일', style = 3, custom_id = 'user_date'),
+                create_button(label = '주간', style = 1, custom_id = 'user_week'),
+                create_button(label = '변경', style = 2, custom_id = 'user_change'),
+                create_button(label = '초기화', style = 4, custom_id = 'user_reset')
+                ]
+                row = create_actionrow(*components)
+                embed = discord.Embed(color = 0x2F3136)
+                embed.add_field(name = f"> ``🌷{user['마지막으로 저장된 캐릭터']}``", value = f"> ``{soup.find('img', class_ = 'profile-character-info__img').attrs['alt']}``", inline = True)
+                embed.add_field(name = f"> ``📕가디언 토벌``", value = f"> ``{userData['가디언 토벌']}``", inline = True)
+                embed.add_field(name = f"> ``📕카오스 던전``", value = f"> ``{userData['카오스 던전']}``", inline = True)
+                embed.add_field(name = f"``🔯발탄``", value = f"``{userData['발탄']}``", inline = True)
+                embed.add_field(name = f"``🔯비아키스``", value = f"``{userData['비아키스']}``", inline = True)
+                embed.add_field(name = f"``🔯쿠크세이튼``", value = f"``{userData['쿠크세이튼']}``", inline = True)
+                embed.add_field(name = f"``🔯아브렐슈드``", value = f"``{userData['아브렐슈드']}``", inline = True)
+                embed.add_field(name = f"``🔯아르고스``", value = f"``{userData['아르고스']}``", inline = True)
+                embed.add_field(name = f"⠀", value = f"⠀", inline = True)
+                embed.add_field(name = f"``👑도전 어비스 던전``", value = f"``{userData['도전 어비스 던전']}``", inline = True)
+                embed.add_field(name = f"``👑도전 가디언 토벌``", value = f"``{userData['도전 가디언 토벌']}``", inline = True)
+                await ctx.edit_origin(content = '``🌷해당 캐릭터의 컨텐츠 진행 정보입니다.``', embed = embed, components = [row])
+    except:
+        components = [
+        create_button(label= '일일', style = 3, custom_id = 'user_date'),
+        create_button(label = '주간', style = 1, custom_id = 'user_week'),
+        create_button(label = '변경', style = 2, custom_id = 'user_change'),
+        create_button(label = '초기화', style = 4, custom_id = 'user_reset')
+        ]
+        row = create_actionrow(*components)
+        await ctx.edit_origin(content = '``🌷오류가 발생하였습니다.``', components = [row])
+
+
+@Slash.component_callback()
+async def check_commander_3(ctx: SlashContext):
+    await ctx.defer(edit_origin = True)
+    with open(f'{ctx.author.id}/980113.bin', 'rb') as f:
+        user = pickle.load(f)
+    resource = requests.get(f'https://lostark.game.onstove.com/Profile/Character/{user["마지막으로 저장된 캐릭터"]}')
+    source = resource.text
+    soup = BeautifulSoup(source, 'lxml')
+    try:
+        if ctx.selected_options[0] == '취소':
+            components = [
+            create_button(label= '군단장 레이드', style = 1, custom_id = 'user_week_1'),
+            create_button(label = '도전 레이드', style = 1, custom_id = 'user_week_2'),
+            create_button(label = '취소', style = 2, custom_id = 'user_back')
+            ]
+            row = create_actionrow(*components)
+            await ctx.edit_origin(content = '``🌷선택을 취소했습니다.``', components = [row])
+        else:
+            if ctx.selected_options[0] == '1관문 클리어':
+                with open(f'{ctx.author.id}/{user["마지막으로 저장된 캐릭터"]}.bin', 'rb') as f:
+                    userData = pickle.load(f)
+                userData['쿠크세이튼'] = '1관문 클리어'
+                with open(f'{ctx.author.id}/{user["마지막으로 저장된 캐릭터"]}.bin', 'wb') as f:
+                    pickle.dump(userData, f)
+                components = [
+                create_button(label= '일일', style = 3, custom_id = 'user_date'),
+                create_button(label = '주간', style = 1, custom_id = 'user_week'),
+                create_button(label = '변경', style = 2, custom_id = 'user_change'),
+                create_button(label = '초기화', style = 4, custom_id = 'user_reset')
+                ]
+                row = create_actionrow(*components)
+                embed = discord.Embed(color = 0x2F3136)
+                embed.add_field(name = f"> ``🌷{user['마지막으로 저장된 캐릭터']}``", value = f"> ``{soup.find('img', class_ = 'profile-character-info__img').attrs['alt']}``", inline = True)
+                embed.add_field(name = f"> ``📕가디언 토벌``", value = f"> ``{userData['가디언 토벌']}``", inline = True)
+                embed.add_field(name = f"> ``📕카오스 던전``", value = f"> ``{userData['카오스 던전']}``", inline = True)
+                embed.add_field(name = f"``🔯발탄``", value = f"``{userData['발탄']}``", inline = True)
+                embed.add_field(name = f"``🔯비아키스``", value = f"``{userData['비아키스']}``", inline = True)
+                embed.add_field(name = f"``🔯쿠크세이튼``", value = f"``{userData['쿠크세이튼']}``", inline = True)
+                embed.add_field(name = f"``🔯아브렐슈드``", value = f"``{userData['아브렐슈드']}``", inline = True)
+                embed.add_field(name = f"``🔯아르고스``", value = f"``{userData['아르고스']}``", inline = True)
+                embed.add_field(name = f"⠀", value = f"⠀", inline = True)
+                embed.add_field(name = f"``👑도전 어비스 던전``", value = f"``{userData['도전 어비스 던전']}``", inline = True)
+                embed.add_field(name = f"``👑도전 가디언 토벌``", value = f"``{userData['도전 가디언 토벌']}``", inline = True)
+                await ctx.edit_origin(content = '``🌷해당 캐릭터의 컨텐츠 진행 정보입니다.``', embed = embed, components = [row])
+            elif ctx.selected_options[0] == '2관문 클리어':
+                with open(f'{ctx.author.id}/{user["마지막으로 저장된 캐릭터"]}.bin', 'rb') as f:
+                    userData = pickle.load(f)
+                userData['쿠크세이튼'] = '2관문 클리어'
+                with open(f'{ctx.author.id}/{user["마지막으로 저장된 캐릭터"]}.bin', 'wb') as f:
+                    pickle.dump(userData, f)
+                components = [
+                create_button(label= '일일', style = 3, custom_id = 'user_date'),
+                create_button(label = '주간', style = 1, custom_id = 'user_week'),
+                create_button(label = '변경', style = 2, custom_id = 'user_change'),
+                create_button(label = '초기화', style = 4, custom_id = 'user_reset')
+                ]
+                row = create_actionrow(*components)
+                embed = discord.Embed(color = 0x2F3136)
+                embed.add_field(name = f"> ``🌷{user['마지막으로 저장된 캐릭터']}``", value = f"> ``{soup.find('img', class_ = 'profile-character-info__img').attrs['alt']}``", inline = True)
+                embed.add_field(name = f"> ``📕가디언 토벌``", value = f"> ``{userData['가디언 토벌']}``", inline = True)
+                embed.add_field(name = f"> ``📕카오스 던전``", value = f"> ``{userData['카오스 던전']}``", inline = True)
+                embed.add_field(name = f"``🔯발탄``", value = f"``{userData['발탄']}``", inline = True)
+                embed.add_field(name = f"``🔯비아키스``", value = f"``{userData['비아키스']}``", inline = True)
+                embed.add_field(name = f"``🔯쿠크세이튼``", value = f"``{userData['쿠크세이튼']}``", inline = True)
+                embed.add_field(name = f"``🔯아브렐슈드``", value = f"``{userData['아브렐슈드']}``", inline = True)
+                embed.add_field(name = f"``🔯아르고스``", value = f"``{userData['아르고스']}``", inline = True)
+                embed.add_field(name = f"⠀", value = f"⠀", inline = True)
+                embed.add_field(name = f"``👑도전 어비스 던전``", value = f"``{userData['도전 어비스 던전']}``", inline = True)
+                embed.add_field(name = f"``👑도전 가디언 토벌``", value = f"``{userData['도전 가디언 토벌']}``", inline = True)
+                await ctx.edit_origin(content = '``🌷해당 캐릭터의 컨텐츠 진행 정보입니다.``', embed = embed, components = [row])
+            elif ctx.selected_options[0] == '3관문 클리어':
+                with open(f'{ctx.author.id}/{user["마지막으로 저장된 캐릭터"]}.bin', 'rb') as f:
+                    userData = pickle.load(f)
+                userData['쿠크세이튼'] = '3관문 클리어'
+                with open(f'{ctx.author.id}/{user["마지막으로 저장된 캐릭터"]}.bin', 'wb') as f:
+                    pickle.dump(userData, f)
+                components = [
+                create_button(label= '일일', style = 3, custom_id = 'user_date'),
+                create_button(label = '주간', style = 1, custom_id = 'user_week'),
+                create_button(label = '변경', style = 2, custom_id = 'user_change'),
+                create_button(label = '초기화', style = 4, custom_id = 'user_reset')
+                ]
+                row = create_actionrow(*components)
+                embed = discord.Embed(color = 0x2F3136)
+                embed.add_field(name = f"> ``🌷{user['마지막으로 저장된 캐릭터']}``", value = f"> ``{soup.find('img', class_ = 'profile-character-info__img').attrs['alt']}``", inline = True)
+                embed.add_field(name = f"> ``📕가디언 토벌``", value = f"> ``{userData['가디언 토벌']}``", inline = True)
+                embed.add_field(name = f"> ``📕카오스 던전``", value = f"> ``{userData['카오스 던전']}``", inline = True)
+                embed.add_field(name = f"``🔯발탄``", value = f"``{userData['발탄']}``", inline = True)
+                embed.add_field(name = f"``🔯비아키스``", value = f"``{userData['비아키스']}``", inline = True)
+                embed.add_field(name = f"``🔯쿠크세이튼``", value = f"``{userData['쿠크세이튼']}``", inline = True)
+                embed.add_field(name = f"``🔯아브렐슈드``", value = f"``{userData['아브렐슈드']}``", inline = True)
+                embed.add_field(name = f"``🔯아르고스``", value = f"``{userData['아르고스']}``", inline = True)
+                embed.add_field(name = f"⠀", value = f"⠀", inline = True)
+                embed.add_field(name = f"``👑도전 어비스 던전``", value = f"``{userData['도전 어비스 던전']}``", inline = True)
+                embed.add_field(name = f"``👑도전 가디언 토벌``", value = f"``{userData['도전 가디언 토벌']}``", inline = True)
+                await ctx.edit_origin(content = '``🌷해당 캐릭터의 컨텐츠 진행 정보입니다.``', embed = embed, components = [row])
+    except:
+        components = [
+        create_button(label= '일일', style = 3, custom_id = 'user_date'),
+        create_button(label = '주간', style = 1, custom_id = 'user_week'),
+        create_button(label = '변경', style = 2, custom_id = 'user_change'),
+        create_button(label = '초기화', style = 4, custom_id = 'user_reset')
+        ]
+        row = create_actionrow(*components)
+        await ctx.edit_origin(content = '``🌷오류가 발생하였습니다.``', components = [row])
+
+
+@Slash.component_callback()
+async def check_commander_4(ctx: SlashContext):
+    await ctx.defer(edit_origin = True)
+    with open(f'{ctx.author.id}/980113.bin', 'rb') as f:
+        user = pickle.load(f)
+    resource = requests.get(f'https://lostark.game.onstove.com/Profile/Character/{user["마지막으로 저장된 캐릭터"]}')
+    source = resource.text
+    soup = BeautifulSoup(source, 'lxml')
+    try:
+        if ctx.selected_options[0] == '취소':
+            components = [
+            create_button(label= '군단장 레이드', style = 1, custom_id = 'user_week_1'),
+            create_button(label = '도전 레이드', style = 1, custom_id = 'user_week_2'),
+            create_button(label = '취소', style = 2, custom_id = 'user_back')
+            ]
+            row = create_actionrow(*components)
+            await ctx.edit_origin(content = '``🌷선택을 취소했습니다.``', components = [row])
+        else:
+            if ctx.selected_options[0] == '1~2관문 클리어':
+                with open(f'{ctx.author.id}/{user["마지막으로 저장된 캐릭터"]}.bin', 'rb') as f:
+                    userData = pickle.load(f)
+                userData['아브렐슈드'] = '1~2관문 클리어'
+                with open(f'{ctx.author.id}/{user["마지막으로 저장된 캐릭터"]}.bin', 'wb') as f:
+                    pickle.dump(userData, f)
+                components = [
+                create_button(label= '일일', style = 3, custom_id = 'user_date'),
+                create_button(label = '주간', style = 1, custom_id = 'user_week'),
+                create_button(label = '변경', style = 2, custom_id = 'user_change'),
+                create_button(label = '초기화', style = 4, custom_id = 'user_reset')
+                ]
+                row = create_actionrow(*components)
+                embed = discord.Embed(color = 0x2F3136)
+                embed.add_field(name = f"> ``🌷{user['마지막으로 저장된 캐릭터']}``", value = f"> ``{soup.find('img', class_ = 'profile-character-info__img').attrs['alt']}``", inline = True)
+                embed.add_field(name = f"> ``📕가디언 토벌``", value = f"> ``{userData['가디언 토벌']}``", inline = True)
+                embed.add_field(name = f"> ``📕카오스 던전``", value = f"> ``{userData['카오스 던전']}``", inline = True)
+                embed.add_field(name = f"``🔯발탄``", value = f"``{userData['발탄']}``", inline = True)
+                embed.add_field(name = f"``🔯비아키스``", value = f"``{userData['비아키스']}``", inline = True)
+                embed.add_field(name = f"``🔯쿠크세이튼``", value = f"``{userData['쿠크세이튼']}``", inline = True)
+                embed.add_field(name = f"``🔯아브렐슈드``", value = f"``{userData['아브렐슈드']}``", inline = True)
+                embed.add_field(name = f"``🔯아르고스``", value = f"``{userData['아르고스']}``", inline = True)
+                embed.add_field(name = f"⠀", value = f"⠀", inline = True)
+                embed.add_field(name = f"``👑도전 어비스 던전``", value = f"``{userData['도전 어비스 던전']}``", inline = True)
+                embed.add_field(name = f"``👑도전 가디언 토벌``", value = f"``{userData['도전 가디언 토벌']}``", inline = True)
+                await ctx.edit_origin(content = '``🌷해당 캐릭터의 컨텐츠 진행 정보입니다.``', embed = embed, components = [row])
+            elif ctx.selected_options[0] == '3~4관문 클리어':
+                with open(f'{ctx.author.id}/{user["마지막으로 저장된 캐릭터"]}.bin', 'rb') as f:
+                    userData = pickle.load(f)
+                userData['아브렐슈드'] = '3~4관문 클리어'
+                with open(f'{ctx.author.id}/{user["마지막으로 저장된 캐릭터"]}.bin', 'wb') as f:
+                    pickle.dump(userData, f)
+                components = [
+                create_button(label= '일일', style = 3, custom_id = 'user_date'),
+                create_button(label = '주간', style = 1, custom_id = 'user_week'),
+                create_button(label = '변경', style = 2, custom_id = 'user_change'),
+                create_button(label = '초기화', style = 4, custom_id = 'user_reset')
+                ]
+                row = create_actionrow(*components)
+                embed = discord.Embed(color = 0x2F3136)
+                embed.add_field(name = f"> ``🌷{user['마지막으로 저장된 캐릭터']}``", value = f"> ``{soup.find('img', class_ = 'profile-character-info__img').attrs['alt']}``", inline = True)
+                embed.add_field(name = f"> ``📕가디언 토벌``", value = f"> ``{userData['가디언 토벌']}``", inline = True)
+                embed.add_field(name = f"> ``📕카오스 던전``", value = f"> ``{userData['카오스 던전']}``", inline = True)
+                embed.add_field(name = f"``🔯발탄``", value = f"``{userData['발탄']}``", inline = True)
+                embed.add_field(name = f"``🔯비아키스``", value = f"``{userData['비아키스']}``", inline = True)
+                embed.add_field(name = f"``🔯쿠크세이튼``", value = f"``{userData['쿠크세이튼']}``", inline = True)
+                embed.add_field(name = f"``🔯아브렐슈드``", value = f"``{userData['아브렐슈드']}``", inline = True)
+                embed.add_field(name = f"``🔯아르고스``", value = f"``{userData['아르고스']}``", inline = True)
+                embed.add_field(name = f"⠀", value = f"⠀", inline = True)
+                embed.add_field(name = f"``👑도전 어비스 던전``", value = f"``{userData['도전 어비스 던전']}``", inline = True)
+                embed.add_field(name = f"``👑도전 가디언 토벌``", value = f"``{userData['도전 가디언 토벌']}``", inline = True)
+                await ctx.edit_origin(content = '``🌷해당 캐릭터의 컨텐츠 진행 정보입니다.``', embed = embed, components = [row])
+            elif ctx.selected_options[0] == '5~6관문 클리어':
+                with open(f'{ctx.author.id}/{user["마지막으로 저장된 캐릭터"]}.bin', 'rb') as f:
+                    userData = pickle.load(f)
+                userData['아브렐슈드'] = '5~6관문 클리어'
+                with open(f'{ctx.author.id}/{user["마지막으로 저장된 캐릭터"]}.bin', 'wb') as f:
+                    pickle.dump(userData, f)
+                components = [
+                create_button(label= '일일', style = 3, custom_id = 'user_date'),
+                create_button(label = '주간', style = 1, custom_id = 'user_week'),
+                create_button(label = '변경', style = 2, custom_id = 'user_change'),
+                create_button(label = '초기화', style = 4, custom_id = 'user_reset')
+                ]
+                row = create_actionrow(*components)
+                embed = discord.Embed(color = 0x2F3136)
+                embed.add_field(name = f"> ``🌷{user['마지막으로 저장된 캐릭터']}``", value = f"> ``{soup.find('img', class_ = 'profile-character-info__img').attrs['alt']}``", inline = True)
+                embed.add_field(name = f"> ``📕가디언 토벌``", value = f"> ``{userData['가디언 토벌']}``", inline = True)
+                embed.add_field(name = f"> ``📕카오스 던전``", value = f"> ``{userData['카오스 던전']}``", inline = True)
+                embed.add_field(name = f"``🔯발탄``", value = f"``{userData['발탄']}``", inline = True)
+                embed.add_field(name = f"``🔯비아키스``", value = f"``{userData['비아키스']}``", inline = True)
+                embed.add_field(name = f"``🔯쿠크세이튼``", value = f"``{userData['쿠크세이튼']}``", inline = True)
+                embed.add_field(name = f"``🔯아브렐슈드``", value = f"``{userData['아브렐슈드']}``", inline = True)
+                embed.add_field(name = f"``🔯아르고스``", value = f"``{userData['아르고스']}``", inline = True)
+                embed.add_field(name = f"⠀", value = f"⠀", inline = True)
+                embed.add_field(name = f"``👑도전 어비스 던전``", value = f"``{userData['도전 어비스 던전']}``", inline = True)
+                embed.add_field(name = f"``👑도전 가디언 토벌``", value = f"``{userData['도전 가디언 토벌']}``", inline = True)
+                await ctx.edit_origin(content = '``🌷해당 캐릭터의 컨텐츠 진행 정보입니다.``', embed = embed, components = [row])
+    except:
+        components = [
+        create_button(label= '일일', style = 3, custom_id = 'user_date'),
+        create_button(label = '주간', style = 1, custom_id = 'user_week'),
+        create_button(label = '변경', style = 2, custom_id = 'user_change'),
+        create_button(label = '초기화', style = 4, custom_id = 'user_reset')
+        ]
+        row = create_actionrow(*components)
+        await ctx.edit_origin(content = '``🌷오류가 발생하였습니다.``', components = [row])
+
+
+@Slash.component_callback()
+async def check_abyss_1(ctx: SlashContext):
+    await ctx.defer(edit_origin = True)
+    with open(f'{ctx.author.id}/980113.bin', 'rb') as f:
+        user = pickle.load(f)
+    resource = requests.get(f'https://lostark.game.onstove.com/Profile/Character/{user["마지막으로 저장된 캐릭터"]}')
+    source = resource.text
+    soup = BeautifulSoup(source, 'lxml')
+    try:
+        if ctx.selected_options[0] == '취소':
+            components = [
+            create_button(label= '군단장 레이드', style = 1, custom_id = 'user_week_1'),
+            create_button(label = '도전 레이드', style = 1, custom_id = 'user_week_2'),
+            create_button(label = '취소', style = 2, custom_id = 'user_back')
+            ]
+            row = create_actionrow(*components)
+            await ctx.edit_origin(content = '``🌷선택을 취소했습니다.``', components = [row])
+        else:
+            if ctx.selected_options[0] == '1페이즈 클리어':
+                with open(f'{ctx.author.id}/{user["마지막으로 저장된 캐릭터"]}.bin', 'rb') as f:
+                    userData = pickle.load(f)
+                userData['아르고스'] = '1페이즈 클리어'
+                with open(f'{ctx.author.id}/{user["마지막으로 저장된 캐릭터"]}.bin', 'wb') as f:
+                    pickle.dump(userData, f)
+                components = [
+                create_button(label= '일일', style = 3, custom_id = 'user_date'),
+                create_button(label = '주간', style = 1, custom_id = 'user_week'),
+                create_button(label = '변경', style = 2, custom_id = 'user_change'),
+                create_button(label = '초기화', style = 4, custom_id = 'user_reset')
+                ]
+                row = create_actionrow(*components)
+                embed = discord.Embed(color = 0x2F3136)
+                embed.add_field(name = f"> ``🌷{user['마지막으로 저장된 캐릭터']}``", value = f"> ``{soup.find('img', class_ = 'profile-character-info__img').attrs['alt']}``", inline = True)
+                embed.add_field(name = f"> ``📕가디언 토벌``", value = f"> ``{userData['가디언 토벌']}``", inline = True)
+                embed.add_field(name = f"> ``📕카오스 던전``", value = f"> ``{userData['카오스 던전']}``", inline = True)
+                embed.add_field(name = f"``🔯발탄``", value = f"``{userData['발탄']}``", inline = True)
+                embed.add_field(name = f"``🔯비아키스``", value = f"``{userData['비아키스']}``", inline = True)
+                embed.add_field(name = f"``🔯쿠크세이튼``", value = f"``{userData['쿠크세이튼']}``", inline = True)
+                embed.add_field(name = f"``🔯아브렐슈드``", value = f"``{userData['아브렐슈드']}``", inline = True)
+                embed.add_field(name = f"``🔯아르고스``", value = f"``{userData['아르고스']}``", inline = True)
+                embed.add_field(name = f"⠀", value = f"⠀", inline = True)
+                embed.add_field(name = f"``👑도전 어비스 던전``", value = f"``{userData['도전 어비스 던전']}``", inline = True)
+                embed.add_field(name = f"``👑도전 가디언 토벌``", value = f"``{userData['도전 가디언 토벌']}``", inline = True)
+                await ctx.edit_origin(content = '``🌷해당 캐릭터의 컨텐츠 진행 정보입니다.``', embed = embed, components = [row])
+            elif ctx.selected_options[0] == '2페이즈 클리어':
+                with open(f'{ctx.author.id}/{user["마지막으로 저장된 캐릭터"]}.bin', 'rb') as f:
+                    userData = pickle.load(f)
+                userData['아르고스'] = '2페이즈 클리어'
+                with open(f'{ctx.author.id}/{user["마지막으로 저장된 캐릭터"]}.bin', 'wb') as f:
+                    pickle.dump(userData, f)
+                components = [
+                create_button(label= '일일', style = 3, custom_id = 'user_date'),
+                create_button(label = '주간', style = 1, custom_id = 'user_week'),
+                create_button(label = '변경', style = 2, custom_id = 'user_change'),
+                create_button(label = '초기화', style = 4, custom_id = 'user_reset')
+                ]
+                row = create_actionrow(*components)
+                embed = discord.Embed(color = 0x2F3136)
+                embed.add_field(name = f"> ``🌷{user['마지막으로 저장된 캐릭터']}``", value = f"> ``{soup.find('img', class_ = 'profile-character-info__img').attrs['alt']}``", inline = True)
+                embed.add_field(name = f"> ``📕가디언 토벌``", value = f"> ``{userData['가디언 토벌']}``", inline = True)
+                embed.add_field(name = f"> ``📕카오스 던전``", value = f"> ``{userData['카오스 던전']}``", inline = True)
+                embed.add_field(name = f"``🔯발탄``", value = f"``{userData['발탄']}``", inline = True)
+                embed.add_field(name = f"``🔯비아키스``", value = f"``{userData['비아키스']}``", inline = True)
+                embed.add_field(name = f"``🔯쿠크세이튼``", value = f"``{userData['쿠크세이튼']}``", inline = True)
+                embed.add_field(name = f"``🔯아브렐슈드``", value = f"``{userData['아브렐슈드']}``", inline = True)
+                embed.add_field(name = f"``🔯아르고스``", value = f"``{userData['아르고스']}``", inline = True)
+                embed.add_field(name = f"⠀", value = f"⠀", inline = True)
+                embed.add_field(name = f"``👑도전 어비스 던전``", value = f"``{userData['도전 어비스 던전']}``", inline = True)
+                embed.add_field(name = f"``👑도전 가디언 토벌``", value = f"``{userData['도전 가디언 토벌']}``", inline = True)
+                await ctx.edit_origin(content = '``🌷해당 캐릭터의 컨텐츠 진행 정보입니다.``', embed = embed, components = [row])
+            elif ctx.selected_options[0] == '3페이즈 클리어':
+                with open(f'{ctx.author.id}/{user["마지막으로 저장된 캐릭터"]}.bin', 'rb') as f:
+                    userData = pickle.load(f)
+                userData['아르고스'] = '3페이즈 클리어'
+                with open(f'{ctx.author.id}/{user["마지막으로 저장된 캐릭터"]}.bin', 'wb') as f:
+                    pickle.dump(userData, f)
+                components = [
+                create_button(label= '일일', style = 3, custom_id = 'user_date'),
+                create_button(label = '주간', style = 1, custom_id = 'user_week'),
+                create_button(label = '변경', style = 2, custom_id = 'user_change'),
+                create_button(label = '초기화', style = 4, custom_id = 'user_reset')
+                ]
+                row = create_actionrow(*components)
+                embed = discord.Embed(color = 0x2F3136)
+                embed.add_field(name = f"> ``🌷{user['마지막으로 저장된 캐릭터']}``", value = f"> ``{soup.find('img', class_ = 'profile-character-info__img').attrs['alt']}``", inline = True)
+                embed.add_field(name = f"> ``📕가디언 토벌``", value = f"> ``{userData['가디언 토벌']}``", inline = True)
+                embed.add_field(name = f"> ``📕카오스 던전``", value = f"> ``{userData['카오스 던전']}``", inline = True)
+                embed.add_field(name = f"``🔯발탄``", value = f"``{userData['발탄']}``", inline = True)
+                embed.add_field(name = f"``🔯비아키스``", value = f"``{userData['비아키스']}``", inline = True)
+                embed.add_field(name = f"``🔯쿠크세이튼``", value = f"``{userData['쿠크세이튼']}``", inline = True)
+                embed.add_field(name = f"``🔯아브렐슈드``", value = f"``{userData['아브렐슈드']}``", inline = True)
+                embed.add_field(name = f"``🔯아르고스``", value = f"``{userData['아르고스']}``", inline = True)
+                embed.add_field(name = f"⠀", value = f"⠀", inline = True)
+                embed.add_field(name = f"``👑도전 어비스 던전``", value = f"``{userData['도전 어비스 던전']}``", inline = True)
+                embed.add_field(name = f"``👑도전 가디언 토벌``", value = f"``{userData['도전 가디언 토벌']}``", inline = True)
+                await ctx.edit_origin(content = '``🌷해당 캐릭터의 컨텐츠 진행 정보입니다.``', embed = embed, components = [row])
+    except:
+        components = [
+        create_button(label= '일일', style = 3, custom_id = 'user_date'),
+        create_button(label = '주간', style = 1, custom_id = 'user_week'),
+        create_button(label = '변경', style = 2, custom_id = 'user_change'),
+        create_button(label = '초기화', style = 4, custom_id = 'user_reset')
+        ]
+        row = create_actionrow(*components)
+        await ctx.edit_origin(content = '``🌷오류가 발생하였습니다.``', components = [row])
+        
+        
 Seagami.run(token)
