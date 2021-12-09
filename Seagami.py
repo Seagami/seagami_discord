@@ -621,7 +621,7 @@ async def random_select(ctx: SlashContext):
         await ctx.reply('``🌷주사위를 던져 숫자 {}이(가) 나왔습니다.``'.format(num)) 
 
 
-@Slash.slash(name="등록", description="원정대에 있는 캐릭터의 닉네임을 이용해 모든 캐릭터를 등록합니다.", guild_ids = [885816410616520746])
+@Slash.slash(name="등록", description="원정대에 있는 캐릭터의 닉네임을 이용해 모든 캐릭터를 등록합니다.")
 async def test(ctx: SlashContext, 캐릭터명):
     await ctx.defer(hidden = True)
     try:
@@ -659,7 +659,7 @@ async def test(ctx: SlashContext, 캐릭터명):
     await ctx.reply(content = '``🌷원정대 등록이 완료되었습니다. 잘못 등록하셨을 경우, 삭제 명령어를 이용해주세요.``')
 
 
-@Slash.slash(name="삭제", description="등록된 원정대의 모든 캐릭터를 삭제합니다.", guild_ids = [885816410616520746])
+@Slash.slash(name="삭제", description="등록된 원정대의 모든 캐릭터를 삭제합니다.")
 async def test_1234124(ctx: SlashContext):
     await ctx.defer(hidden = True)
     try:
@@ -673,7 +673,7 @@ async def test_1234124(ctx: SlashContext):
         await ctx.reply(content = '``🌷오류가 발생하였습니다. 등록이 되지 않은 원정대 입니다.``')
 
 
-@Slash.slash(name="컨텐츠", description="등록된 원정대의 모든 캐릭터의 컨텐츠를 관리 할 수 있습니다.", guild_ids = [885816410616520746])
+@Slash.slash(name="컨텐츠", description="등록된 원정대의 모든 캐릭터의 컨텐츠를 관리 할 수 있습니다.")
 async def test_test(ctx: SlashContext):
     await ctx.defer(hidden = True)
     try:
