@@ -58,7 +58,7 @@ async def on_ready():
 # help, command commands
 @Slash.slash(name="도움말", description="츄니의 도움말과 로스트아크 공지사항 알림을 설정할 수 있습니다.")
 async def command_help(ctx: SlashContext):
-    await ctx.defer(hidden=False)
+    await ctx.defer(hidden = False)
     embed = discord.Embed(color = 0x2F3136)
     embed.add_field(name = f"> ``🌷츄니 봇 개발자``", value = f"> ``츄니#2863``", inline = True)
     embed.add_field(name = "> ``🌷함께 하는 서버``", value = f"> ``{len(Seagami.guilds)}개``", inline = True)
@@ -73,7 +73,7 @@ async def command_help(ctx: SlashContext):
 
 @Slash.component_callback()
 async def commandNotice(ctx: ComponentContext):
-    await ctx.defer(hidden=False)
+    await ctx.defer(hidden = False)
     channelData = []
     channelData.clear()
     with open('data_channel.bin', 'rb') as f:
@@ -98,7 +98,7 @@ async def commandNotice(ctx: ComponentContext):
 
 @Slash.component_callback()
 async def commandNotice_n(ctx: ComponentContext):
-    await ctx.defer(hidden=False)
+    await ctx.defer(hidden = False)
     channelData = []
     channelData.clear()
     try:
@@ -114,7 +114,7 @@ async def commandNotice_n(ctx: ComponentContext):
 
 @Slash.slash(name="명령어", description="츄니의 명령어를 사용할 수 있는 채널을 지정해줄 수 있습니다.")
 async def help_(ctx: SlashContext):
-    await ctx.defer(hidden=False)
+    await ctx.defer(hidden = False)
     embed = discord.Embed(color = 0x2F3136)
     embed.add_field(name = f"> ``🌷츄니 봇 개발자``", value = "> ``츄니#2863``", inline = True)
     embed.add_field(name = "> ``🌷함께 하는 서버``", value = f"> ``{len(Seagami.guilds)}개``", inline = True)
@@ -129,7 +129,7 @@ async def help_(ctx: SlashContext):
 
 @Slash.component_callback()
 async def commandCommands(ctx: ComponentContext):
-    await ctx.defer(hidden=False)
+    await ctx.defer(hidden = False)
     channelData = []
     channelData.clear()
     with open('command_channel.bin', 'rb') as f:
@@ -154,7 +154,7 @@ async def commandCommands(ctx: ComponentContext):
 
 @Slash.component_callback()
 async def commandCommands_n(ctx: ComponentContext):
-    await ctx.defer(hidden=False)
+    await ctx.defer(hidden = False)
     channelData = []
     channelData.clear()
     try:
@@ -438,7 +438,7 @@ async def commandUser(ctx: ComponentContext):
 
 @Slash.component_callback()
 async def commandData(ctx: ComponentContext):
-    await ctx.defer(hidden=False)
+    await ctx.defer(hidden = False)
     try:
         with open(f'{ctx.author.id}.bin', 'rb') as f:
             userData = pickle.load(f)
