@@ -277,8 +277,7 @@ async def commandSearch(ctx: SlashContext, 캐릭터명):
                                 embed.add_field(name = "⠀", value = f"⠀", inline = True)
                                 break
                         components = [
-                        create_button(label = "바로가기", style = 5, url = f'https://lostark.game.onstove.com/Profile/Character/{e}'),
-                        create_button(label = "캐릭터 등록", style = 3, custom_id = 'content_add')
+                        create_button(label = "바로가기", style = 5, url = f'https://lostark.game.onstove.com/Profile/Character/{e}')
                         ]
                     row = create_actionrow(*components)
                     await ctx.reply(embed = embed, components = [row])
